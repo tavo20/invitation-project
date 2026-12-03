@@ -158,6 +158,12 @@ export class EventoDetalleComponent implements OnInit {
     return this.precioCompleta != null ? cop.format(this.precioCompleta) : '';
   }
 
+  /** Bajar de paquete lo hace solo el admin: el planner nos escribe. */
+  get linkCambiarPaquete(): string {
+    const texto = `Hola, quiero cambiar el paquete del evento "${this.ev?.nombre ?? ''}" (plan ${this.planNombre}).`;
+    return `https://wa.me/573218581771?text=${encodeURIComponent(texto)}`;
+  }
+
   get planNombre(): string {
     const p = this.ev?.cobro.plan;
     return p === 'completa' ? 'Completa' : p === 'fiesta' ? 'Fiesta' : 'Invitación';

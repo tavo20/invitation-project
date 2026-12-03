@@ -53,6 +53,7 @@
         <div class="stat money" [attr.data-state]="ev.cobro.estado">
           <b>{{ precio }}</b><span>{{ planNombre }} · {{ cobro }}</span>
           <span class="promo" *ngIf="ev.cobro.promocion">{{ ev.cobro.promocion }}</span>
+          <a class="cambiar-paquete" *ngIf="ev.cobro.plan !== 'invitacion'" [href]="linkCambiarPaquete" target="_blank" rel="noopener">¿Quieres cambiar de paquete? Escríbenos</a>
         </div>
       </div>
     </section>

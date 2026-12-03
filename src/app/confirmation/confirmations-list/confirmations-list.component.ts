@@ -296,7 +296,9 @@ export class ConfirmationsListComponent implements OnInit {
       );
     } catch (error) {
       console.error('Error loading confirmations', error);
-      this.errorMessage = 'No se pudieron cargar las confirmaciones.';
+      this.errorMessage = (error as { status?: number })?.status === 401
+        ? 'Para ver la lista de invitados, abre el link de los novios. Si no lo tienes, pídeselo a tu organizador.'
+        : 'No se pudieron cargar las confirmaciones.';
       this.confirmations = [];
     } finally {
       this.loading = false;

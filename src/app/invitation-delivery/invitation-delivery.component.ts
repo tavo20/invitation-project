@@ -115,15 +115,6 @@ export class InvitationDeliveryComponent implements OnInit {
         ? `https://www.invitapp.art/invitation/confirmation/${record.id_invitation  || record.id}`
         : '',
         openLabel: 'Abrir'
-      },
-      {
-        key: 'list',
-        label: 'Lista de invitados',
-        description: 'Consulta quiénes ya confirmaron y gestiona las respuestas',
-        url: record.id_invitation
-        ? `https://www.invitapp.art/invitation/confirmations/list/${record.id_invitation || record.id}`
-        : '',
-        openLabel: 'Ver lista'
       }
     ].filter((link) => !!link.url);
 
