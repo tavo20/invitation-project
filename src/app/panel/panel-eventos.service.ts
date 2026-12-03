@@ -16,28 +16,28 @@ const MOCK_EVENTOS: PanelEventoCard[] = [
     _id: 'm1', id_invitacion: 'valentina-andres-k7m4p2xq', nombre: 'Valentina & Andrés', tipo: 'boda',
     fecha: enDias(24), lugar: 'Hacienda La Quinta, Melgar',
     modulos: { invitacion: true, galeria: true, musica: true }, plantilla: 'neblina', estado: 'activo',
-    cobro: { plan: 'completa', precio: 390000, estado: 'pendiente' },
+    cobro: { plan: 'completa', precio: 399000, estado: 'pendiente' },
     confirmaciones: { confirmados: 142, pendientes: 12, cancelados: 6, respuestas: 81 }, createdAt: enDias(-40),
   },
   {
     _id: 'm2', id_invitacion: 'mis-xv-sofia-a8d2k1pq', nombre: 'Mis XV · Sofía', tipo: 'xv',
     fecha: enDias(67), lugar: 'Club El Nogal, Bogotá',
     modulos: { invitacion: true, galeria: false, musica: false }, plantilla: 'xyz', estado: 'activo',
-    cobro: { plan: 'invitacion', precio: 239000, estado: 'pagado' },
+    cobro: { plan: 'invitacion', precio: 185000, estado: 'pagado' },
     confirmaciones: { confirmados: 38, pendientes: 4, cancelados: 1, respuestas: 22 }, createdAt: enDias(-10),
   },
   {
     _id: 'm4', id_invitacion: 'laura-felipe-q8w3e7rt', nombre: 'Laura & Felipe', tipo: 'boda',
     fecha: enDias(41), lugar: 'Finca Los Arrayanes, La Calera',
     modulos: { invitacion: false, galeria: true, musica: true }, plantilla: null, estado: 'activo',
-    cobro: { plan: 'fiesta', precio: 299000, estado: 'pendiente' },
+    cobro: { plan: 'fiesta', precio: 270000, estado: 'pendiente' },
     confirmaciones: { confirmados: 0, pendientes: 0, cancelados: 0, respuestas: 0 }, createdAt: enDias(-3),
   },
   {
     _id: 'm3', id_invitacion: 'camila-juan-p2x9w4re', nombre: 'Camila & Juan', tipo: 'boda',
     fecha: enDias(-12), lugar: 'Casa Medina, Villa de Leyva',
     modulos: { invitacion: true, galeria: true, musica: true }, plantilla: 'neblina', estado: 'activo',
-    cobro: { plan: 'completa', precio: 390000, estado: 'pagado' },
+    cobro: { plan: 'completa', precio: 399000, estado: 'pagado' },
     confirmaciones: { confirmados: 186, pendientes: 0, cancelados: 9, respuestas: 98 }, createdAt: enDias(-120),
   },
 ];
@@ -47,7 +47,7 @@ const MOCK_CATALOGO: PanelCatalogo = {
     { key: 'neblina', nombre: 'Neblina', descripcion: 'Romántica y suave, con paletas de color y canción propia.' },
     { key: 'xyz', nombre: 'Flow', descripcion: 'Moderna, con sobre animado de entrada y cuenta regresiva.' },
   ],
-  precios: { invitacion: 130000, fiesta: 299000, completa: 390000 },
+  precios: { invitacion: 185000, fiesta: 270000, completa: 399000 },
   tipos: ['boda', 'xv', 'cumpleanos', 'bautizo', 'otro'],
 };
 
