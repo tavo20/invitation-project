@@ -70,7 +70,8 @@ export interface TextListField extends BaseField {
 /** Lista de objetos con campos de texto, ej. el itinerario. */
 export interface ListField extends BaseField {
   type: 'list';
-  itemFields: { key: string; label: string; max?: number }[];
+  /** Con `options` se elige de una lista en vez de escribir, ej. el ícono de cada momento. */
+  itemFields: { key: string; label: string; max?: number; options?: { value: string; label: string }[] }[];
   maxItems: number;
   addLabel: string;
 }

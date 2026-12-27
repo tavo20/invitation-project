@@ -42,6 +42,7 @@ interface SobreAmanecerData {
   heroImage?: string;
   musicLabel?: string;
   audioSrc?: string;
+  audioName?: string;
   openHint?: string;
   letterKicker?: string;
   scrollHint?: string;
@@ -82,12 +83,124 @@ interface SobreAmanecerData {
   noKidsText?: string;
   presenceText?: string;
   thanksText?: string;
+  showMusic?: boolean;
+  showStory?: boolean;
+  showCountdown?: boolean;
+  showEventsPhotos?: boolean;
+  showCeremony?: boolean;
+  showReception?: boolean;
+  showItinerary?: boolean;
+  showDressCode?: boolean;
+  showGift?: boolean;
+  showClosingPhoto?: boolean;
+  showNoKids?: boolean;
+  /** Invitación real: esconde el selector de paleta de la demo. */
+  isProduction?: boolean;
 }
 
 interface ItineraryItem {
   time: string;
   label: string;
   icon: 'rings' | 'cheers' | 'arch' | 'dance' | 'dinner' | 'party' | 'clock';
+}
+
+/** Ejemplo de la plantilla: se usa en lo que la invitación no traiga y para arrancar el editor. */
+export const SOBRE_AMANECER_DEFAULT_DATA: SobreAmanecerData = {
+  names1: 'Marcos',
+  names2: 'Mariana',
+  date: '06.12.2025',
+  palette: 'burgundy',
+  inicial1: 'M',
+  inicial2: 'M',
+  announceTitle: '¡NOS CASAMOS!',
+  announceMessage: 'No lo creían, pero nuestro día llegó.',
+  heroImage: 'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_2_neblina.jpeg',
+  musicLabel: 'Dale play a nuestra canción',
+  openHint: 'Toca para abrir',
+  letterKicker: 'Te invitamos a nuestra boda',
+  scrollHint: 'Desliza para ver más',
+  playMusicOnOpen: true,
+  audioSrc: 'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/Songs/Fonseca%20-%20Prometo%20(LyricLetra).mp3',
+  audioName: 'Prometo - Fonseca',
+  storyText: 'Nuestra historia continúa... por ello, con el amor que nos une, la bendición de Dios y el apoyo de nuestros padres, uniremos nuestras vidas y queremos que seas parte de este nuevo capítulo.',
+  month: 'ENERO',
+  dayOfWeek: 'SÁBADO',
+  dayNumber: '24',
+  year: '2027',
+  weddingDate: 'January 24, 2027 16:00:00',
+  eventsImage: 'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_neblina.jpeg',
+  eventsImages: [
+    'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_neblina.jpeg',
+    'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_2_neblina.jpeg',
+    'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_neblina.jpeg'
+  ],
+  ceremonyTime: '4:30 pm',
+  ceremonyTitle: 'CEREMONIA CIVIL',
+  ceremonyPlace: 'IGLESIA MACARENA',
+  ceremonyArea: 'Miraflores',
+  ceremonyMapLink: '#',
+  receptionTime: '6:30 pm',
+  receptionTitle: 'RECEPCIÓN',
+  receptionPlace: 'CONDOMINIO URUBÓ',
+  receptionArea: 'Miraflores',
+  receptionMapLink: '#',
+  eventButtonLabel: 'Ver ubicación',
+  itineraryTitle: 'ITINERARIO DE ACTIVIDADES',
+  itinerary: [
+    { time: '6:30', label: 'CEREMONIA CIVIL', icon: 'rings' },
+    { time: '6:50', label: 'CÓCTEL DE BIENVENIDA', icon: 'cheers' },
+    { time: '7:30', label: 'INGRESO DE LOS ESPOSOS', icon: 'arch' },
+    { time: '7:35', label: 'PRIMER BAILE Y BRINDIS', icon: 'dance' },
+    { time: '8:30', label: 'CENA', icon: 'dinner' },
+    { time: '10:00', label: 'FIESTA', icon: 'party' },
+    { time: '3:00 a.m.', label: 'FIN', icon: 'clock' }
+  ],
+  confirmTitle: 'CONFIRMAR ASISTENCIA',
+  confirmText: 'Agradecemos que confirmes tu asistencia antes del 27 de diciembre',
+  confirmButtonText: 'Confirmar aquí',
+  confirmLink: '#',
+  dressTitle: 'CÓDIGO DE VESTIMENTA',
+  dressType: 'Formal',
+  dressNote: 'Con mucho cariño, les pedimos evitar prendas en color blanco y tonos similares.',
+  dressImage: 'assets/sobre-amanecer/dress-code.svg',
+  dressColors: ['#2f4a32', '#8a9468', '#c9b58a', '#f4f0e6'],
+  giftTitle: 'LLUVIA DE SOBRES',
+  closingImage: 'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_neblina.jpeg',
+  noKidsTitle: 'SIN NIÑOS',
+  noKidsText: 'Un evento para adultos está en camino. ¡Así que prepárense para una noche llena de diversión! Dejemos a los niños en casa esta vez.',
+  presenceText: 'ESPERAMOS CONTAR CON SU PRESENCIA',
+  thanksText: 'Muchas Gracias!',
+  showMusic: true,
+  showStory: true,
+  showCountdown: true,
+  showEventsPhotos: true,
+  showCeremony: true,
+  showReception: true,
+  showItinerary: true,
+  showDressCode: true,
+  showGift: true,
+  showClosingPhoto: true,
+  showNoKids: true,
+  isProduction: false
+};
+
+const MESES = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
+const DIAS = ['DOMINGO', 'LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO'];
+
+/**
+ * El editor guarda la fecha como "2027-06-12T16:30:00": de ahí salen mes, día y año, para que no
+ * se contradigan con la cuenta regresiva. Con otros formatos se respetan los textos de la invitación.
+ */
+function dateParts(weddingDate?: string): Partial<SobreAmanecerData> {
+  if (!weddingDate || !/^\d{4}-\d{2}-\d{2}T/.test(weddingDate)) return {};
+  const date = new Date(weddingDate);
+  if (Number.isNaN(date.getTime())) return {};
+  return {
+    month: MESES[date.getMonth()],
+    dayOfWeek: DIAS[date.getDay()],
+    dayNumber: `${date.getDate()}`,
+    year: `${date.getFullYear()}`
+  };
 }
 
 @Component({
@@ -244,80 +357,17 @@ export class SobreAmanecerComponent implements OnInit, OnChanges, OnDestroy {
     // { key: 'lilac', label: 'Lila' }
   ];
 
-  private readonly defaultData: SobreAmanecerData = {
-    names1: 'Marcos',
-    names2: 'Mariana',
-    date: '06.12.2025',
-    palette: 'burgundy',
-    inicial1: 'M',
-    inicial2: 'M',
-    announceTitle: '¡NOS CASAMOS!',
-    announceMessage: 'No lo creían, pero nuestro día llegó.',
-    heroImage: 'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_2_neblina.jpeg',
-    musicLabel: 'Dale play a nuestra canción',
-    openHint: 'Toca para abrir',
-    letterKicker: 'Te invitamos a nuestra boda',
-    scrollHint: 'Desliza para ver más',
-    playMusicOnOpen: true,
-    audioSrc: 'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/Songs/Fonseca%20-%20Prometo%20(LyricLetra).mp3',
-    storyText: 'Nuestra historia continúa... por ello, con el amor que nos une, la bendición de Dios y el apoyo de nuestros padres, uniremos nuestras vidas y queremos que seas parte de este nuevo capítulo.',
-    month: 'ENERO',
-    dayOfWeek: 'SÁBADO',
-    dayNumber: '24',
-    year: '2027',
-    weddingDate: 'January 24, 2027 16:00:00',
-    eventsImage: 'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_neblina.jpeg',
-    eventsImages: [
-      'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_neblina.jpeg',
-      'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_2_neblina.jpeg',
-      'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_neblina.jpeg'
-    ],
-    ceremonyTime: '4:30 pm',
-    ceremonyTitle: 'CEREMONIA CIVIL',
-    ceremonyPlace: 'IGLESIA MACARENA',
-    ceremonyArea: 'Miraflores',
-    ceremonyMapLink: '#',
-    receptionTime: '6:30 pm',
-    receptionTitle: 'RECEPCIÓN',
-    receptionPlace: 'CONDOMINIO URUBÓ',
-    receptionArea: 'Miraflores',
-    receptionMapLink: '#',
-    eventButtonLabel: 'Ver ubicación',
-    itineraryTitle: 'ITINERARIO DE ACTIVIDADES',
-    itinerary: [
-      { time: '6:30', label: 'CEREMONIA CIVIL', icon: 'rings' },
-      { time: '6:50', label: 'CÓCTEL DE BIENVENIDA', icon: 'cheers' },
-      { time: '7:30', label: 'INGRESO DE LOS ESPOSOS', icon: 'arch' },
-      { time: '7:35', label: 'PRIMER BAILE Y BRINDIS', icon: 'dance' },
-      { time: '8:30', label: 'CENA', icon: 'dinner' },
-      { time: '10:00', label: 'FIESTA', icon: 'party' },
-      { time: '3:00 a.m.', label: 'FIN', icon: 'clock' }
-    ],
-    confirmTitle: 'CONFIRMAR ASISTENCIA',
-    confirmText: 'Agradecemos que confirmes tu asistencia antes del 27 de diciembre',
-    confirmButtonText: 'Confirmar aquí',
-    confirmLink: '#',
-    dressTitle: 'CÓDIGO DE VESTIMENTA',
-    dressType: 'Formal',
-    dressNote: 'Con mucho cariño, les pedimos evitar prendas en color blanco y tonos similares.',
-    dressImage: 'assets/sobre-amanecer/dress-code.svg',
-    dressColors: ['#2f4a32', '#8a9468', '#c9b58a', '#f4f0e6'],
-    giftTitle: 'LLUVIA DE SOBRES',
-    closingImage: 'https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/portada_neblina.jpeg',
-    noKidsTitle: 'SIN NIÑOS',
-    noKidsText: 'Un evento para adultos está en camino. ¡Así que prepárense para una noche llena de diversión! Dejemos a los niños en casa esta vez.',
-    presenceText: 'ESPERAMOS CONTAR CON SU PRESENCIA',
-    thanksText: 'Muchas Gracias!'
-  };
+  private readonly defaultData = SOBRE_AMANECER_DEFAULT_DATA;
 
   get data(): SobreAmanecerData {
     const merged = { ...this.defaultData, ...(this.invitationData ?? {}) };
     return {
       ...merged,
+      ...dateParts(this.invitationData?.weddingDate),
       inicial1: merged.inicial1 || merged.names1?.charAt(0)?.toUpperCase() || 'A',
       inicial2: merged.inicial2 || merged.names2?.charAt(0)?.toUpperCase() || 'V',
-      itinerary: merged.itinerary?.length ? merged.itinerary : this.defaultData.itinerary,
-      dressColors: merged.dressColors?.length ? merged.dressColors : this.defaultData.dressColors
+      itinerary: Array.isArray(merged.itinerary) ? merged.itinerary : this.defaultData.itinerary,
+      dressColors: Array.isArray(merged.dressColors) ? merged.dressColors : this.defaultData.dressColors
     };
   }
 
@@ -329,6 +379,8 @@ export class SobreAmanecerComponent implements OnInit, OnChanges, OnDestroy {
     if (this.invitationData?.eventsImage) {
       return [this.invitationData.eventsImage];
     }
+    // lista vacía a propósito: no mostrar las fotos de ejemplo
+    if (Array.isArray(incomingImages)) return [];
     const defaults = this.defaultData.eventsImages?.filter(Boolean) ?? [];
     if (defaults.length) return defaults;
     return this.data.eventsImage ? [this.data.eventsImage, this.data.eventsImage, this.data.eventsImage] : [];
@@ -377,7 +429,6 @@ export class SobreAmanecerComponent implements OnInit, OnChanges, OnDestroy {
       this.startCountdown();
       this.carouselIndex = 0;
       this.startCarousel();
-      console.log(this.eventPhotos);
     }
   }
 

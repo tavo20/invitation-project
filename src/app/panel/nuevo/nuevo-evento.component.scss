@@ -159,6 +159,11 @@ input {
     color: #4A3B45;
     .pre, .dt { color: #8A6F7C; }
   }
+  &[data-tpl="sobre-amanecer"] {
+    background: linear-gradient(180deg, #733F4D 0%, #633642 55%, #44222B 100%);
+    color: #F6F1EA;
+    .pre, .dt { color: #E3C9CF; }
+  }
   &[data-tpl="xyz"] {
     background: radial-gradient(80% 70% at 50% 40%, #2C3A2E 0%, #141A15 100%);
     color: #EDE6D6;

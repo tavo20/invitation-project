@@ -195,11 +195,16 @@ export class InvitationEditorComponent implements OnInit, OnDestroy {
 
   onListText(field: ListField, index: number, itemKey: string, event: Event): void {
     const item = (this.array<Record<string, string>>(field.key)[index]) ?? {};
-    this.updateItem(field.key, index, { ...item, [itemKey]: (event.target as HTMLInputElement).value });
+    this.updateItem(field.key, index, { ...item, [itemKey]: (event.target as HTMLInputElement | HTMLSelectElement).value });
+  }
+
+  /** Con un campo de opciones la fila no cabe en una línea en celular. */
+  hasOptions(field: ListField): boolean {
+    return field.itemFields.some((f) => !!f.options);
   }
 
   addListItem(field: ListField): void {
-    const empty = Object.fromEntries(field.itemFields.map((f) => [f.key, '']));
+    const empty = Object.fromEntries(field.itemFields.map((f) => [f.key, f.options?.[0]?.value ?? '']));
     this.setValue(field.key, [...this.array(field.key), empty]);
   }
 

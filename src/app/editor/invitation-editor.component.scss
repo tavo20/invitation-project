@@ -527,6 +527,16 @@ input[type='file'] {
   gap: 6px;
 }
 
+/* Hora y momento arriba; ícono y botones abajo */
+.row--wrap {
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+
+  .input:not(.input--short):not(.input--select) { flex: 1 1 calc(100% - 120px); width: 0; }
+  .input--select { flex: 1; width: 0; }
+}
+
 .row__tools {
   display: flex;
   gap: 2px;

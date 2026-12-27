@@ -102,7 +102,7 @@
 
     <!-- 4. HISTORIA + MÚSICA + FECHA + COUNTDOWN -->
     <section class="story-section">
-        <div class="music-block" *ngIf="data.audioSrc">
+        <div class="music-block" *ngIf="data.showMusic && data.audioSrc">
             <p class="music-label">{{ data.musicLabel }}</p>
 
             <div class="music-track" (click)="seekAudio($event)" role="slider" [attr.aria-valuenow]="progress">
@@ -154,7 +154,7 @@
             </audio>
         </div>
 
-        <p class="story-text">{{ data.storyText }}</p>
+        <p class="story-text" *ngIf="data.showStory">{{ data.storyText }}</p>
 
         <div class="date-block">
             <p class="date-month">{{ data.month }}</p>
@@ -165,7 +165,7 @@
             </div>
         </div>
 
-        <div class="countdown-block">
+        <div class="countdown-block" *ngIf="data.showCountdown">
             <p class="countdown-label">FALTAN</p>
             <div class="countdown-values">
                 <div class="countdown-unit">
@@ -192,7 +192,7 @@
     </section>
 
     <!-- 5. FOTO + CEREMONIA + RECEPCIÓN -->
-    <div class="events-photo-wrap" *ngIf="eventPhotos.length">
+    <div class="events-photo-wrap" *ngIf="data.showEventsPhotos && eventPhotos.length">
         <div class="events-paper">
             <span class="events-tape" aria-hidden="true"></span>
             <div
@@ -224,9 +224,9 @@
             </ng-container>
         </div>
     </div>
-    <section class="events-section">
+    <section class="events-section" *ngIf="data.showCeremony || data.showReception">
 
-        <article class="event-block">
+        <article class="event-block event-block--ceremony" *ngIf="data.showCeremony">
             <div class="event-icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
                     <circle cx="24.5" cy="36" r="13.5"/>
@@ -240,6 +240,7 @@
             <p class="event-place">{{ data.ceremonyPlace }}</p>
             <p class="event-area">{{ data.ceremonyArea }}</p>
             <a
+                *ngIf="data.ceremonyMapLink"
                 class="event-btn"
                 [href]="data.ceremonyMapLink"
                 target="_blank"
@@ -248,7 +249,7 @@
             </a>
         </article>
 
-        <article class="event-block">
+        <article class="event-block event-block--reception" *ngIf="data.showReception">
             <div class="event-icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 12c0 10 6 16 10 22 2 3 2 6 2 10"/>
@@ -269,6 +270,7 @@
             <p class="event-place">{{ data.receptionPlace }}</p>
             <p class="event-area">{{ data.receptionArea }}</p>
             <a
+                *ngIf="data.receptionMapLink"
                 class="event-btn"
                 [href]="data.receptionMapLink"
                 target="_blank"
@@ -279,7 +281,7 @@
     </section>
 
     <!-- 6. ITINERARIO -->
-    <section class="itinerary-section" *ngIf="data.itinerary?.length">
+    <section class="itinerary-section" *ngIf="data.showItinerary && data.itinerary?.length">
         <h3 class="itinerary-title">{{ data.itineraryTitle }}</h3>
 
         <ol class="itinerary-timeline">
@@ -345,7 +347,7 @@
                                 <path d="M24 10v-3M24 41v-3M10 24H7M41 24h-3"/>
                                 <path d="M13 13l-2-2M37 13l2-2M13 35l-2 2M37 35l2 2"/>
                             </svg>
-                            <svg *ngSwitchCase="'clock'" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                            <svg *ngSwitchDefault viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                                 <circle cx="24" cy="24" r="14"/>
                                 <path d="M24 14v11l7 4"/>
                                 <circle cx="24" cy="24" r="1.5" fill="currentColor" stroke="none"/>
@@ -381,7 +383,7 @@
     </section>
 
     <!-- 7. CÓDIGO DE VESTIMENTA -->
-    <section class="dress-section">
+    <section class="dress-section" *ngIf="data.showDressCode">
         <h3 class="dress-title">{{ data.dressTitle }}</h3>
         <p class="dress-type">{{ data.dressType }}</p>
 
@@ -401,7 +403,7 @@
     </section>
 
     <!-- 8. LLUVIA DE SOBRES -->
-    <section class="gift-section">
+    <section class="gift-section" *ngIf="data.showGift">
         <h3 class="gift-title">{{ data.giftTitle }}</h3>
 
         <div class="gift-visual" aria-hidden="true">
@@ -557,12 +559,12 @@
     <!-- 9. FOTO DE CIERRE -->
     <!-- <section class="closing-photo-section" *ngIf="data.closingImage">
     </section> -->
-    <div class="closing-photo"  *ngIf="data.closingImage">
+    <div class="closing-photo" *ngIf="data.showClosingPhoto && data.closingImage">
         <img [src]="data.closingImage" [alt]="data.names1 + ' y ' + data.names2">
     </div>
 
     <!-- 10. SIN NIÑOS -->
-    <section class="notice-section">
+    <section class="notice-section" *ngIf="data.showNoKids">
         <h3 class="notice-title">{{ data.noKidsTitle }}</h3>
         <p class="notice-text">{{ data.noKidsText }}</p>
     </section>
@@ -586,7 +588,7 @@
     <!-- Selector dinámico de paleta de colores -->
     <!-- Botón flotante de música (controla la misma canción del reproductor) -->
     <button
-        *ngIf="data.audioSrc"
+        *ngIf="data.showMusic && data.audioSrc"
         type="button"
         class="music-fab"
         [class.is-playing]="isPlaying"
@@ -601,7 +603,7 @@
         <span *ngIf="isPlaying" class="music-fab__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
     </button>
 
-    <div class="palette-picker" aria-label="Cambiar paleta de colores">
+    <div class="palette-picker" *ngIf="!data.isProduction" aria-label="Cambiar paleta de colores">
         <button
             type="button"
             class="palette-picker__swatch"

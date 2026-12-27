@@ -218,11 +218,18 @@
               <ng-container *ngSwitchCase="'list'">
                 <span class="field__label">{{ field.label }}</span>
                 <div class="rows">
-                  <div class="row" *ngFor="let item of array($any(field).key); let i = index; trackBy: trackByIndex">
-                    <input *ngFor="let sub of $any(field).itemFields" class="input" type="text"
-                      [class.input--short]="sub.key === 'time'"
-                      [value]="$any(item)[sub.key] || ''" [attr.placeholder]="sub.label" [attr.aria-label]="sub.label"
-                      [attr.maxlength]="sub.max" (input)="onListText($any(field), i, sub.key, $event)" />
+                  <div class="row" [class.row--wrap]="hasOptions($any(field))" *ngFor="let item of array($any(field).key); let i = index; trackBy: trackByIndex">
+                    <ng-container *ngFor="let sub of $any(field).itemFields">
+                      <input *ngIf="!sub.options" class="input" type="text"
+                        [class.input--short]="sub.key === 'time'"
+                        [value]="$any(item)[sub.key] || ''" [attr.placeholder]="sub.label" [attr.aria-label]="sub.label"
+                        [attr.maxlength]="sub.max" (input)="onListText($any(field), i, sub.key, $event)" />
+                      <select *ngIf="sub.options" class="input input--select" [attr.aria-label]="sub.label"
+                        (change)="onListText($any(field), i, sub.key, $event)">
+                        <option *ngFor="let option of sub.options" [value]="option.value"
+                          [selected]="$any(item)[sub.key] === option.value">{{ option.label }}</option>
+                      </select>
+                    </ng-container>
                     <div class="row__tools">
                       <button type="button" aria-label="Subir" [disabled]="i === 0" (click)="moveItem(field.key, i, -1)">↑</button>
                       <button type="button" aria-label="Bajar" [disabled]="i === array(field.key).length - 1" (click)="moveItem(field.key, i, 1)">↓</button>

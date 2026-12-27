@@ -3,6 +3,8 @@ import { NeblinaComponent, NEBLINA_DEFAULT_DATA } from '../plantillas/neblina/ne
 import { NEBLINA_SCHEMA } from '../plantillas/neblina/neblina.schema';
 import { FlowPlantillaComponent, FLOW_DEFAULT_DATA } from '../plantillas/flow-plantilla/flow-plantilla.component';
 import { FLOW_SCHEMA } from '../plantillas/flow-plantilla/flow-plantilla.schema';
+import { SobreAmanecerComponent, SOBRE_AMANECER_DEFAULT_DATA } from '../plantillas/sobre-amanecer/sobre-amanecer.component';
+import { SOBRE_AMANECER_SCHEMA } from '../plantillas/sobre-amanecer/sobre-amanecer.schema';
 
 /**
  * Plantillas que el cliente puede editar con su link, por el nombre que tienen en `template`.
@@ -13,6 +15,13 @@ export const EDITABLE_TEMPLATES: Record<string, EditableTemplate> = {
     component: NeblinaComponent,
     schema: NEBLINA_SCHEMA,
     defaults: { ...NEBLINA_DEFAULT_DATA },
+  },
+  'sobre-amanecer': {
+    component: SobreAmanecerComponent,
+    schema: SOBRE_AMANECER_SCHEMA,
+    defaults: { ...SOBRE_AMANECER_DEFAULT_DATA },
+    // la paleta se elige en el formulario, no con los botones de la demo
+    previewOverrides: { isProduction: true },
   },
   // Flow: en `home` se registra como "xyz"
   xyz: {
