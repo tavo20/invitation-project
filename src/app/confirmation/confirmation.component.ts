@@ -2,6 +2,7 @@ import { Component, HostBinding, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { lastValueFrom } from 'rxjs';
 import {
   ConfirmationDocument,
   ConfirmationService
@@ -200,12 +201,13 @@ export class ConfirmationComponent implements OnInit {
     if (!this.idSlug || !this.confirmationId) return;
 
     try {
-      const guestInvite = await this.confirmationService.getConfirmationById(
-        this.idSlug,
-        this.confirmationId
+      // El invitado no tiene la llave del evento: se pide solo su invitación, no la lista completa
+      const response = await lastValueFrom(
+        this.confirmationService.getConfirmationInvitationById(this.confirmationId)
       );
+      const guestInvite: ConfirmationDocument | null = response?.data ?? null;
 
-      if (!guestInvite) {
+      if (!guestInvite || guestInvite.deleted || guestInvite.id_invitacion !== this.idSlug) {
         this.guestError = 'Este enlace de invitación no es válido.';
         return;
       }
