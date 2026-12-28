@@ -1,0 +1,116 @@
+<a class="volver" routerLink="/panel/admin/eventos">← Eventos</a>
+
+<section class="vacio" *ngIf="errorCarga" role="alert">
+  <h2>No pudimos abrir este evento</h2>
+  <p>{{ errorCarga }}</p>
+  <button type="button" class="btn" (click)="cargar()">Intentar de nuevo</button>
+</section>
+<p class="vacio" *ngIf="!ev && !errorCarga" aria-busy="true">Cargando…</p>
+
+<ng-template #av let-zona>
+  <p *ngIf="aviso?.zona === zona" [class.err]="aviso!.mal" [class.bien]="!aviso!.mal" [attr.role]="aviso!.mal ? 'alert' : 'status'">{{ aviso!.texto }}</p>
+</ng-template>
+
+<ng-container *ngIf="ev">
+  <header class="cabeza">
+    <h1>{{ ev.nombre }}</h1>
+    <p>
+      {{ fecha(ev.fecha) }}<ng-container *ngIf="ev.fecha"> ({{ dias(ev.fecha) | lowercase }})</ng-container>
+      · {{ ev.cliente?.nombre || 'Sin cliente' }}
+      · {{ plan[ev.cobro.plan] }}<ng-container *ngIf="ev.plantilla">, {{ plantilla(ev.plantilla) }}</ng-container>
+      <ng-container *ngIf="ev.estado === 'archivado'"> · Archivado</ng-container>
+    </p>
+  </header>
+
+  <section class="stats" *ngIf="ev.confirmaciones as c">
+    <div class="stat"><span>Confirmados</span><b>{{ c.confirmados }}</b><small>personas</small></div>
+    <div class="stat"><span>Por confirmar</span><b>{{ c.pendientes }}</b><small>personas</small></div>
+    <div class="stat"><span>No asisten</span><b>{{ c.cancelados }}</b><small>invitaciones</small></div>
+    <div class="stat" [class.warn]="ev.cobro.estado === 'pendiente'" [class.ok]="ev.cobro.estado === 'pagado'">
+      <span>{{ nombreCobro[ev.cobro.estado] }}</span><b>{{ plata(ev.cobro.precio) }}</b>
+      <small>{{ ev.cobro.pagadoEn ? 'el ' + fecha(ev.cobro.pagadoEn) : ev.cobro.promocion }}</small>
+    </div>
+  </section>
+
+  <section class="caja">
+    <h2>Links</h2>
+    <ul class="links">
+      <li *ngFor="let l of links">
+        <span class="t">{{ l.titulo }}
+          <small *ngIf="ev.links[l.key] as u; else falta">{{ corto(u) }}</small>
+          <ng-template #falta><small class="mal">No disponible: renuévalo para crear uno nuevo</small></ng-template>
+        </span>
+        <span class="acc" *ngIf="porRenovar !== l.renovar || !l.renovar">
+          <ng-container *ngIf="ev.links[l.key] as u">
+            <button type="button" class="ghost" (click)="copiar(l)" [attr.aria-label]="'Copiar ' + l.titulo">{{ copiado === l.key ? 'Copiado' : 'Copiar' }}</button>
+            <a class="ghost" [href]="u" target="_blank" rel="noopener" [attr.aria-label]="'Abrir ' + l.titulo">Abrir ↗</a>
+          </ng-container>
+          <button type="button" class="ghost" *ngIf="l.renovar" (click)="porRenovar = l.renovar" [attr.aria-label]="'Renovar ' + l.titulo">Renovar</button>
+        </span>
+        <span class="acc seguro" *ngIf="l.renovar && porRenovar === l.renovar">
+          El link actual dejará de funcionar.
+          <button type="button" class="ghost" (click)="porRenovar = ''" [disabled]="!!ocupado">Cancelar</button>
+          <button type="button" class="btn" (click)="renovar(l)" [disabled]="!!ocupado">{{ ocupado === 'links' ? 'Renovando…' : 'Sí, renovar' }}</button>
+        </span>
+      </li>
+    </ul>
+    <ng-container *ngTemplateOutlet="av; context: { $implicit: 'links' }"></ng-container>
+  </section>
+
+  <section class="dos">
+    <form class="caja" (ngSubmit)="guardarCobro()" novalidate>
+      <h2>Cobro</h2>
+      <div class="seg" role="group" aria-label="Estado del cobro">
+        <button type="button" *ngFor="let s of estados" [attr.data-e]="s" [class.on]="fCobro.estado === s" [attr.aria-pressed]="fCobro.estado === s" (click)="fCobro.estado = s">{{ nombreCobro[s] }}</button>
+      </div>
+      <label for="ae-precio">Precio (COP)</label>
+      <input id="ae-precio" name="precio" type="number" min="0" step="1000" inputmode="numeric" [(ngModel)]="fCobro.precio">
+      <label for="ae-promo">Promoción (el cliente la ve)</label>
+      <input id="ae-promo" name="promo" maxlength="80" [(ngModel)]="fCobro.promocion">
+      <label for="ae-nota">Nota</label>
+      <input id="ae-nota" name="nota" maxlength="300" [(ngModel)]="fCobro.nota">
+      <ng-container *ngTemplateOutlet="av; context: { $implicit: 'cobro' }"></ng-container>
+      <button type="submit" class="btn" [disabled]="!!ocupado">{{ ocupado === 'cobro' ? 'Guardando…' : 'Guardar cobro' }}</button>
+    </form>
+
+    <form class="caja" (ngSubmit)="guardarDatos()" novalidate>
+      <h2>Datos del evento</h2>
+      <p class="nada">Se ven en los paneles. Los textos de la invitación se cambian en el editor.</p>
+      <label for="ae-nombre">Nombre</label>
+      <input id="ae-nombre" name="nombre" maxlength="80" [(ngModel)]="fDatos.nombre">
+      <div class="par">
+        <div><label for="ae-fecha">Fecha</label><input id="ae-fecha" name="fecha" type="date" [(ngModel)]="fDatos.fecha"></div>
+        <div><label for="ae-hora">Hora</label><input id="ae-hora" name="hora" type="time" [(ngModel)]="fDatos.hora"></div>
+      </div>
+      <label for="ae-lugar">Lugar</label>
+      <input id="ae-lugar" name="lugar" maxlength="120" [(ngModel)]="fDatos.lugar">
+      <ng-container *ngTemplateOutlet="av; context: { $implicit: 'datos' }"></ng-container>
+      <div class="acc">
+        <button type="submit" class="btn" [disabled]="!!ocupado">{{ ocupado === 'datos' ? 'Guardando…' : 'Guardar datos' }}</button>
+        <button type="button" class="ghost" (click)="archivar(ev.estado !== 'archivado')" [disabled]="!!ocupado">{{ ev.estado === 'archivado' ? 'Restaurar' : 'Archivar' }}</button>
+      </div>
+    </form>
+
+    <form class="caja" *ngIf="ev.modulos.invitacion" (ngSubmit)="guardarDireccion()" novalidate>
+      <h2>Dirección de la invitación</h2>
+      <p class="nada">Si ya la compartieron, el link anterior deja de abrir.</p>
+      <label for="ae-slug">invitapp.art/</label>
+      <input id="ae-slug" name="slug" maxlength="60" autocapitalize="none" spellcheck="false" [(ngModel)]="fSlug">
+      <ng-container *ngTemplateOutlet="av; context: { $implicit: 'direccion' }"></ng-container>
+      <button type="submit" class="btn" [disabled]="!!ocupado || !fSlug.trim() || fSlug.trim() === ev.slug">{{ ocupado === 'direccion' ? 'Cambiando…' : 'Cambiar dirección' }}</button>
+    </form>
+
+    <form class="caja" *ngIf="!ev.modulos.galeria || !ev.modulos.musica || aviso?.zona === 'fotos'" (ngSubmit)="activarFotos()" novalidate>
+      <h2>Fotos y música</h2>
+      <ng-container *ngIf="!ev.modulos.galeria || !ev.modulos.musica">
+        <p class="nada">Activa el álbum y la música del DJ en este evento.</p>
+        <label for="ae-fp">Precio total del evento (COP)</label>
+        <input id="ae-fp" name="fp" type="number" min="0" step="1000" inputmode="numeric" [(ngModel)]="fFotos.precio">
+        <label for="ae-fm">Promoción (opcional)</label>
+        <input id="ae-fm" name="fm" maxlength="80" [(ngModel)]="fFotos.promocion">
+        <button type="submit" class="btn" [disabled]="!!ocupado">{{ ocupado === 'fotos' ? 'Activando…' : 'Activar fotos y música' }}</button>
+      </ng-container>
+      <ng-container *ngTemplateOutlet="av; context: { $implicit: 'fotos' }"></ng-container>
+    </form>
+  </section>
+</ng-container>
