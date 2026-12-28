@@ -12,6 +12,7 @@
 </ng-template>
 
 <ng-container *ngIf="ev">
+  <p class="bien" *ngIf="nueva" role="status">Venta creada. Ya puedes enviar el mensaje con el link.</p>
   <header class="cabeza">
     <h1>{{ ev.nombre }}</h1>
     <p>
@@ -31,6 +32,8 @@
       <small>{{ ev.cobro.pagadoEn ? 'el ' + fecha(ev.cobro.pagadoEn) : ev.cobro.promocion }}</small>
     </div>
   </section>
+
+  <app-admin-mensaje *ngIf="mensaje as m" titulo="Mensaje para enviarles" [texto]="m" [abierto]="nueva"></app-admin-mensaje>
 
   <section class="caja">
     <h2>Links</h2>

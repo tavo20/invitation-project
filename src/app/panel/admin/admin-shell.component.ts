@@ -19,7 +19,9 @@ import { AdminService } from './admin.service';
           <a routerLink="/panel/admin" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Resumen</a>
           <a routerLink="/panel/admin/eventos" routerLinkActive="on" ariaCurrentWhenActive="page">Eventos</a>
           <a routerLink="/panel/admin/cobros" routerLinkActive="on" ariaCurrentWhenActive="page">Cobros</a>
+          <a routerLink="/panel/admin/clientes" routerLinkActive="on" ariaCurrentWhenActive="page">Clientes</a>
         </nav>
+        <a class="btn" routerLink="/panel/admin/venta">Nueva venta</a>
         <button type="button" class="ghost" (click)="admin.salir()">Salir</button>
       </header>
       <main>

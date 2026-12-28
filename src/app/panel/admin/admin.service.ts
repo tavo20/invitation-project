@@ -3,8 +3,8 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { lastValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { ActualizarEvento, PanelApiResponse, PanelLinks } from '../panel.models';
-import { AdminCliente, AdminCuenta, AdminEvento, AdminEventoDetalle, AdminSesion, CambioCobro, LinkRenovable } from './admin.models';
+import { ActualizarEvento, PanelApiResponse, PanelLinks, PlanEvento } from '../panel.models';
+import { AdminCatalogo, AdminCliente, AdminClienteDetalle, AdminCuenta, AdminEvento, AdminEventoDetalle, AdminImportable, AdminSesion, CambioCobro, DatosCliente, LinkRenovable, NuevaVenta } from './admin.models';
 
 const STORAGE_KEY = 'invitapp_admin_session';
 
@@ -13,7 +13,8 @@ const STORAGE_KEY = 'invitapp_admin_session';
 export class AdminService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly API = `${environment.apiUrl}api/panel/admin`;
+  private readonly PANEL = `${environment.apiUrl}api/panel`;
+  private readonly API = `${this.PANEL}/admin`;
   private sesion: AdminSesion | null = this.leer();
 
   readonly cuenta = signal<AdminCuenta | null>(this.sesion?.admin || null);
@@ -95,17 +96,72 @@ export class AdminService {
     return (await this.pedir<{ links: PanelLinks }>('POST', `/eventos/${encodeURIComponent(e._id)}/links/${tipo}/renovar`, {})).links;
   }
 
+  async crearVenta(body: NuevaVenta): Promise<AdminEventoDetalle> {
+    const e = await this.pedir<AdminEventoDetalle>('POST', '/eventos', body);
+    this.eventos.update(l => l && [e, ...l]);
+    return e;
+  }
+
+  importables(): Promise<AdminImportable[]> {
+    return this.pedir<AdminImportable[]>('GET', '/importables');
+  }
+
+  async importar(idInvitacion: string): Promise<AdminEvento> {
+    const e = await this.pedir<AdminEvento>('POST', `/importar/${encodeURIComponent(idInvitacion)}`, {});
+    this.eventos.update(l => l && [e, ...l]);
+    return e;
+  }
+
+  // ===== Clientes =====
+
+  /** Clientes, plantillas y precios generales. */
+  catalogo(): Promise<AdminCatalogo> {
+    return this.pedir<AdminCatalogo>('GET', '/clientes');
+  }
+
+  guardarCliente(id: string | null, body: DatosCliente): Promise<AdminClienteDetalle> {
+    return id
+      ? this.pedir('PUT', `/clientes/${encodeURIComponent(id)}`, body)
+      : this.pedir('POST', '/clientes', body);
+  }
+
+  /** Sube el logo tal cual (sin comprimir, para no perder la transparencia) y devuelve su link. */
+  async subirLogo(file: File): Promise<string> {
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) throw new Error('El logo debe ser PNG, JPG o WebP');
+    if (file.size > 2 * 1024 * 1024) throw new Error('El logo debe pesar máximo 2 MB');
+    const u = await this.pedir<{ uploadUrl: string; publicUrl: string }>('POST', '/clientes/logo-url', { contentType: file.type, size: file.size });
+    try {
+      await lastValueFrom(this.http.put(u.uploadUrl, file, { headers: { 'Content-Type': file.type } }));
+    } catch {
+      throw new Error('No pudimos subir el logo. Intenta de nuevo');
+    }
+    return u.publicUrl;
+  }
+
+  async guardarPrecios(id: string, body: Record<PlanEvento, number | null>): Promise<void> {
+    await this.pedir('PUT', `/clientes/${encodeURIComponent(id)}/precios`, body);
+  }
+
+  async marcaBlanca(id: string, activa: boolean): Promise<void> {
+    await this.pedir('PUT', `/clientes/${encodeURIComponent(id)}/marca-blanca`, { activa });
+  }
+
+  /** Crea o reinicia el acceso del cliente a su panel. La contraseña es temporal: la cambia al entrar. */
+  async darAcceso(id: string, email: string, password: string): Promise<void> {
+    await this.pedir('POST', `/auth/credentials/${encodeURIComponent(id)}`, { email, password }, this.PANEL);
+  }
+
   // ===== Utilidades =====
 
   private refrescar(id: string, cambio: Partial<AdminEvento>): void {
     this.eventos.update(l => l && l.map(e => (e._id === id ? { ...e, ...cambio } : e)));
   }
 
-  private async pedir<T>(metodo: string, ruta: string, body?: unknown): Promise<T> {
+  private async pedir<T>(metodo: string, ruta: string, body?: unknown, base = this.API): Promise<T> {
     const token = this.sesion?.token;
     try {
       const res = await lastValueFrom(
-        this.http.request<PanelApiResponse<T>>(metodo, this.API + ruta, {
+        this.http.request<PanelApiResponse<T>>(metodo, base + ruta, {
           body,
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         }),

@@ -22,7 +22,7 @@ const enFiltro = (e: AdminEvento, f: Filtro): boolean => {
   imports: [CommonModule, FormsModule, RouterLink],
   styleUrl: './admin.scss',
   template: `
-    <h1>Eventos</h1>
+    <div class="titulo"><h1>Eventos</h1><a class="ghost" routerLink="/panel/admin/importar">Importar anteriores</a></div>
     <div class="filtros">
       <input type="search" aria-label="Buscar evento" placeholder="Buscar por nombre, dirección o cliente"
              [ngModel]="q()" (ngModelChange)="q.set($event)">

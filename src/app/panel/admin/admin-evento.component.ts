@@ -5,6 +5,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EstadoCobro, PanelLinks } from '../panel.models';
 import { AdminService } from './admin.service';
 import { AdminEventoDetalle, LinkRenovable } from './admin.models';
+import { AdminMensajeComponent } from './admin-mensaje.component';
+import { mensajeNovios } from './admin.mensajes';
 import { COBRO_LABEL, PLAN_LABEL, cuentaDias, fechaCorta, plantillaNombre, plata } from './admin.util';
 
 interface FilaLink {
@@ -31,13 +33,15 @@ type Zona = 'cobro' | 'datos' | 'direccion' | 'fotos' | 'links';
 @Component({
   selector: 'app-admin-evento',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, AdminMensajeComponent],
   styleUrl: './admin.scss',
   templateUrl: './admin-evento.component.html',
 })
 export class AdminEventoComponent implements OnInit {
   private readonly admin = inject(AdminService);
   private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id') || '';
+  /** Viene de Nueva venta: muestra primero el mensaje para enviar. */
+  readonly nueva = !!history.state?.nueva;
   readonly plata = plata;
   readonly fecha = fechaCorta;
   readonly dias = cuentaDias;
@@ -75,6 +79,10 @@ export class AdminEventoComponent implements OnInit {
 
   get links(): FilaLink[] {
     return LINKS.filter(l => this.ev!.links[l.key] !== undefined);
+  }
+
+  get mensaje(): string {
+    return mensajeNovios(this.ev!);
   }
 
   corto(u: string): string {
