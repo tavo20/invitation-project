@@ -7,6 +7,8 @@ import { SobreAmanecerComponent, SOBRE_AMANECER_DEFAULT_DATA } from '../plantill
 import { SOBRE_AMANECER_SCHEMA } from '../plantillas/sobre-amanecer/sobre-amanecer.schema';
 import { TerciopeloComponent, TERCIOPELO_DEFAULT_DATA } from '../plantillas/terciopelo/terciopelo.component';
 import { TERCIOPELO_SCHEMA } from '../plantillas/terciopelo/terciopelo.schema';
+import { LaurelComponent, LAUREL_DEFAULT_DATA } from '../plantillas/laurel/laurel.component';
+import { LAUREL_SCHEMA } from '../plantillas/laurel/laurel.schema';
 
 /**
  * Plantillas que el cliente puede editar con su link, por el nombre que tienen en `template`.
@@ -30,6 +32,13 @@ export const EDITABLE_TEMPLATES: Record<string, EditableTemplate> = {
     schema: TERCIOPELO_SCHEMA,
     defaults: { ...TERCIOPELO_DEFAULT_DATA },
     // el sello taparía la invitación en la vista previa
+    previewOverrides: { showIntro: false, isProduction: true },
+  },
+  laurel: {
+    component: LaurelComponent,
+    schema: LAUREL_SCHEMA,
+    defaults: { ...LAUREL_DEFAULT_DATA },
+    // el sobre taparía la invitación en la vista previa
     previewOverrides: { showIntro: false, isProduction: true },
   },
   // Flow: en `home` se registra como "xyz"

@@ -12,7 +12,7 @@ export const PLAN_LABEL = { invitacion: 'Invitación', fiesta: 'Fiesta', complet
 export const COBRO_LABEL = { pendiente: 'Por pagar', pagado: 'Pagado', cortesia: 'Cortesía' } as const;
 /** Precios de la landing para parejas. Fiesta no se vende ahí: el precio se escribe a mano. */
 export const PRECIOS_DIRECTOS: Record<PlanEvento, number | null> = { invitacion: 199000, fiesta: null, completa: 499000 };
-const PLANTILLA_LABEL: Record<string, string> = { neblina: 'Neblina', xyz: 'Flow', 'sobre-amanecer': 'Sobre Amanecer', terciopelo: 'Terciopelo' };
+const PLANTILLA_LABEL: Record<string, string> = { neblina: 'Neblina', xyz: 'Flow', 'sobre-amanecer': 'Sobre Amanecer', terciopelo: 'Terciopelo', laurel: 'Laurel' };
 
 export const plata = (n?: number | null): string => cop.format(n || 0);
 export const fechaCorta = (f?: string | null): string => (f ? fechaFmt.format(new Date(f)) : 'Sin fecha');

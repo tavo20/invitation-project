@@ -169,6 +169,11 @@ input {
     color: #682A34;
     .pre, .dt { color: #7A4148; }
   }
+  &[data-tpl="laurel"] {
+    background: url(/assets/laurel/fondo.webp) 0 0 / cover, #12302A;
+    color: #F7F2E8;
+    .pre, .dt { color: #E2C88F; }
+  }
   &[data-tpl="xyz"] {
     background: radial-gradient(80% 70% at 50% 40%, #2C3A2E 0%, #141A15 100%);
     color: #EDE6D6;

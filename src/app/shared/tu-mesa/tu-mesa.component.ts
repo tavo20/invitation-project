@@ -30,9 +30,10 @@ import { NgIf } from '@angular/common';
       margin: 16px auto 0; padding: 14px 32px;
       border: 1px solid var(--tm-linea, currentColor);
       background: var(--tm-fondo, transparent);
-      font: 600 clamp(1.7rem, 7vw, 2.2rem)/1.15 'Cormorant Garamond', serif;
+      font: 600 clamp(1.7rem, 7vw, 2.2rem)/1.15 var(--tm-letra, 'Cormorant Garamond', serif);
+      font-variant-numeric: var(--tm-cifras, normal);
     }
-    .tu-mesa__para { margin-top: 14px; font: 400 1.1rem/1.4 'Cormorant Garamond', serif; }
+    .tu-mesa__para { margin-top: 14px; font: 400 1.1rem/1.4 var(--tm-letra, 'Cormorant Garamond', serif); }
   `],
 })
 export class TuMesaComponent {

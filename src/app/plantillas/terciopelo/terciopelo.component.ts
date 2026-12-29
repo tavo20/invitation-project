@@ -1,15 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { ICONOS_BODA, IconoBoda } from '../../shared/iconos-boda';
 import { TuMesaComponent } from '../../shared/tu-mesa/tu-mesa.component';
-
-export type TerciopeloIcono = 'copas' | 'anillos' | 'iglesia' | 'camara' | 'cena' | 'baile' | 'torta' | 'fiesta' | 'reloj';
 
 export type TerciopeloTono = 'vinotinto' | 'esmeralda' | 'noche' | 'terracota' | 'ciruela';
 
 export interface TerciopeloMomento {
   time: string;
   label: string;
-  icon: TerciopeloIcono;
+  icon: IconoBoda;
 }
 
 export interface TerciopeloData {
@@ -172,18 +171,7 @@ export class TerciopeloComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly dibujoLugar = TERCIOPELO_DEFAULT_DATA.receptionImage;
   cuenta = { dias: 0, horas: 0, min: 0, seg: 0 };
 
-  /** Trazos de 48×48 para los momentos del programa. */
-  readonly iconos: Record<TerciopeloIcono, string> = {
-    copas: 'M12 7l9 3-3 11a5.5 5.5 0 0 1-10.600-3zM36 7l-9 3 3 11a5.500 5.500 0 0 0 10.600-3zM12.500 23.500L9 36M5 35l8 2.200M35.500 23.500L39 36M43 35l-8 2.200M10 13.500l9 2.600M38 13.500l-9 2.600M24 3v4',
-    anillos: 'M29 29a11 11 0 1 1-22 0 11 11 0 0 1 22 0zM41 29a11 11 0 1 1-22 0 11 11 0 0 1 22 0zM14 12l4 5 4-5-2-3h-4z',
-    iglesia: 'M24 4v9M20.500 7h7M14 24l10-10 10 10M16 22v20M32 22v20M6 42V31l10-5M42 42V31l-10-5M4 42h40M20.500 42v-7a3.500 3.500 0 0 1 7 0v7M24 24v3',
-    camara: 'M6 15h9l3-5h12l3 5h9v24H6zM32 26a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM37 20h1',
-    cena: 'M6 33a18 17 0 0 1 36 0zM3 37h42M24 16v-3M26.500 11a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM13 28a11 10 0 0 1 7-7',
-    baile: 'M18 36V11l20-4v25M18 18l20-4M18 36a5 4 0 1 1-10 0 5 4 0 0 1 10 0zM38 32a5 4 0 1 1-10 0 5 4 0 0 1 10 0z',
-    torta: 'M8 41V30h32v11M13 30V20h22v10M18 20v-7h12v7M24 13V8M4 41h40M8 34c4 4 6-1 8 0s4 3 8 0 5 3 8 0 5 2 8 0',
-    fiesta: 'M38 26a14 14 0 1 1-28 0 14 14 0 0 1 28 0zM24 4v8M10.500 22h27M10.500 30h27M24 12c-8 8-8 20 0 28M24 12c8 8 8 20 0 28M40 8v6M37 11h6M7 7v4M5 9h4',
-    reloj: 'M42 24a18 18 0 1 1-36 0 18 18 0 0 1 36 0zM24 13v11l7 5',
-  };
+  readonly iconos = ICONOS_BODA;
 
   private reloj?: ReturnType<typeof setInterval>;
   private pase?: ReturnType<typeof setInterval>;

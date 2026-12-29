@@ -1,0 +1,168 @@
+<div class="lr" [ngStyle]="colores" [class.largo]="largo > 8" [class.muy-largo]="largo > 13">
+  <div class="lr-intro" *ngIf="data.showIntro && intro !== 'fuera'" [class.abriendo]="intro === 'abriendo'">
+    <div class="tarjeta" aria-hidden="true"><div class="mini" aria-hidden="true"><i class="oro m-corona"></i><span>{{ iniciales[0] }}{{ iniciales[1] }}</span></div><p>{{ data.heroText }}</p></div>
+    <div class="bolsillo" aria-hidden="true"><i class="oro m-rama izq"></i><i class="oro m-rama der"></i></div>
+    <svg class="filo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3L45 94Q50 104 55 94L100 3"/></svg>
+    <div class="solapa" aria-hidden="true">
+      <div><i class="oro m-rama izq"></i><i class="oro m-rama der"></i></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 3L45 94Q50 104 55 94L100 3"/></svg>
+    </div>
+    <button type="button" class="sello" (click)="abrir()" aria-label="Abrir la invitación">
+      <i class="m-corona" aria-hidden="true"></i>
+      <span aria-hidden="true">{{ iniciales[0] }}<b></b>{{ iniciales[1] }}</span>
+    </button>
+    <div class="lr-intro__texto">
+      <p class="nombres">{{ data.names1 }} <span>&amp;</span> {{ data.names2 }}</p>
+      <p>{{ data.introText }}</p>
+    </div>
+  </div>
+
+  <main class="lr-hoja">
+
+    <header class="lr-portada">
+      <i class="oro m-rama p-rama" aria-hidden="true"></i>
+      <div class="corona" aria-hidden="true">
+        <i class="oro m-corona"></i>
+        <p>{{ iniciales[0] }}<span></span>{{ iniciales[1] }}</p>
+      </div>
+      <p class="caps">{{ data.heroText }}</p>
+      <h1>{{ data.names1 }} <span>&amp;</span> {{ data.names2 }}</h1>
+      <p class="fecha">{{ fecha }}</p>
+      <p class="caps dia">{{ diaSemana }}</p>
+      <div class="p-foto" *ngIf="data.heroImage"><img [src]="data.heroImage" alt=""></div>
+      <div class="player" #reproductor *ngIf="data.showMusic && data.audioSrc" [class.sin-foto]="!data.heroImage">
+        <button type="button" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+        </button>
+        <div>
+          <p class="player__pre">{{ data.musicTitle }}</p>
+          <p class="player__cancion">{{ data.audioName }}</p>
+          <input type="range" min="0" step="1" [max]="duracion || 1" [value]="posicion" [disabled]="!duracion" [style.--p]="(duracion ? posicion / duracion * 100 : 0) + '%'" (input)="mover($event)" aria-label="Avance de la canción">
+          <p class="player__tiempo"><span>{{ minutos(posicion) }}</span><span *ngIf="duracion">{{ minutos(duracion) }}</span></p>
+        </div>
+      </div>
+    </header>
+
+    <div class="lr-crema">
+      <i class="oro m-rama c-rama" aria-hidden="true"></i>
+      <section class="lr-sec lr-bienvenida" #aparece *ngIf="data.showWelcome">
+        <h2>{{ data.welcomeTitle }}</h2>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+        <p>{{ data.welcomeText }}</p>
+      </section>
+
+      <section class="lr-sec lr-pasaje" #aparece *ngIf="data.showVerse && data.verseText">
+        <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.libro"/></svg>
+        <blockquote>{{ data.verseText }}</blockquote>
+        <p class="caps" *ngIf="data.verseRef">{{ data.verseRef }}</p>
+      </section>
+
+      <section class="lr-sec lr-cuenta" #aparece *ngIf="data.showCountdown">
+        <p class="caps">{{ data.countdownTitle }}</p>
+        <div class="cajas" role="timer">
+          <div><b>{{ cuenta.dias }}</b><span>{{ cuenta.dias === 1 ? 'día' : 'días' }}</span></div>
+          <div><b>{{ dos(cuenta.horas) }}</b><span>horas</span></div>
+          <div><b>{{ dos(cuenta.min) }}</b><span>min</span></div>
+          <div><b>{{ dos(cuenta.seg) }}</b><span>seg</span></div>
+        </div>
+      </section>
+
+      <section class="lr-sec lr-padres" #aparece *ngIf="data.showParents && padres.length">
+        <p class="caps">{{ data.parentsTitle }}</p>
+        <div class="familias"><ul *ngFor="let l of padres"><li *ngFor="let n of l">{{ n }}</li></ul></div>
+      </section>
+
+      <section class="lr-sec lr-dia" #aparece *ngIf="lugares.length">
+        <h2>{{ data.dayTitle }}</h2>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+        <article class="lr-lugar {{ l.clase }}" *ngFor="let l of lugares; trackBy: porIndice">
+          <img class="foto" *ngIf="l.foto" [src]="l.foto" alt="">
+          <svg class="medalla" viewBox="-15 -15 78 78" aria-hidden="true"><path [attr.d]="l.icono"/></svg>
+          <div>
+            <h3>{{ l.titulo }}</h3>
+            <p class="hora">{{ l.hora }}</p>
+            <p class="nombre">{{ l.sitio }}</p>
+            <p class="direccion">{{ l.direccion }}</p>
+            <a class="boton" *ngIf="l.mapa" [href]="l.mapa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.mapa"/></svg>Ver ubicación</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="lr-sec lr-programa" #aparece *ngIf="data.showItinerary && data.itinerary?.length">
+        <h2>{{ data.itineraryTitle }}</h2>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+        <ol>
+          <li *ngFor="let m of data.itinerary; trackBy: porIndice">
+            <svg class="medalla" viewBox="-15 -15 78 78" aria-hidden="true"><path [attr.d]="icono(m.icon)"/></svg>
+            <div><b>{{ m.time }}</b><span>{{ m.label }}</span></div>
+          </li>
+        </ol>
+      </section>
+
+      <app-tu-mesa *ngIf="data.showMesa && confirmation?.mesa" [mesa]="confirmation.mesa.name" [para]="confirmation.para"></app-tu-mesa>
+
+      <section class="lr-sec lr-vestuario" #aparece *ngIf="data.showDressCode">
+        <h2>{{ data.dressTitle }}</h2>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+        <p>{{ data.dressText }}</p>
+        <div class="colores" role="img" aria-label="Colores sugeridos"><i *ngFor="let c of coloresVestuario" [style.background]="c"></i></div>
+      </section>
+
+      <section class="lr-sec lr-fotos" #aparece *ngIf="data.showGallery && fotos.length">
+        <h2>{{ data.galleryTitle }}</h2>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+        <div class="carrete" tabindex="0" role="group" aria-label="Fotos"><img *ngFor="let f of fotos; let i = index; trackBy: porIndice" [src]="f" [alt]="'Foto ' + (i + 1)" loading="lazy"></div>
+      </section>
+    </div>
+
+    <div class="lr-verde">
+      <section class="lr-sec lr-regalo" #aparece *ngIf="data.showGift">
+        <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.sobre"/></svg>
+        <h2>{{ data.giftTitle }}</h2>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+        <p *ngIf="data.giftText">{{ data.giftText }}</p>
+        <img class="qr" *ngIf="data.giftImage" [src]="data.giftImage" alt="Código para el regalo">
+      </section>
+      <section class="lr-sec lr-confirma" #aparece>
+        <div class="arco">
+          <div class="mini" aria-hidden="true"><i class="oro m-corona"></i><span>{{ iniciales[0] }}{{ iniciales[1] }}</span></div>
+          <h2>{{ data.confirmTitle }}</h2>
+          <p>{{ data.confirmText }}</p>
+          <a class="boton dorado" [href]="data.confirmLink">{{ data.confirmButton }}</a>
+        </div>
+      </section>
+      <i class="oro m-rama v-rama" aria-hidden="true"></i>
+    </div>
+
+    <div class="lr-crema dos" *ngIf="data.showQuote">
+      <section class="lr-sec lr-frase" #aparece>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+        <blockquote>{{ data.quoteText }}</blockquote>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+      </section>
+    </div>
+
+    <footer class="lr-cierre" [class.sin-foto]="!data.closingImage">
+      <img *ngIf="data.closingImage" [src]="data.closingImage" alt="" loading="lazy">
+      <div class="lr-cierre__texto" #aparece>
+        <ng-container *ngIf="data.showClosing">
+          <h2>{{ data.closingTitle }}</h2>
+          <p class="mano">{{ data.closingText }}</p>
+        </ng-container>
+        <p class="caps">{{ data.names1 }} &amp; {{ data.names2 }}</p>
+        <i class="oro m-adorno" aria-hidden="true"></i>
+      </div>
+    </footer>
+  </main>
+
+  <ng-container *ngIf="data.showMusic && data.audioSrc">
+    <audio #audio [src]="data.audioSrc" loop preload="metadata" (play)="sonando = true" (pause)="sonando = false" (timeupdate)="alSonar()" (loadedmetadata)="alSonar()"></audio>
+    <button type="button" class="lr-musica" *ngIf="!reproductorVisible" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+    </button>
+  </ng-container>
+
+  <div class="lr-tonos" *ngIf="!data.isProduction && (intro === 'fuera' || !data.showIntro)" role="group" aria-label="Probar otro tono">
+    <button type="button" *ngFor="let t of nombresTono" [class.on]="t === tono" [style.background]="tonos[t].base" [attr.aria-label]="tonos[t].nombre" [attr.aria-pressed]="t === tono" [title]="tonos[t].nombre" (click)="probado = t"></button>
+  </div>
+</div>

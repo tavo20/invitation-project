@@ -341,6 +341,13 @@ export class MainService {
       active: true
     },
     {
+      id: 16,
+      slug: "laurel",
+      data: {}, // la plantilla trae su propio ejemplo
+      template: "laurel",
+      active: true
+    },
+    {
       id: "xv-lila-demo",
       slug: "xv-lila",
       data: {
