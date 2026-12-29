@@ -15,7 +15,7 @@ type Filtro = 'proximos' | 'pasados' | 'archivados';
 const TIPO_LABEL: Record<TipoEvento, string> = {
   boda: 'Boda', xv: 'XV años', cumpleanos: 'Cumpleaños', bautizo: 'Bautizo', otro: 'Evento',
 };
-const PLANTILLA_LABEL: Record<string, string> = { neblina: 'Neblina', xyz: 'Flow', 'sobre-amanecer': 'Sobre Amanecer' };
+const PLANTILLA_LABEL: Record<string, string> = { neblina: 'Neblina', xyz: 'Flow', 'sobre-amanecer': 'Sobre Amanecer', terciopelo: 'Terciopelo' };
 const DIA = 86400000;
 
 const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });

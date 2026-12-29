@@ -5,6 +5,8 @@ import { FlowPlantillaComponent, FLOW_DEFAULT_DATA } from '../plantillas/flow-pl
 import { FLOW_SCHEMA } from '../plantillas/flow-plantilla/flow-plantilla.schema';
 import { SobreAmanecerComponent, SOBRE_AMANECER_DEFAULT_DATA } from '../plantillas/sobre-amanecer/sobre-amanecer.component';
 import { SOBRE_AMANECER_SCHEMA } from '../plantillas/sobre-amanecer/sobre-amanecer.schema';
+import { TerciopeloComponent, TERCIOPELO_DEFAULT_DATA } from '../plantillas/terciopelo/terciopelo.component';
+import { TERCIOPELO_SCHEMA } from '../plantillas/terciopelo/terciopelo.schema';
 
 /**
  * Plantillas que el cliente puede editar con su link, por el nombre que tienen en `template`.
@@ -22,6 +24,13 @@ export const EDITABLE_TEMPLATES: Record<string, EditableTemplate> = {
     defaults: { ...SOBRE_AMANECER_DEFAULT_DATA },
     // la paleta se elige en el formulario, no con los botones de la demo
     previewOverrides: { isProduction: true },
+  },
+  terciopelo: {
+    component: TerciopeloComponent,
+    schema: TERCIOPELO_SCHEMA,
+    defaults: { ...TERCIOPELO_DEFAULT_DATA },
+    // el sello taparía la invitación en la vista previa
+    previewOverrides: { showIntro: false },
   },
   // Flow: en `home` se registra como "xyz"
   xyz: {

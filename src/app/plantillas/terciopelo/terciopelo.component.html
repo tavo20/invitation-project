@@ -1,0 +1,155 @@
+<div class="tc" [class.largo]="largo > 9" [class.muy-largo]="largo > 14">
+
+  <div class="tc-intro" *ngIf="data.showIntro && intro !== 'fuera'" [class.abriendo]="intro === 'abriendo'">
+    <div class="tc-hoja izq" aria-hidden="true">
+      <img class="a" src="assets/terciopelo/esquina-peonias.webp" alt="">
+      <img class="b" src="assets/terciopelo/esquina-ramas.webp" alt="">
+    </div>
+    <div class="tc-hoja der" aria-hidden="true">
+      <img class="a" src="assets/terciopelo/esquina-ramas.webp" alt="">
+      <img class="b" src="assets/terciopelo/esquina-peonias.webp" alt="">
+    </div>
+    <div class="tc-intro__centro">
+      <p class="tc-intro__nombres">{{ data.names1 }} <i>&amp;</i> {{ data.names2 }}</p>
+      <button type="button" class="tc-sello" (click)="abrir()" aria-label="Abrir la invitación">
+        <img src="assets/terciopelo/sello.webp" alt="" width="728" height="732">
+      </button>
+      <p class="tc-intro__texto">{{ data.introText }}</p>
+    </div>
+  </div>
+
+  <main class="tc-papel">
+    <header class="tc-portada">
+      <img class="esq sup-izq" src="assets/terciopelo/esquina-peonias.webp" alt="" aria-hidden="true">
+      <img class="tinta portada-rama" src="assets/terciopelo/rama-alta.webp" alt="" aria-hidden="true">
+      <img class="tinta portada-mariposa" src="assets/terciopelo/mariposa.webp" alt="" aria-hidden="true">
+      <div class="tc-portada__texto">
+        <h1>{{ data.names1 }} <span>&amp;</span> {{ data.names2 }}</h1>
+        <p class="caps">{{ data.heroText }}</p>
+        <div class="adorno" aria-hidden="true"></div>
+        <p class="fecha">{{ fecha }}</p>
+      </div>
+    </header>
+
+    <div class="tc-cruce" aria-hidden="true">
+      <!-- Cada lado es la misma pieza reflejada: así la unión no se nota -->
+      <div class="lomo izq"><img src="assets/terciopelo/esquina-ramas.webp" alt=""><img src="assets/terciopelo/esquina-ramas.webp" alt=""></div>
+      <div class="lomo der"><img src="assets/terciopelo/esquina-peonias.webp" alt=""><img src="assets/terciopelo/esquina-peonias.webp" alt=""></div>
+      <img class="cruce-sello" src="assets/terciopelo/sello.webp" alt="">
+    </div>
+
+    <section class="tc-sec tc-bienvenida" #aparece *ngIf="data.showWelcome">
+      <img class="tinta mariposa" src="assets/terciopelo/mariposa.webp" alt="" aria-hidden="true">
+      <h2>{{ data.welcomeTitle }}</h2>
+      <p>{{ data.welcomeText }}</p>
+      <div class="adorno" aria-hidden="true"></div>
+    </section>
+
+    <section class="tc-sec tc-cuenta" #aparece *ngIf="data.showCountdown">
+      <p class="grande">{{ data.countdownTitle }}</p>
+      <div class="cajas" role="timer">
+        <div><b>{{ cuenta.dias }}</b><span>{{ cuenta.dias === 1 ? 'día' : 'días' }}</span></div>
+        <div><b>{{ dos(cuenta.horas) }}</b><span>horas</span></div>
+        <div><b>{{ dos(cuenta.min) }}</b><span>min</span></div>
+        <div><b>{{ dos(cuenta.seg) }}</b><span>seg</span></div>
+      </div>
+    </section>
+
+    <section class="tc-sec tc-padres" #aparece *ngIf="data.showParents && padres.length">
+      <img class="tinta ramita" src="assets/terciopelo/ramita.webp" alt="" aria-hidden="true">
+      <p class="grande">{{ data.parentsTitle }}</p>
+      <div class="familias">
+        <ul *ngFor="let l of padres"><li *ngFor="let n of l">{{ n }}</li></ul>
+      </div>
+    </section>
+
+    <div class="tc-union" *ngIf="data.showItinerary && data.itinerary?.length" aria-hidden="true">
+      <div class="lomo izq"><img src="assets/terciopelo/esquina-ramas.webp" alt=""><img src="assets/terciopelo/esquina-ramas.webp" alt=""></div>
+      <img class="tinta u-rama" src="assets/terciopelo/rama-alta.webp" alt="">
+    </div>
+    <section class="tc-sec tc-programa" #aparece *ngIf="data.showItinerary && data.itinerary?.length">
+      <h2>{{ data.itineraryTitle }}</h2>
+      <ol>
+        <li *ngFor="let m of data.itinerary; trackBy: porIndice">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="icono(m)"/></svg>
+          <div><b>{{ m.time }}</b><span>{{ m.label }}</span></div>
+        </li>
+      </ol>
+    </section>
+
+    <app-tu-mesa *ngIf="data.showMesa && confirmation?.mesa" [mesa]="confirmation.mesa.name" [para]="confirmation.para"></app-tu-mesa>
+
+    <div class="tc-union" *ngIf="data.showPlace" aria-hidden="true">
+      <div class="lomo der"><img src="assets/terciopelo/esquina-peonias.webp" alt=""><img src="assets/terciopelo/esquina-peonias.webp" alt=""></div>
+      <img class="tinta u-ramita" src="assets/terciopelo/ramita.webp" alt="">
+    </div>
+    <section class="tc-sec tc-lugar" #aparece *ngIf="data.showPlace">
+      <h2>{{ data.placeTitle }}</h2>
+      <img class="dibujo" *ngIf="data.placeImage" [class.foto]="data.placeImage !== 'assets/terciopelo/hacienda.webp'" [src]="data.placeImage" alt="">
+      <div class="sitio">
+        <p class="caps" *ngIf="data.showReception">{{ data.ceremonyTitle }}</p>
+        <h3>{{ data.ceremonyPlace }}</h3>
+        <p>{{ data.ceremonyAddress }}</p>
+        <p class="hora">{{ data.ceremonyTime }}</p>
+        <a class="linea" *ngIf="data.ceremonyMapLink" [href]="data.ceremonyMapLink" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.200 7-12.500A7 7 0 0 0 5 9.500C5 14.800 12 22 12 22zm0-10a2.600 2.600 0 1 1 0-5.200 2.600 2.600 0 0 1 0 5.200z"/></svg>Ver en el mapa</a>
+      </div>
+      <div class="sitio" *ngIf="data.showReception">
+        <p class="caps">{{ data.receptionTitle }}</p>
+        <h3>{{ data.receptionPlace }}</h3>
+        <p>{{ data.receptionAddress }}</p>
+        <p class="hora">{{ data.receptionTime }}</p>
+        <a class="linea" *ngIf="data.receptionMapLink" [href]="data.receptionMapLink" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.200 7-12.500A7 7 0 0 0 5 9.500C5 14.800 12 22 12 22zm0-10a2.600 2.600 0 1 1 0-5.200 2.600 2.600 0 0 1 0 5.200z"/></svg>Ver en el mapa</a>
+      </div>
+    </section>
+
+    <div class="tc-union" *ngIf="data.showDressCode" aria-hidden="true">
+      <div class="lomo izq"><img src="assets/terciopelo/esquina-peonias.webp" alt=""><img src="assets/terciopelo/esquina-peonias.webp" alt=""></div>
+      <img class="tinta u-larga" src="assets/terciopelo/rama-larga.webp" alt="">
+    </div>
+    <section class="tc-sec tc-vestuario" #aparece *ngIf="data.showDressCode">
+      <h2>{{ data.dressTitle }}</h2>
+      <p>{{ data.dressText }}</p>
+      <div class="colores" *ngIf="data.dressColors?.length" role="img" aria-label="Colores sugeridos">
+        <i *ngFor="let c of data.dressColors" [style.background]="c"></i>
+      </div>
+      <div class="fotos" *ngIf="fotosVestuario.length">
+        <img *ngFor="let f of fotosVestuario" [src]="f" alt="Ejemplo de vestuario" loading="lazy">
+      </div>
+    </section>
+
+    <section class="tc-sec tc-regalo" #aparece *ngIf="data.showGift">
+      <svg class="sobre" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 6h56v36H4zM4 6l28 22L60 6M4 42l20-20M60 42L40 22"/></svg>
+      <h2>{{ data.giftTitle }}</h2>
+      <p>{{ data.giftText }}</p>
+    </section>
+
+    <div class="tc-union" aria-hidden="true">
+      <div class="lomo der"><img src="assets/terciopelo/esquina-ramas.webp" alt=""><img src="assets/terciopelo/esquina-ramas.webp" alt=""></div>
+      <img class="tinta u-mariposa" src="assets/terciopelo/mariposa.webp" alt="">
+    </div>
+    <section class="tc-sec tc-confirma" #aparece>
+      <h2>{{ data.confirmTitle }}</h2>
+      <p>{{ data.confirmText }}</p>
+      <a class="lleno" [href]="data.confirmLink">{{ data.confirmButton }}</a>
+    </section>
+
+    <footer class="tc-cierre" #aparece>
+      <img class="tinta cierre-rama" src="assets/terciopelo/rama-larga.webp" alt="" aria-hidden="true">
+      <h2 *ngIf="data.showClosing">{{ data.closingText }}</h2>
+      <p class="firma">{{ data.names1 }} <i>&amp;</i> {{ data.names2 }}</p>
+      <div class="cierre-esquinas" aria-hidden="true">
+        <img class="esq inf-izq" src="assets/terciopelo/esquina-peonias.webp" alt="">
+        <img class="esq inf-der" src="assets/terciopelo/esquina-ramas.webp" alt="">
+      </div>
+    </footer>
+  </main>
+
+  <ng-container *ngIf="data.showMusic && data.audioSrc">
+    <audio #audio [src]="data.audioSrc" loop preload="none" (play)="sonando = true" (pause)="sonando = false"></audio>
+    <button type="button" class="tc-musica" [class.sonando]="sonando" *ngIf="intro === 'fuera'" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+    </button>
+  </ng-container>
+</div>

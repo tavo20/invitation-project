@@ -334,6 +334,13 @@ export class MainService {
       active: true
     },
     {
+      id: 15,
+      slug: "terciopelo",
+      data: {}, // la plantilla trae su propio ejemplo
+      template: "terciopelo",
+      active: true
+    },
+    {
       id: "xv-lila-demo",
       slug: "xv-lila",
       data: {

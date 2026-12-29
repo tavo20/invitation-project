@@ -164,6 +164,11 @@ input {
     color: #F6F1EA;
     .pre, .dt { color: #E3C9CF; }
   }
+  &[data-tpl="terciopelo"] {
+    background: url(/assets/terciopelo/esquina-peonias.webp) 0 0 / 48% no-repeat, #F4E9DC;
+    color: #682A34;
+    .pre, .dt { color: #7A4148; }
+  }
   &[data-tpl="xyz"] {
     background: radial-gradient(80% 70% at 50% 40%, #2C3A2E 0%, #141A15 100%);
     color: #EDE6D6;

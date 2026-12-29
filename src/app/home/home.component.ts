@@ -13,6 +13,7 @@ import { ShowcaseComponent } from '../showcase/showcase.component';
 import { LauraJuanComponent } from '../plantillas/laura-juan/laura-juan.component';
 import { AzulGrisColoresComponent } from '../plantillas/azul-gris-colores/azul-gris-colores.component';
 import { NeblinaComponent } from '../plantillas/neblina/neblina.component';
+import { TerciopeloComponent } from '../plantillas/terciopelo/terciopelo.component';
 import { SobreAmanecerComponent } from '../plantillas/sobre-amanecer/sobre-amanecer.component';
 import { XvLilaComponent } from '../plantillas/xv-lila/xv-lila.component';
 import { BabyComponent } from '../plantillas/baby/baby.component';
@@ -49,6 +50,7 @@ export class HomeComponent {
     "azul-gris-colores": LauraJuanComponent,
     "neblina": NeblinaComponent,
     "sobre-amanecer": SobreAmanecerComponent,
+    "terciopelo": TerciopeloComponent,
     "xv-lila": XvLilaComponent,
     "baby": BabyComponent,
     "arco-verde": ArcoVerdeComponent,
