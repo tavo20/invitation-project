@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -57,6 +57,8 @@ export class InvitationEditorComponent implements OnInit, OnDestroy {
   uploading: Record<string, boolean> = {};
   toast = '';
 
+  /** Dónde iba el formulario al pasar a la vista previa, en celular. */
+  private formScroll = 0;
   private saveTimer?: ReturnType<typeof setTimeout>;
   private saving: Promise<void> | null = null;
   private toastTimer?: ReturnType<typeof setTimeout>;
@@ -65,6 +67,8 @@ export class InvitationEditorComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private editor: InvitationEditorService,
+    private cdr: ChangeDetectorRef,
+    private host: ElementRef<HTMLElement>,
   ) {}
 
   get isMock(): boolean {
@@ -323,13 +327,33 @@ export class InvitationEditorComponent implements OnInit, OnDestroy {
     }
   }
 
-  toggleSection(index: number): void {
+  toggleSection(index: number, event: Event): void {
+    const head = event.currentTarget as HTMLElement;
+    const before = head.getBoundingClientRect().top;
     this.openSection = this.openSection === index ? -1 : index;
+    this.cdr.detectChanges();
+
+    // La sección que se cierra puede estar arriba: el título tocado se queda donde estaba
+    window.scrollBy({ top: head.getBoundingClientRect().top - before, behavior: 'instant' });
+    if (this.openSection === index) this.showSection(head);
     this.scrollPreview();
   }
 
+  /** Si lo que se abrió quedó tapado por la barra o muy abajo, lo sube para que se vean sus campos. */
+  private showSection(head: HTMLElement): void {
+    const top = head.getBoundingClientRect().top;
+    const limit = (this.host.nativeElement.querySelector('.bar')?.getBoundingClientRect().bottom ?? 0) + 10;
+    if (top >= limit && top < window.innerHeight * 0.45) return;
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: top - limit, behavior: quieto ? 'instant' : 'smooth' });
+  }
+
   showMobileView(view: 'form' | 'preview'): void {
+    if (view === this.mobileView) return;
+    if (view === 'preview') this.formScroll = window.scrollY;
     this.mobileView = view;
+    this.cdr.detectChanges();
+    window.scrollTo({ top: view === 'form' ? this.formScroll : 0, behavior: 'instant' });
     // el iframe estaba oculto: al mostrarlo, llevarlo a la sección que se está editando
     if (view === 'preview') this.scrollPreview();
   }

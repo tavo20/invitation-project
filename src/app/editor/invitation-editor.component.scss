@@ -193,6 +193,7 @@ input[type='file'] {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow-anchor: none; // la posición al abrir y cerrar secciones la cuida toggleSection
 }
 
 .sec {
@@ -267,6 +268,7 @@ input[type='file'] {
   font: 16px var(--font-ui); // 16px evita el zoom automático en iPhone
   color: var(--ink);
   box-sizing: border-box;
+  scroll-margin: 170px 0 24px; // al enfocarlo no queda debajo de la barra fija
 
   &:focus {
     outline: 2px solid var(--accent);
@@ -622,9 +624,18 @@ input[type='file'] {
     box-shadow: 0 8px 24px rgba(43, 36, 32, 0.12);
   }
 
-  .phone__screen {
-    height: calc(100dvh - 210px);
-    border-radius: 18px;
+  .phone__screen { border-radius: 18px; }
+
+  // La vista previa ocupa justo la pantalla: solo se mueve la invitación, no la página
+  .ed--preview {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+
+    .bar, .tabs { flex: none; }
+    .layout { flex: 1; width: 100%; min-height: 0; padding-bottom: 12px; box-sizing: border-box; }
+    .preview, .phone, .phone__screen { height: 100%; }
   }
 }
 

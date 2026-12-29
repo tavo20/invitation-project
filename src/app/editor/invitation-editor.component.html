@@ -1,4 +1,4 @@
-<div class="ed">
+<div class="ed" [class.ed--preview]="mobileView === 'preview'">
 
   <div class="ed__state" *ngIf="loading">
     <span class="spinner" aria-hidden="true"></span>
@@ -67,7 +67,7 @@
 
       <form class="form" [class.is-hidden-mobile]="mobileView !== 'form'" (submit)="$event.preventDefault()">
         <section class="sec" *ngFor="let section of template.schema.sections; let s = index" [class.is-open]="openSection === s">
-          <button type="button" class="sec__head" (click)="toggleSection(s)" [attr.aria-expanded]="openSection === s">
+          <button type="button" class="sec__head" (click)="toggleSection(s, $event)" [attr.aria-expanded]="openSection === s">
             <span>{{ section.title }}</span>
             <span class="sec__chevron" aria-hidden="true">⌄</span>
           </button>
