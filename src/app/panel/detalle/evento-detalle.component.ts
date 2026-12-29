@@ -79,12 +79,12 @@ export class EventoDetalleComponent implements OnInit {
       this.ev = await this.eventos.detalle(this.id);
       this.title.setTitle(this.auth.titulo(this.ev.nombre));
       if (!this.ev.modulos.invitacion && this.tab !== 'links') this.tab = 'links';
-      if (!this.ev.modulos.galeria || !this.ev.modulos.invitacion) {
+      this.precioCompleta = this.ev.precioCompleta ?? null;
+      if (!this.ev.modulos.invitacion) {
         this.eventos.catalogo().then(c => {
-          this.precioCompleta = c.precios.completa;
           this.plantillas = c.plantillas;
           this.plantillaUpgrade = c.plantillas[0]?.key || '';
-        }).catch(() => (this.precioCompleta = null));
+        }).catch(() => undefined);
       }
     } catch (e) {
       if (!this.auth.isLoggedIn()) {
@@ -139,7 +139,8 @@ export class EventoDetalleComponent implements OnInit {
   }
 
   get precio(): string {
-    return this.ev ? cop.format(this.ev.cobro.precio) : '';
+    const c = this.ev?.cobro;
+    return c ? cop.format(c.estado === 'pendiente' ? c.saldo ?? c.precio : c.precio) : '';
   }
 
   readonly limite = textoLimite;
@@ -158,7 +159,20 @@ export class EventoDetalleComponent implements OnInit {
   // ===== Pasar a Completa =====
 
   get precioUpgrade(): string {
-    return this.precioCompleta != null ? cop.format(this.precioCompleta) : '';
+    return this.precioCompleta ? cop.format(this.precioCompleta) : '';
+  }
+
+  /** Ya pagó algo (o todo): solo queda por pagar la diferencia. */
+  get diferencia(): string {
+    const c = this.ev?.cobro;
+    if (!c || this.precioCompleta == null || c.estado === 'cortesia') return '';
+    const abonado = c.abonado ?? (c.estado === 'pagado' ? c.precio : 0);
+    return abonado > 0 || c.estado === 'pagado' ? cop.format(Math.max(0, this.precioCompleta - abonado)) : '';
+  }
+
+  get abonado(): string {
+    const c = this.ev?.cobro;
+    return c?.estado === 'pendiente' && c.abonado ? `Ya pagaste ${cop.format(c.abonado)} de ${cop.format(c.precio)}` : '';
   }
 
   /** Bajar de paquete lo hace solo el admin: el planner nos escribe. */
@@ -184,7 +198,7 @@ export class EventoDetalleComponent implements OnInit {
     try {
       const [a, b] = this.ev.nombre.split('&').map(x => x.trim());
       const r = await this.eventos.agregarInvitacion(this.ev._id, this.plantillaUpgrade, { a: a || '', b: b || '' });
-      this.ev = { ...this.ev, modulos: r.modulos, cobro: r.cobro, links: r.links, plantilla: r.plantilla };
+      this.ev = { ...this.ev, modulos: r.modulos, cobro: r.cobro, limitePago: r.limitePago, links: r.links, plantilla: r.plantilla };
       this.confirmandoUpgrade = false;
       this.setTab('links');
     } catch (e) {
@@ -200,7 +214,7 @@ export class EventoDetalleComponent implements OnInit {
     this.errorUpgrade = '';
     try {
       const r = await this.eventos.activarExperiencia(this.ev._id);
-      this.ev = { ...this.ev, modulos: r.modulos, cobro: r.cobro, links: r.links };
+      this.ev = { ...this.ev, modulos: r.modulos, cobro: r.cobro, limitePago: r.limitePago, links: r.links };
       this.confirmandoUpgrade = false;
       this.setTab('links');
     } catch (e) {

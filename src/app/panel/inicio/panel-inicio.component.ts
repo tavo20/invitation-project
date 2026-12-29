@@ -137,7 +137,7 @@ export class PanelInicioComponent implements OnInit {
   }
 
   precio(e: PanelEventoCard): string {
-    return cop.format(e.cobro.precio);
+    return cop.format(e.cobro.estado === 'pendiente' ? e.cobro.saldo ?? e.cobro.precio : e.cobro.precio);
   }
 
   cobro(e: PanelEventoCard): string {

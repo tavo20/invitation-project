@@ -48,7 +48,7 @@ const enFiltro = (e: AdminEvento, f: Filtro): boolean => {
             <ng-container *ngIf="e.modulos.invitacion; else sinInv">{{ e.confirmaciones?.confirmados || 0 }} confirmados<small>{{ e.confirmaciones?.pendientes || 0 }} por confirmar</small></ng-container>
             <ng-template #sinInv>Sin invitación</ng-template>
           </span>
-          <span class="c der"><i class="pago" [attr.data-e]="e.cobro.estado">{{ cobro[e.cobro.estado] }}</i><small>{{ plata(e.cobro.precio) }}</small></span>
+          <span class="c der"><i class="pago" [attr.data-e]="e.cobro.estado">{{ cobro[e.cobro.estado] }}</i><small>{{ plata(e.cobro.estado === 'pendiente' ? e.cobro.saldo : e.cobro.precio) }}</small></span>
         </a>
       </li>
     </ul>

@@ -2,14 +2,14 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { EstadoCobro, PanelLinks } from '../panel.models';
+import { EstadoCobro, PanelLinks, PanelPlantilla } from '../panel.models';
 import { guardarLlave } from '../../shared/evento-access/evento-access';
 import { textoLimite } from '../limite-pago';
 import { AdminService } from './admin.service';
 import { AdminEventoDetalle, LinkRenovable } from './admin.models';
 import { AdminMensajeComponent } from './admin-mensaje.component';
 import { mensajeNovios } from './admin.mensajes';
-import { COBRO_LABEL, PLAN_LABEL, cuentaDias, fechaCorta, fechaHora, plantillaNombre, plata } from './admin.util';
+import { COBRO_LABEL, PLAN_LABEL, PRECIOS_DIRECTOS, cuentaDias, fechaCorta, fechaHora, plantillaNombre, plata } from './admin.util';
 
 interface FilaLink {
   key: keyof PanelLinks;
@@ -34,7 +34,7 @@ const LINKS: FilaLink[] = [
 ];
 const dos = (n: number) => String(n).padStart(2, '0');
 
-type Zona = 'cobro' | 'datos' | 'direccion' | 'fotos' | 'links';
+type Zona = 'cobro' | 'datos' | 'direccion' | 'plan' | 'links';
 
 @Component({
   selector: 'app-admin-evento',
@@ -67,7 +67,8 @@ export class AdminEventoComponent implements OnInit {
   fCobro = { estado: 'pendiente' as EstadoCobro, precio: 0 as number | null, promocion: '', nota: '' };
   fDatos = { nombre: '', fecha: '', hora: '', lugar: '' };
   fSlug = '';
-  fFotos = { precio: null as number | null, promocion: '' };
+  fPlan = { precio: null as number | null, promocion: '', plantilla: '' };
+  plantillas: PanelPlantilla[] = [];
 
   copiado = '';
   porRenovar: LinkRenovable | '' = '';
@@ -80,6 +81,7 @@ export class AdminEventoComponent implements OnInit {
     this.errorCarga = '';
     try {
       this.poner(await this.admin.evento(this.id));
+      void this.prepararPlan();
     } catch (e) {
       this.errorCarga = (e as Error).message;
     }
@@ -162,13 +164,41 @@ export class AdminEventoComponent implements OnInit {
     });
   }
 
-  activarFotos(): void {
-    const { precio, promocion } = this.fFotos;
-    if (precio === null || precio < 0) return this.malo('fotos', 'Escribe el precio total del evento');
-    this.hacer('fotos', 'Fotos y música activadas', async () => {
-      await this.admin.activarFotosMusica(this.ev!, { precio, promocion });
-      await this.recargar();
-      this.ponerCobro();
+  get completo(): boolean {
+    const m = this.ev!.modulos;
+    return m.invitacion && m.galeria && m.musica;
+  }
+
+  /** Lo que faltaría por cobrar con el precio total escrito. */
+  get faltaria(): number {
+    return Math.max(0, (this.fPlan.precio || 0) - (this.ev!.cobro.abonado || 0));
+  }
+
+  /** Total sugerido: lo acordado más la diferencia entre los dos planes en los precios de ese cliente. */
+  private async prepararPlan(): Promise<void> {
+    const e = this.ev!;
+    if (this.completo) return;
+    try {
+      const k = await this.admin.catalogo();
+      const c = k.clientes.find(x => x._id === e.cliente?._id);
+      const precios = c?.directa ? PRECIOS_DIRECTOS : c?.precios || k.precios;
+      const actual = precios[e.cobro.plan];
+      const base = e.cobro.estado === 'cortesia' ? 0 : e.cobro.precio;
+      this.fPlan.precio = actual === null || precios.completa === null ? null : base + Math.max(0, precios.completa - actual);
+      this.plantillas = k.plantillas;
+      this.fPlan.plantilla = k.plantillas[0]?.key || '';
+    } catch (err) {
+      this.malo('plan', (err as Error).message);
+    }
+  }
+
+  subirPlan(): void {
+    const { precio, promocion, plantilla } = this.fPlan;
+    if (precio === null || precio < 0) return this.malo('plan', 'Escribe el precio total del evento');
+    const conInvitacion = this.ev!.modulos.invitacion;
+    const [a = '', b = ''] = this.ev!.nombre.split('&').map(x => x.trim());
+    this.hacer('plan', 'El evento ya está en plan Completa', async () => {
+      this.poner(await this.admin.subirPlan(this.id, { precio, promocion, ...(conInvitacion ? {} : { plantilla, nombres: { a, b } }) }));
     });
   }
 
@@ -189,7 +219,6 @@ export class AdminEventoComponent implements OnInit {
     this.ponerDatos(e);
     this.ponerCobro();
     this.fSlug = e.slug || '';
-    this.fFotos.precio = e.cobro.precio;
   }
 
   private ponerCobro(): void {

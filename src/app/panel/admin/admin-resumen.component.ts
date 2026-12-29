@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { diasLimite } from '../limite-pago';
 import { AdminService } from './admin.service';
 import { AdminEvento } from './admin.models';
-import { cuentaDias, diasPara, fechaCorta, mesClave, plata, porCercania, sumaPrecio } from './admin.util';
+import { cuentaDias, diasPara, fechaCorta, mesClave, plata, porCercania, sumaPagos, sumaSaldo, PLAN_LABEL } from './admin.util';
 
 interface Alerta {
   e: AdminEvento;
@@ -24,12 +24,12 @@ interface Alerta {
       <a class="stat" routerLink="/panel/admin/eventos">
         <span>Eventos próximos</span><b>{{ proximos().length }}</b><small>{{ en30() }} en los próximos 30 días</small>
       </a>
-      <a class="stat warn" routerLink="/panel/admin/cobros">
-        <span>Por cobrar</span><b>{{ plata(suma(pendientes())) }}</b>
+      <a class="stat warn" routerLink="/panel/admin/cobros" [queryParams]="{ mes: 'todos' }">
+        <span>Por cobrar</span><b>{{ plata(porCobrar()) }}</b>
         <small>{{ pendientes().length }} {{ pendientes().length === 1 ? 'evento' : 'eventos' }}</small>
       </a>
       <div class="stat ok">
-        <span>Cobrado este mes</span><b>{{ plata(cobradoMes()) }}</b><small>{{ plata(suma(pagados())) }} en total</small>
+        <span>Cobrado este mes</span><b>{{ plata(cobradoMes()) }}</b><small>{{ plata(cobrado()) }} en total</small>
       </div>
       <div class="stat">
         <span>Invitados confirmados</span><b>{{ confirmados() }}</b><small>en eventos próximos</small>
@@ -67,7 +67,6 @@ interface Alerta {
 export class AdminResumenComponent {
   private readonly admin = inject(AdminService);
   readonly plata = plata;
-  readonly suma = sumaPrecio;
   readonly fecha = fechaCorta;
   readonly dias = cuentaDias;
 
@@ -77,11 +76,9 @@ export class AdminResumenComponent {
   readonly conFecha = computed(() => this.proximos().filter(e => e.fecha).slice(0, 6));
   readonly en30 = computed(() => this.proximos().filter(e => e.fecha && diasPara(e.fecha)! <= 30).length);
   readonly pendientes = computed(() => this.todos().filter(e => e.cobro.estado === 'pendiente'));
-  readonly pagados = computed(() => this.todos().filter(e => e.cobro.estado === 'pagado'));
-  readonly cobradoMes = computed(() => {
-    const mes = mesClave(new Date().toISOString());
-    return sumaPrecio(this.pagados().filter(e => mesClave(e.cobro.pagadoEn) === mes));
-  });
+  readonly porCobrar = computed(() => sumaSaldo(this.todos()));
+  readonly cobrado = computed(() => sumaPagos(this.todos()));
+  readonly cobradoMes = computed(() => sumaPagos(this.todos(), mesClave(new Date().toISOString())));
   readonly confirmados = computed(() => this.proximos().reduce((t, e) => t + (e.confirmaciones?.confirmados || 0), 0));
 
   readonly alertas = computed<Alerta[]>(() => {
@@ -96,6 +93,8 @@ export class AdminResumenComponent {
       }
       if (e.estado !== 'activo') continue;
       const hace = diasPara(e.fechaCambiadaEn);
+      const subio = diasPara(e.planSubidoEn);
+      if (subio !== null && subio >= -14 && e.planAnterior) out.push({ e, texto: `Subió de ${PLAN_LABEL[e.planAnterior]} a Completa`, grave: false });
       if (hace !== null && hace >= -14) out.push({ e, texto: `Cambió la fecha: era ${fechaCorta(e.fechaAnterior)}`, grave: false });
       if (d === null) out.push({ e, texto: 'Le falta la fecha', grave: false });
       else if (d >= 0 && d <= 21 && e.modulos.invitacion && !e.confirmaciones?.confirmados) {

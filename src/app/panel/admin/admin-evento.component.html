@@ -28,7 +28,8 @@
     <div class="stat"><span>Por confirmar</span><b>{{ c.pendientes }}</b><small>personas</small></div>
     <div class="stat"><span>No asisten</span><b>{{ c.cancelados }}</b><small>invitaciones</small></div>
     <div class="stat" [class.warn]="ev.cobro.estado === 'pendiente'" [class.ok]="ev.cobro.estado === 'pagado'">
-      <span>{{ nombreCobro[ev.cobro.estado] }}</span><b>{{ plata(ev.cobro.precio) }}</b>
+      <span>{{ nombreCobro[ev.cobro.estado] }}</span><b>{{ plata(ev.cobro.estado === 'pendiente' ? ev.cobro.saldo : ev.cobro.precio) }}</b>
+      <small *ngIf="ev.cobro.estado === 'pendiente' && ev.cobro.abonado">ya pagó {{ plata(ev.cobro.abonado) }} de {{ plata(ev.cobro.precio) }}</small>
       <small>{{ ev.cobro.pagadoEn ? 'el ' + fecha(ev.cobro.pagadoEn) : limite(ev.limitePago) || ev.cobro.promocion }}</small>
     </div>
   </section>
@@ -66,7 +67,7 @@
       <div class="seg" role="group" aria-label="Estado del cobro">
         <button type="button" *ngFor="let s of estados" [attr.data-e]="s" [class.on]="fCobro.estado === s" [attr.aria-pressed]="fCobro.estado === s" (click)="fCobro.estado = s">{{ nombreCobro[s] }}</button>
       </div>
-      <label for="ae-precio">Precio (COP)</label>
+      <label for="ae-precio">Precio total (COP)</label>
       <input id="ae-precio" name="precio" type="number" min="0" step="1000" inputmode="numeric" [(ngModel)]="fCobro.precio">
       <label for="ae-promo">Promoción (el cliente la ve)</label>
       <input id="ae-promo" name="promo" maxlength="80" [(ngModel)]="fCobro.promocion">
@@ -112,17 +113,23 @@
       <button type="submit" class="btn" [disabled]="!!ocupado || !fSlug.trim() || fSlug.trim() === ev.slug">{{ ocupado === 'direccion' ? 'Cambiando…' : 'Cambiar dirección' }}</button>
     </form>
 
-    <form class="caja" *ngIf="!ev.modulos.galeria || !ev.modulos.musica || aviso?.zona === 'fotos'" (ngSubmit)="activarFotos()" novalidate>
-      <h2>Fotos y música</h2>
-      <ng-container *ngIf="!ev.modulos.galeria || !ev.modulos.musica">
-        <p class="nada">Activa el álbum y la música del DJ en este evento.</p>
-        <label for="ae-fp">Precio total del evento (COP)</label>
-        <input id="ae-fp" name="fp" type="number" min="0" step="1000" inputmode="numeric" [(ngModel)]="fFotos.precio">
-        <label for="ae-fm">Promoción (opcional)</label>
-        <input id="ae-fm" name="fm" maxlength="80" [(ngModel)]="fFotos.promocion">
-        <button type="submit" class="btn" [disabled]="!!ocupado">{{ ocupado === 'fotos' ? 'Activando…' : 'Activar fotos y música' }}</button>
+    <form class="caja" (ngSubmit)="subirPlan()" novalidate>
+      <h2>Plan</h2>
+      <p class="nada" *ngIf="completo">Completa: invitación, confirmaciones, mesas, fotos y música.</p>
+      <ng-container *ngIf="!completo">
+        <p class="nada">Hoy es {{ plan[ev.cobro.plan] }}. Al pasar a Completa se {{ ev.modulos.invitacion ? 'agregan el álbum de fotos y la música del DJ' : 'agregan la invitación, las confirmaciones y las mesas' }}.</p>
+        <ng-container *ngIf="!ev.modulos.invitacion">
+          <label for="ae-pt">Plantilla de la invitación</label>
+          <select id="ae-pt" name="pt" [(ngModel)]="fPlan.plantilla"><option *ngFor="let p of plantillas" [value]="p.key">{{ p.nombre }}</option></select>
+        </ng-container>
+        <label for="ae-pp">Precio total del evento (COP)</label>
+        <input id="ae-pp" name="pp" type="number" min="0" step="1000" inputmode="numeric" [(ngModel)]="fPlan.precio">
+        <p class="nada" *ngIf="ev.cobro.abonado">Ya pagó {{ plata(ev.cobro.abonado) }}. Quedarían por cobrar <b>{{ plata(faltaria) }}</b>.</p>
+        <label for="ae-pm">Promoción (opcional, el cliente la ve)</label>
+        <input id="ae-pm" name="pm" maxlength="80" [(ngModel)]="fPlan.promocion">
+        <button type="submit" class="btn" [disabled]="!!ocupado">{{ ocupado === 'plan' ? 'Activando…' : 'Pasar a Completa' }}</button>
       </ng-container>
-      <ng-container *ngTemplateOutlet="av; context: { $implicit: 'fotos' }"></ng-container>
+      <ng-container *ngTemplateOutlet="av; context: { $implicit: 'plan' }"></ng-container>
     </form>
   </section>
 </ng-container>

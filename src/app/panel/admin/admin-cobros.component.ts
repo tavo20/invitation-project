@@ -1,12 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EstadoCobro } from '../panel.models';
 import { textoLimite } from '../limite-pago';
 import { AdminService } from './admin.service';
 import { AdminEvento } from './admin.models';
-import { COBRO_LABEL, PLAN_LABEL, fechaCorta, mesClave, mesNombre, plata, porCercania, sumaPrecio } from './admin.util';
+import { COBRO_LABEL, PLAN_LABEL, fechaCorta, mesActual, mesClave, mesNombre, mesesSeguidos, plata, porCercania, sumaPagos, sumaSaldo } from './admin.util';
 
 @Component({
   selector: 'app-admin-cobros',
@@ -25,17 +25,21 @@ import { COBRO_LABEL, PLAN_LABEL, fechaCorta, mesClave, mesNombre, plata, porCer
         <optgroup label="Mes del evento">
           <option *ngFor="let m of meses()" [value]="'e:' + m">{{ mesNombre(m) }}</option>
         </optgroup>
-        <optgroup label="Mes en que pagaron" *ngIf="mesesPago().length">
+        <optgroup label="Mes en que pagaron">
           <option *ngFor="let m of mesesPago()" [value]="'p:' + m">Pagado en {{ mesNombre(m) | lowercase }}</option>
         </optgroup>
       </select>
     </div>
 
     <section class="stats tres">
-      <div class="stat warn"><span>Por cobrar</span><b>{{ plata(total('pendiente')) }}</b><small>{{ de('pendiente').length }} eventos</small></div>
-      <div class="stat ok"><span>Cobrado</span><b>{{ plata(total('pagado')) }}</b><small>{{ de('pagado').length }} eventos</small></div>
+      <div class="stat warn"><span>Por cobrar</span><b>{{ plata(porCobrar()) }}</b><small>{{ de('pendiente').length }} {{ de('pendiente').length === 1 ? 'evento' : 'eventos' }}</small></div>
+      <div class="stat ok"><span>Cobrado</span><b>{{ plata(cobrado()) }}</b><small>{{ de('pagado').length }} {{ de('pagado').length === 1 ? 'evento pagado' : 'eventos pagados' }}</small></div>
       <div class="stat"><span>Cortesías</span><b>{{ de('cortesia').length }}</b><small>sin cobro</small></div>
     </section>
+
+    <p class="hecho" *ngIf="enOtrosMeses() as otros">
+      En otros meses hay {{ plata(otros) }} por cobrar. <button type="button" (click)="mes.set(''); estado.set('pendiente')">Ver todos los meses</button>
+    </p>
 
     <section class="caja" *ngIf="deudores().length">
       <h2>Quién debe</h2>
@@ -63,7 +67,7 @@ import { COBRO_LABEL, PLAN_LABEL, fechaCorta, mesClave, mesNombre, plata, porCer
     <ul class="filas" *ngIf="de(estado()).length">
       <li class="fila cobro" *ngFor="let e of de(estado()); trackBy: id">
         <a class="t" [routerLink]="['/panel/admin/eventos', e._id]">{{ e.nombre }}<small>{{ e.cliente?.nombre }} · {{ fecha(e.fecha) }}</small></a>
-        <span class="c">{{ plata(e.cobro.precio) }}<small>{{ plan[e.cobro.plan] }}<ng-container *ngIf="e.cobro.promocion"> · {{ e.cobro.promocion }}</ng-container></small></span>
+        <span class="c">{{ plata(e.cobro.estado === 'pendiente' ? e.cobro.saldo : e.cobro.precio) }}<small>{{ plan[e.cobro.plan] }}<ng-container *ngIf="e.cobro.estado === 'pendiente' && e.cobro.abonado"> · ya pagó {{ plata(e.cobro.abonado) }} de {{ plata(e.cobro.precio) }}</ng-container><ng-container *ngIf="e.cobro.promocion"> · {{ e.cobro.promocion }}</ng-container></small></span>
         <span class="c nota"><ng-container *ngIf="e.cobro.pagadoEn">Pagado el {{ fecha(e.cobro.pagadoEn) }}</ng-container><ng-container *ngIf="e.limitePago">{{ limite(e.limitePago) }}</ng-container><small>{{ e.cobro.nota }}</small></span>
         <div class="seg" role="group" [attr.aria-label]="'Cobro de ' + e.nombre">
           <button type="button" *ngFor="let s of estados" [attr.data-e]="s" [class.on]="e.cobro.estado === s" [attr.aria-pressed]="e.cobro.estado === s"
@@ -86,19 +90,21 @@ export class AdminCobrosComponent {
 
   readonly cliente = signal('');
   /** 'e:2027-01' = mes del evento · 'p:2026-12' = mes en que pagaron. */
-  readonly mes = signal('');
+  readonly mes = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('mes') === 'todos' ? '' : 'e:' + mesActual());
   readonly estado = signal<EstadoCobro>('pendiente');
   readonly guardando = signal('');
   readonly error = signal('');
   readonly hecho = signal<{ e: AdminEvento; de: EstadoCobro; a: EstadoCobro } | null>(null);
 
-  readonly meses = computed(() => [...new Set((this.admin.eventos() || []).map(e => mesClave(e.fecha)))].sort().reverse());
+  readonly meses = computed(() => mesesSeguidos((this.admin.eventos() || []).map(e => mesClave(e.fecha))));
   readonly mesesPago = computed(() =>
-    [...new Set((this.admin.eventos() || []).map(e => mesClave(e.cobro.pagadoEn)).filter(Boolean))].sort().reverse());
+    mesesSeguidos((this.admin.eventos() || []).flatMap(e => (e.cobro.pagos || []).map(p => mesClave(p.fecha))).filter(Boolean)));
   private readonly enMes = computed(() => {
     const [tipo, m] = this.mes().split(':');
     const todos = this.admin.eventos() || [];
-    return todos.filter(e => !tipo || mesClave(tipo === 'p' ? e.cobro.pagadoEn : e.fecha) === m).sort(porCercania);
+    const entra = (e: AdminEvento) =>
+      !tipo || (tipo === 'p' ? (e.cobro.pagos || []).some(p => mesClave(p.fecha) === m) : mesClave(e.fecha) === m);
+    return todos.filter(entra).sort(porCercania);
   });
   private readonly base = computed(() => this.enMes().filter(e => !this.cliente() || e.cliente?._id === this.cliente()));
 
@@ -109,7 +115,7 @@ export class AdminCobrosComponent {
       if (e.cobro.estado !== 'pendiente' || !e.cliente) continue;
       const d = m.get(e.cliente._id) || { id: e.cliente._id, nombre: e.cliente.nombre, n: 0, debe: 0 };
       d.n += 1;
-      d.debe += e.cobro.precio || 0;
+      d.debe += e.cobro.saldo || 0;
       m.set(d.id, d);
     }
     return [...m.values()].sort((a, b) => b.debe - a.debe);
@@ -123,8 +129,19 @@ export class AdminCobrosComponent {
   de(s: EstadoCobro): AdminEvento[] {
     return this.base().filter(e => e.cobro.estado === s);
   }
-  total(s: EstadoCobro): number {
-    return sumaPrecio(this.de(s));
+  porCobrar(): number {
+    return sumaSaldo(this.base());
+  }
+  /** Lo que falta por cobrar fuera del mes de evento elegido. */
+  enOtrosMeses(): number {
+    if (!this.mes().startsWith('e:')) return 0;
+    const todos = (this.admin.eventos() || []).filter(e => !this.cliente() || e.cliente?._id === this.cliente());
+    return sumaSaldo(todos) - this.porCobrar();
+  }
+  /** Con un mes de pago elegido, solo lo recibido ese mes. */
+  cobrado(): number {
+    const [tipo, m] = this.mes().split(':');
+    return sumaPagos(this.base(), tipo === 'p' ? m : '');
   }
 
   async cambiar(e: AdminEvento, estado: EstadoCobro, deshacer = false): Promise<void> {

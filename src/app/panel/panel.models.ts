@@ -33,6 +33,19 @@ export interface ResumenConfirmaciones {
   respuestas: number;
 }
 
+export interface CobroEvento {
+  plan: PlanEvento;
+  /** Total del evento. */
+  precio: number;
+  estado: EstadoCobro;
+  pagadoEn?: string | null;
+  promocion?: string;
+  pagos?: { monto: number; fecha: string | null }[];
+  /** Lo que ya pagó y lo que falta. */
+  abonado?: number;
+  saldo?: number;
+}
+
 export interface PanelEventoCard {
   _id: string;
   id_invitacion: string;
@@ -47,7 +60,7 @@ export interface PanelEventoCard {
   modulos: { invitacion: boolean; galeria: boolean; musica: boolean };
   plantilla: string | null;
   estado: 'activo' | 'archivado';
-  cobro: { plan: PlanEvento; precio: number; estado: EstadoCobro; pagadoEn?: string | null; promocion?: string };
+  cobro: CobroEvento;
   confirmaciones: ResumenConfirmaciones | null;
   createdAt: string;
 }
@@ -122,6 +135,8 @@ export type PanelEventoDetalle = PanelEventoCard & {
   confirmaciones: ResumenConfirmaciones | null;
   lista: PanelConfirmacion[];
   mesas: PanelMesa[];
+  /** Total si pasa a Completa (null si ya lo está). */
+  precioCompleta?: number | null;
 };
 
 export interface ActualizarEvento {

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PanelAuthService } from './panel-auth.service';
 import {
-  ActualizarEvento, NuevoEvento, PanelApiResponse, PanelCatalogo, PanelConfirmacion, PanelEventoCard, PanelEventoCreado,
+  ActualizarEvento, CobroEvento, NuevoEvento, PanelApiResponse, PanelCatalogo, PanelConfirmacion, PanelEventoCard, PanelEventoCreado,
   PanelEventoDetalle, PanelEventosResponse, PanelLinks, PanelMesa,
 } from './panel.models';
 
@@ -52,6 +52,13 @@ const MOCK_CATALOGO: PanelCatalogo = {
   tipos: ['boda', 'xv', 'cumpleanos', 'bautizo', 'otro'],
 };
 
+const totalMock = (c: CobroEvento) => c.precio + MOCK_CATALOGO.precios.completa - MOCK_CATALOGO.precios[c.plan];
+const subirMock = (c: CobroEvento): CobroEvento => {
+  const abonado = c.estado === 'pagado' ? c.precio : c.abonado || 0;
+  const precio = totalMock(c);
+  return { ...c, plan: 'completa', precio, estado: 'pendiente', abonado, saldo: precio - abonado };
+};
+
 export const mockLinks = (id: string, slug: string, conExperiencia: boolean, conInvitacion = true): PanelLinks => ({
   novios: `${BASE}/invitation/delivery/${id}?k=ejemplo-no-funciona`,
   ...(conInvitacion ? {
@@ -89,7 +96,8 @@ const mockDetalle = (e: PanelEventoCard): PanelEventoDetalle => {
   });
   const slug = e.id_invitacion.replace(/-[a-z0-9]{8}$/, '');
   const conInv = e.modulos.invitacion;
-  return { ...e, links: mockLinks(e.id_invitacion, slug, e.modulos.galeria, conInv), lista: conInv ? lista : [], mesas: conInv ? mesas : [] };
+  return {
+    precioCompleta: e.cobro.plan === 'completa' ? null : totalMock(e.cobro), ...e, links: mockLinks(e.id_invitacion, slug, e.modulos.galeria, conInv), lista: conInv ? lista : [], mesas: conInv ? mesas : [] };
 };
 
 const slugify = (v: string) =>
@@ -101,7 +109,7 @@ export class PanelEventosService {
 
   listar(): Promise<PanelEventosResponse> {
     if (this.auth.isMock) {
-      const porPagar = MOCK_EVENTOS.filter(e => e.cobro.estado === 'pendiente').reduce((t, e) => t + e.cobro.precio, 0);
+      const porPagar = MOCK_EVENTOS.filter(e => e.cobro.estado === 'pendiente').reduce((t, e) => t + (e.cobro.saldo ?? e.cobro.precio), 0);
       return espera({ eventos: MOCK_EVENTOS, cuenta: { eventos: MOCK_EVENTOS.length, porPagar } });
     }
     return this.auth.request(
@@ -153,7 +161,7 @@ export class PanelEventosService {
     if (this.auth.isMock) {
       const e = MOCK_EVENTOS.find(x => x._id === id)!;
       e.modulos = { invitacion: true, galeria: true, musica: true };
-      e.cobro = { ...e.cobro, plan: 'completa', precio: e.cobro.estado === 'pendiente' ? MOCK_CATALOGO.precios.completa : e.cobro.precio };
+      e.cobro = subirMock(e.cobro);
       return espera({ ...e, links: mockDetalle(e).links }, 900);
     }
     return this.auth.request(
@@ -167,7 +175,7 @@ export class PanelEventosService {
       const e = MOCK_EVENTOS.find(x => x._id === id)!;
       e.modulos = { invitacion: true, galeria: true, musica: true };
       e.plantilla = plantilla;
-      e.cobro = { ...e.cobro, plan: 'completa', precio: e.cobro.estado === 'pendiente' ? MOCK_CATALOGO.precios.completa : e.cobro.precio };
+      e.cobro = subirMock(e.cobro);
       return espera({ ...e, links: mockDetalle(e).links }, 900);
     }
     return this.auth.request(

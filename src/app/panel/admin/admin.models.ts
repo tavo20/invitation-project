@@ -26,6 +26,9 @@ export type AdminEvento = Omit<PanelEventoCard, 'cobro'> & {
   /** Último cambio de fecha hecho por el cliente. */
   fechaAnterior: string | null;
   fechaCambiadaEn: string | null;
+  /** Última subida de plan hecha por el cliente. */
+  planAnterior: PlanEvento | null;
+  planSubidoEn: string | null;
   cliente: AdminCliente | null;
 };
 
@@ -40,6 +43,14 @@ export interface CambioCobro {
   precio?: number;
   nota?: string;
   promocion?: string;
+}
+
+export interface SubirPlan {
+  /** Total del evento, no la diferencia. */
+  precio: number;
+  promocion: string;
+  plantilla?: string;
+  nombres?: { a: string; b: string };
 }
 
 /** Links privados que se pueden renovar (el anterior deja de funcionar). */

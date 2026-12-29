@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { lastValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ActualizarEvento, PanelApiResponse, PanelLinks, PlanEvento } from '../panel.models';
-import { AdminCatalogo, AdminCliente, AdminClienteDetalle, AdminCuenta, AdminEvento, AdminEventoDetalle, AdminImportable, AdminSesion, CambioCobro, DatosCliente, LinkRenovable, NuevaVenta } from './admin.models';
+import { AdminCatalogo, AdminCliente, AdminClienteDetalle, AdminCuenta, AdminEvento, AdminEventoDetalle, AdminImportable, AdminSesion, CambioCobro, DatosCliente, LinkRenovable, NuevaVenta, SubirPlan } from './admin.models';
 
 const STORAGE_KEY = 'invitapp_admin_session';
 
@@ -83,9 +83,10 @@ export class AdminService {
     this.refrescar(e._id, { slug });
   }
 
-  async activarFotosMusica(e: AdminEvento, body: CambioCobro): Promise<void> {
-    const r = await this.pedir<AdminEvento>('POST', `/eventos/${encodeURIComponent(e.id_invitacion)}/experiencia`, body);
-    this.refrescar(e._id, { modulos: r.modulos, cobro: r.cobro, limitePago: r.limitePago });
+  async subirPlan(id: string, body: SubirPlan): Promise<AdminEventoDetalle> {
+    const e = await this.pedir<AdminEventoDetalle>('POST', `/eventos/${encodeURIComponent(id)}/subir-plan`, body);
+    this.refrescar(id, e);
+    return e;
   }
 
   async renovarLink(e: AdminEvento, tipo: LinkRenovable): Promise<Partial<PanelLinks>> {

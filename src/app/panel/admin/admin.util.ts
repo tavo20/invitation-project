@@ -1,3 +1,4 @@
+import { PlanEvento } from '../panel.models';
 import { AdminEvento } from './admin.models';
 
 const DIA = 86400000;
@@ -9,9 +10,11 @@ const mesFmt = new Intl.DateTimeFormat('es-CO', { month: 'long', year: 'numeric'
 
 export const PLAN_LABEL = { invitacion: 'Invitación', fiesta: 'Fiesta', completa: 'Completa' } as const;
 export const COBRO_LABEL = { pendiente: 'Por pagar', pagado: 'Pagado', cortesia: 'Cortesía' } as const;
+/** Precios de la landing para parejas. Fiesta no se vende ahí: el precio se escribe a mano. */
+export const PRECIOS_DIRECTOS: Record<PlanEvento, number | null> = { invitacion: 199000, fiesta: null, completa: 499000 };
 const PLANTILLA_LABEL: Record<string, string> = { neblina: 'Neblina', xyz: 'Flow', 'sobre-amanecer': 'Sobre Amanecer' };
 
-export const plata = (n: number): string => cop.format(n || 0);
+export const plata = (n?: number | null): string => cop.format(n || 0);
 export const fechaCorta = (f?: string | null): string => (f ? fechaFmt.format(new Date(f)) : 'Sin fecha');
 export const plantillaNombre = (k: string | null): string => (k ? PLANTILLA_LABEL[k] || k : '');
 
@@ -20,6 +23,18 @@ export const mesClave = (f?: string | null): string => {
   if (!f) return '';
   const d = new Date(f);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+};
+export const mesActual = (): string => mesClave(new Date().toISOString());
+/** Todos los meses seguidos entre el primero y el último (siempre con el actual), del más nuevo al más viejo. */
+export const mesesSeguidos = (claves: string[]): string[] => {
+  const l = [...claves.filter(Boolean), mesActual()].sort();
+  const out: string[] = [];
+  let [a, m] = l[0].split('-').map(Number);
+  for (let k = l[0]; k <= l[l.length - 1]; k = `${a}-${String(m).padStart(2, '0')}`) {
+    out.unshift(k);
+    if (++m > 12) { m = 1; a++; }
+  }
+  return claves.includes('') ? [...out, ''] : out;
 };
 export const mesNombre = (clave: string): string => {
   if (!clave) return 'Sin fecha';
@@ -46,7 +61,11 @@ export const cuentaDias = (f?: string | null): string => {
   return n === -1 ? 'Fue ayer' : `Hace ${-n} días`;
 };
 
-export const sumaPrecio = (l: AdminEvento[]): number => l.reduce((t, e) => t + (e.cobro.precio || 0), 0);
+/** Lo que falta por cobrar. */
+export const sumaSaldo = (l: AdminEvento[]): number => l.reduce((t, e) => t + (e.cobro.saldo || 0), 0);
+/** Lo recibido; con `mes` ("2026-12"), solo los pagos de ese mes. */
+export const sumaPagos = (l: AdminEvento[], mes = ''): number =>
+  l.reduce((t, e) => t + (e.cobro.pagos || []).reduce((s, p) => s + (!mes || mesClave(p.fecha) === mes ? p.monto : 0), 0), 0);
 
 /** Próximos primero (el más cercano arriba), luego sin fecha, y al final los que ya pasaron. */
 export const porCercania = (a: AdminEvento, b: AdminEvento): number => {

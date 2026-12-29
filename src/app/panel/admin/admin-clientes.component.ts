@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { PlanEvento } from '../panel.models';
 import { AdminService } from './admin.service';
 import { AdminClienteDetalle } from './admin.models';
-import { plata, sumaPrecio } from './admin.util';
+import { plata, sumaSaldo } from './admin.util';
 
 export const ACCESO_LABEL = { sin: 'Sin acceso', temporal: 'No ha entrado', activo: 'Con acceso' } as const;
 
@@ -50,7 +50,7 @@ export class AdminClientesComponent implements OnInit {
   }
 
   debe(c: AdminClienteDetalle): number {
-    return sumaPrecio((this.admin.eventos() || []).filter(e => e.cliente?._id === c._id && e.cobro.estado === 'pendiente'));
+    return sumaSaldo((this.admin.eventos() || []).filter(e => e.cliente?._id === c._id));
   }
 
   especial(c: AdminClienteDetalle): boolean {

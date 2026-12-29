@@ -52,6 +52,7 @@
         </ng-container>
         <div class="stat money" [attr.data-state]="ev.cobro.estado">
           <b>{{ precio }}</b><span>{{ planNombre }} · {{ cobro }}</span>
+          <span *ngIf="abonado">{{ abonado }}</span>
           <span class="limite" *ngIf="ev.limitePago">{{ limite(ev.limitePago) }}</span>
           <span class="promo" *ngIf="ev.cobro.promocion">{{ ev.cobro.promocion }}</span>
           <a class="cambiar-paquete" *ngIf="ev.cobro.plan !== 'invitacion'" [href]="linkCambiarPaquete" target="_blank" rel="noopener">¿Quieres cambiar de paquete? Escríbenos</a>
@@ -95,8 +96,8 @@
       </div>
       <button type="button" class="btn" *ngIf="!confirmandoUpgrade" (click)="confirmandoUpgrade = true">Pasar a Completa</button>
       <div class="confirm" *ngIf="confirmandoUpgrade">
-        <p *ngIf="ev.cobro.estado === 'pendiente' && precioUpgrade">El evento pasa a plan Completa por <b>{{ precioUpgrade }}</b> en total.</p>
-        <p *ngIf="ev.cobro.estado !== 'pendiente'">Este evento ya está pago. Coordinaremos contigo la diferencia.</p>
+        <p *ngIf="precioUpgrade">El evento pasa a plan Completa por <b>{{ precioUpgrade }}</b> en total.</p>
+        <p *ngIf="diferencia">Ya pagaste una parte: solo queda por pagar la diferencia, <b>{{ diferencia }}</b>.</p>
         <p class="err" *ngIf="errorUpgrade" role="alert">{{ errorUpgrade }}</p>
         <div class="row-btns">
           <button type="button" class="ghost" (click)="confirmandoUpgrade = false" [disabled]="activando">Cancelar</button>
@@ -119,8 +120,8 @@
             <b>{{ p.nombre }}</b><span>{{ p.descripcion }}</span>
           </button>
         </div>
-        <p *ngIf="ev.cobro.estado === 'pendiente' && precioUpgrade">El evento pasa a plan Completa por <b>{{ precioUpgrade }}</b> en total.</p>
-        <p *ngIf="ev.cobro.estado !== 'pendiente'">Este evento ya está pago. Coordinaremos contigo la diferencia.</p>
+        <p *ngIf="precioUpgrade">El evento pasa a plan Completa por <b>{{ precioUpgrade }}</b> en total.</p>
+        <p *ngIf="diferencia">Ya pagaste una parte: solo queda por pagar la diferencia, <b>{{ diferencia }}</b>.</p>
         <p class="err" *ngIf="errorUpgrade" role="alert">{{ errorUpgrade }}</p>
         <div class="row-btns">
           <button type="button" class="ghost" (click)="confirmandoUpgrade = false" [disabled]="activando">Cancelar</button>

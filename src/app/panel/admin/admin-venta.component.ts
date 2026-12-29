@@ -5,10 +5,7 @@ import { Router } from '@angular/router';
 import { EstadoCobro, PlanEvento, TipoEvento } from '../panel.models';
 import { AdminService } from './admin.service';
 import { AdminCatalogo } from './admin.models';
-import { COBRO_LABEL, PLAN_LABEL } from './admin.util';
-
-/** Precios de la landing para parejas. Fiesta no se vende ahí: el precio se escribe a mano. */
-const PRECIOS_DIRECTOS: Record<PlanEvento, number | null> = { invitacion: 199000, fiesta: null, completa: 499000 };
+import { COBRO_LABEL, PLAN_LABEL, PRECIOS_DIRECTOS } from './admin.util';
 
 const direccionDe = (t: string) =>
   t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40).replace(/^-+|-+$/g, '');
