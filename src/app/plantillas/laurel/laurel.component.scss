@@ -121,11 +121,12 @@ h1 {
   opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
   &.visible { opacity: 1; transform: none; }
   h2 { font-size: 25px; line-height: 1.3; letter-spacing: .13em; margin-right: -.13em; text-transform: uppercase; }
-  > p { max-width: 21em; margin: 0 auto; line-height: 1.65; }
+  > p { max-width: 21em; margin: 0 auto; line-height: 1.65; text-wrap: pretty; }
 }
 .lr-crema .m-adorno { background: linear-gradient(120deg, #94702f, #b98f45 50%, #94702f); }
 .lr-crema .caps { color: var(--oro-hondo); line-height: 1.45; }
 
+.retrato { display: block; width: min(300px, 74cqw); margin: 46px auto 0; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 160px 160px 8px 8px; box-shadow: 0 0 0 7px var(--crema), 0 0 0 8px var(--oro-solido), 0 16px 30px rgba(0, 0, 0, .16); }
 .lr-pasaje {
   .trazo { width: 48px; height: 48px; margin-bottom: 14px; stroke: var(--oro-hondo); }
   blockquote { max-width: 330px; margin: 0 auto 16px; font: 400 23px/1.5 var(--titulo); text-wrap: balance; }
@@ -234,6 +235,7 @@ app-tu-mesa {
   h2 { font-size: 30px; letter-spacing: .13em; margin-right: -.13em; text-transform: uppercase; }
   .mano { margin: 2px 0 12px; font: 400 35px/1.15 var(--mano); color: var(--oro-claro); }
   .oro { margin-bottom: 0; }
+  .salon { display: block; width: min(210px, 56cqw); margin: 44px auto 0; }
 }
 .sin-foto .lr-cierre__texto { margin-top: 0; }
 

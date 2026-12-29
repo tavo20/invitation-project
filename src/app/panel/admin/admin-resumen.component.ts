@@ -96,7 +96,7 @@ export class AdminResumenComponent {
       const subio = diasPara(e.planSubidoEn);
       if (subio !== null && subio >= -14 && e.planAnterior) out.push({ e, texto: `Subió de ${PLAN_LABEL[e.planAnterior]} a Completa`, grave: false });
       if (hace !== null && hace >= -14) out.push({ e, texto: `Cambió la fecha: era ${fechaCorta(e.fechaAnterior)}`, grave: false });
-      if (d === null) out.push({ e, texto: 'Le falta la fecha', grave: false });
+      if (d === null) out.push({ e, texto: 'Le falta la fecha: no se cierra sola', grave: false });
       else if (d >= 0 && d <= 21 && e.modulos.invitacion && !e.confirmaciones?.confirmados) {
         out.push({ e, texto: `${cuentaDias(e.fecha)} y nadie ha confirmado`, grave: false });
       }

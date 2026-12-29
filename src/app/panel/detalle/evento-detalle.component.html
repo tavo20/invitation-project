@@ -162,6 +162,11 @@
     <!-- ===== Links ===== -->
     <section *ngIf="tab === 'links'" role="tabpanel">
       <app-panel-links [links]="ev.links"></app-panel-links>
+      <div class="cierres" *ngIf="ev.cierres as c">
+        <h2>Hasta cuándo está abierto</h2>
+        <p class="note">Se cuenta desde la fecha del evento. Si la cambias, se mueve solo.</p>
+        <app-cierres [cierres]="c"></app-cierres>
+      </div>
     </section>
   </ng-container>
 

@@ -64,6 +64,8 @@ export interface ConfirmationInviteContext {
   typeConfirmation?: string;
   template?: string;
   invitation_per_user?: string;
+  /** Ya pasó el evento: los invitados no pueden confirmar. */
+  confirmacionesCerradas?: boolean;
 }
 
 @Injectable({
@@ -90,7 +92,8 @@ export class ConfirmationService {
       data: record.data ?? null,
       theme: record.data?.confirmationTheme ?? record.data?.confirmation?.theme ?? null,
       typeConfirmation: record.data?.typeConfirmation ?? '',
-      invitation_per_user: record?.invitation_per_user ?? ''
+      invitation_per_user: record?.invitation_per_user ?? '',
+      confirmacionesCerradas: record?.confirmacionesCerradas === true
     };
   }
 

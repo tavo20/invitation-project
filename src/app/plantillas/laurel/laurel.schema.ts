@@ -17,6 +17,7 @@ export const LAUREL_SCHEMA: TemplateSchema = {
             { value: 'esmeralda', label: 'Esmeralda' },
             { value: 'noche', label: 'Azul noche' },
             { value: 'vinotinto', label: 'Vinotinto' },
+            { value: 'terracota', label: 'Terracota' },
             { value: 'negro', label: 'Negro' },
           ],
         },
@@ -56,6 +57,7 @@ export const LAUREL_SCHEMA: TemplateSchema = {
         { key: 'showWelcome', type: 'toggle', label: MOSTRAR, controlsSection: true },
         { key: 'welcomeTitle', type: 'text', label: 'Título', max: 40 },
         { key: 'welcomeText', type: 'textarea', label: 'Mensaje', max: 300 },
+        { key: 'welcomeImage', type: 'image', label: 'Foto debajo del mensaje', hint: 'Opcional. Vertical, con ustedes en el centro.', aspect: '4/5', optional: true },
       ],
     },
     {

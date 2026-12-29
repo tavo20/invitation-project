@@ -3,6 +3,8 @@
 // (ver docs/prompt-backend-galeria.md)
 // ============================================================
 
+import { Cierres } from '../../shared/cierres/cierres.component';
+
 export type GalleryStatus = 'open' | 'closed';
 export type PostStatus = 'visible' | 'pending' | 'hidden';
 export type MediaType = 'image' | 'video';
@@ -22,6 +24,8 @@ export interface Gallery {
   requireApproval: boolean;
   maxUploadsPerGuest: number;
   limits: GalleryLimits;
+  /** Hasta cuándo recibe fotos y hasta cuándo se puede ver. */
+  cierre?: Pick<Cierres, 'fotos' | 'album'> | null;
   createdAt?: string;
 }
 

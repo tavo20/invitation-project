@@ -3,7 +3,7 @@ import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, QueryLi
 import { ICONOS_BODA, IconoBoda } from '../../shared/iconos-boda';
 import { TuMesaComponent } from '../../shared/tu-mesa/tu-mesa.component';
 
-export type LaurelTono = 'esmeralda' | 'noche' | 'vinotinto' | 'negro';
+export type LaurelTono = 'esmeralda' | 'noche' | 'vinotinto' | 'terracota' | 'negro';
 
 export interface LaurelMomento {
   time: string;
@@ -28,6 +28,8 @@ export interface LaurelData {
   showWelcome: boolean;
   welcomeTitle: string;
   welcomeText: string;
+  /** Foto en arco debajo del mensaje; vacío: no sale. */
+  welcomeImage: string;
   showVerse: boolean;
   verseText: string;
   verseRef: string;
@@ -79,6 +81,9 @@ export interface LaurelData {
   closingTitle: string;
   closingText: string;
   closingImage: string;
+  /** Logo del salón al final (claro, sin fondo); vacío: no sale. No está en el editor: es para los salones aliados. */
+  venueLogo: string;
+  venueName: string;
   isProduction: boolean;
 }
 
@@ -101,6 +106,7 @@ export const LAUREL_DEFAULT_DATA: LaurelData = {
   showWelcome: true,
   welcomeTitle: 'Están invitados',
   welcomeText: 'Queremos celebrar con las personas que más queremos el día en que empieza nuestra vida juntos.',
+  welcomeImage: '',
   showVerse: true,
   verseText: 'Las muchas aguas no podrán apagar el amor, ni lo ahogarán los ríos.',
   verseRef: 'Cantares 8:7',
@@ -156,6 +162,8 @@ export const LAUREL_DEFAULT_DATA: LaurelData = {
   closingTitle: '¡Gracias!',
   closingText: 'Con todo nuestro amor',
   closingImage: 'assets/laurel/cierre.webp',
+  venueLogo: '',
+  venueName: '',
   isProduction: false,
 };
 
@@ -164,6 +172,7 @@ export const LAUREL_TONOS: Record<LaurelTono, { nombre: string; fondo: string; b
   esmeralda: { nombre: 'Esmeralda', fondo: 'fondo', base: '#12302a', hondo: '#0c211d', claro: '#21493f', vestuario: ['#12302a', '#4f6b5c', '#c4a262', '#d9d3c4', '#2b2b2b'] },
   noche: { nombre: 'Azul noche', fondo: 'fondo-noche', base: '#172a45', hondo: '#0f1d31', claro: '#294468', vestuario: ['#172a45', '#5c7391', '#c4a262', '#d9d3c4', '#2b2b2b'] },
   vinotinto: { nombre: 'Vinotinto', fondo: 'fondo-vinotinto', base: '#4a1822', hondo: '#330f17', claro: '#6e2a37', vestuario: ['#4a1822', '#9a5a64', '#c4a262', '#d9d3c4', '#2b2b2b'] },
+  terracota: { nombre: 'Terracota', fondo: 'fondo-terracota', base: '#7d452b', hondo: '#552d1b', claro: '#a0623f', vestuario: ['#7d452b', '#b98560', '#c4a262', '#e0dacb', '#56613f'] },
   negro: { nombre: 'Negro', fondo: 'fondo-negro', base: '#1f1f1f', hondo: '#141414', claro: '#3a3a3a', vestuario: ['#1f1f1f', '#6b6b6b', '#c4a262', '#d9d3c4', '#f4efe4'] },
 };
 
@@ -263,7 +272,7 @@ export class LaurelComponent implements OnInit, AfterViewInit, OnDestroy {
   get lugares() {
     const d = this.data;
     return [
-      { clase: 'lr-ceremonia', ver: d.showCeremony, icono: ICONOS_BODA.iglesia, titulo: d.ceremonyTitle, hora: d.ceremonyTime, sitio: d.ceremonyPlace, direccion: d.ceremonyAddress, mapa: d.ceremonyMapLink, foto: d.ceremonyImage },
+      { clase: 'lr-ceremonia', ver: d.showCeremony, icono: d.venueLogo ? ICONOS_BODA.anillos : ICONOS_BODA.iglesia, titulo: d.ceremonyTitle, hora: d.ceremonyTime, sitio: d.ceremonyPlace, direccion: d.ceremonyAddress, mapa: d.ceremonyMapLink, foto: d.ceremonyImage },
       { clase: 'lr-recepcion', ver: d.showReception, icono: ICONOS_BODA.copas, titulo: d.receptionTitle, hora: d.receptionTime, sitio: d.receptionPlace, direccion: d.receptionAddress, mapa: d.receptionMapLink, foto: d.receptionImage },
     ].filter(l => l.ver);
   }

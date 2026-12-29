@@ -49,6 +49,7 @@
         <h2>{{ data.welcomeTitle }}</h2>
         <i class="oro m-adorno" aria-hidden="true"></i>
         <p>{{ data.welcomeText }}</p>
+        <img class="retrato" *ngIf="data.welcomeImage" [src]="data.welcomeImage" alt="" loading="lazy">
       </section>
 
       <section class="lr-sec lr-pasaje" #aparece *ngIf="data.showVerse && data.verseText">
@@ -151,6 +152,7 @@
         </ng-container>
         <p class="caps">{{ data.names1 }} &amp; {{ data.names2 }}</p>
         <i class="oro m-adorno" aria-hidden="true"></i>
+        <img class="salon" *ngIf="data.venueLogo" [src]="data.venueLogo" [alt]="data.venueName" loading="lazy">
       </div>
     </footer>
   </main>

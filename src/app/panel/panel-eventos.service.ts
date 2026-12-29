@@ -44,7 +44,7 @@ const MOCK_EVENTOS: PanelEventoCard[] = [
 
 const MOCK_CATALOGO: PanelCatalogo = {
   plantillas: [
-    { key: 'laurel', nombre: 'Laurel', descripcion: 'Un sobre con sello dorado que se abre, fotos grandes, su canción y cuatro tonos.' },
+    { key: 'laurel', nombre: 'Laurel', descripcion: 'Un sobre con sello dorado que se abre, fotos grandes, su canción y cinco tonos.' },
     { key: 'terciopelo', nombre: 'Terciopelo', descripcion: 'Papel con flores en relieve, un sello que se toca para abrir y cinco tonos.' },
     { key: 'neblina', nombre: 'Neblina', descripcion: 'Romántica y suave, con paletas de color y canción propia.' },
     { key: 'xyz', nombre: 'Flow', descripcion: 'Moderna, con sobre animado de entrada y cuenta regresiva.' },

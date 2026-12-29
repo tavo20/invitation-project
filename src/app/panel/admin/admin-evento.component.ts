@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EstadoCobro, PanelLinks, PanelPlantilla } from '../panel.models';
 import { guardarLlave } from '../../shared/evento-access/evento-access';
+import { CierresComponent } from '../../shared/cierres/cierres.component';
 import { textoLimite } from '../limite-pago';
 import { AdminService } from './admin.service';
 import { AdminEventoDetalle, LinkRenovable } from './admin.models';
@@ -32,14 +33,18 @@ const LINKS: FilaLink[] = [
   { key: 'musica', titulo: 'Pedir canciones' },
   { key: 'dj', titulo: 'DJ', renovar: 'dj' },
 ];
+const EXTRAS = [
+  { dias: 0, texto: 'Sin tiempo extra' }, { dias: 30, texto: '1 mes más' }, { dias: 90, texto: '3 meses más' },
+  { dias: 180, texto: '6 meses más' }, { dias: 365, texto: '1 año más' }, { dias: 730, texto: '2 años más' },
+];
 const dos = (n: number) => String(n).padStart(2, '0');
 
-type Zona = 'cobro' | 'datos' | 'direccion' | 'plan' | 'links';
+type Zona = 'cobro' | 'datos' | 'direccion' | 'plan' | 'links' | 'cierres';
 
 @Component({
   selector: 'app-admin-evento',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, AdminMensajeComponent],
+  imports: [CommonModule, FormsModule, RouterLink, AdminMensajeComponent, CierresComponent],
   styleUrl: './admin.scss',
   templateUrl: './admin-evento.component.html',
 })
@@ -67,6 +72,8 @@ export class AdminEventoComponent implements OnInit {
   fCobro = { estado: 'pendiente' as EstadoCobro, precio: 0 as number | null, promocion: '', nota: '' };
   fDatos = { nombre: '', fecha: '', hora: '', lugar: '' };
   fSlug = '';
+  fExtra = 0;
+  readonly extras = EXTRAS;
   fPlan = { precio: null as number | null, promocion: '', plantilla: '' };
   plantillas: PanelPlantilla[] = [];
 
@@ -155,6 +162,10 @@ export class AdminEventoComponent implements OnInit {
     });
   }
 
+  guardarExtra(): void {
+    this.hacer('cierres', 'Cierres actualizados', async () => this.ponerDatos(await this.admin.guardarDatos(this.id, { diasExtra: +this.fExtra })));
+  }
+
   guardarDireccion(): void {
     const slug = this.fSlug.trim().toLowerCase();
     this.hacer('direccion', 'Dirección cambiada', async () => {
@@ -228,6 +239,7 @@ export class AdminEventoComponent implements OnInit {
 
   private ponerDatos(e: AdminEventoDetalle): void {
     this.ev = e;
+    this.fExtra = e.diasExtra || 0;
     const d = e.fecha ? new Date(e.fecha) : null;
     this.fDatos = {
       nombre: e.nombre,

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { PanelAuthService } from '../panel-auth.service';
+import { CierresComponent } from '../../shared/cierres/cierres.component';
 import { textoLimite } from '../limite-pago';
 import { PanelEventosService } from '../panel-eventos.service';
 import { PanelLinksComponent } from '../links/panel-links.component';
@@ -27,7 +28,7 @@ const fechaLarga = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'num
 @Component({
   selector: 'app-panel-evento-detalle',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, PanelLinksComponent, ConfirmationsListComponent, MesasComponent, MarcaLogoComponent, DemoAvisoComponent],
+  imports: [CommonModule, FormsModule, RouterLink, PanelLinksComponent, ConfirmationsListComponent, MesasComponent, MarcaLogoComponent, DemoAvisoComponent, CierresComponent],
   templateUrl: './evento-detalle.component.html',
   styleUrl: './evento-detalle.component.scss',
 })
@@ -198,7 +199,7 @@ export class EventoDetalleComponent implements OnInit {
     try {
       const [a, b] = this.ev.nombre.split('&').map(x => x.trim());
       const r = await this.eventos.agregarInvitacion(this.ev._id, this.plantillaUpgrade, { a: a || '', b: b || '' });
-      this.ev = { ...this.ev, modulos: r.modulos, cobro: r.cobro, limitePago: r.limitePago, links: r.links, plantilla: r.plantilla };
+      this.ev = { ...this.ev, modulos: r.modulos, cobro: r.cobro, limitePago: r.limitePago, cierres: r.cierres, links: r.links, plantilla: r.plantilla };
       this.confirmandoUpgrade = false;
       this.setTab('links');
     } catch (e) {
@@ -214,7 +215,7 @@ export class EventoDetalleComponent implements OnInit {
     this.errorUpgrade = '';
     try {
       const r = await this.eventos.activarExperiencia(this.ev._id);
-      this.ev = { ...this.ev, modulos: r.modulos, cobro: r.cobro, limitePago: r.limitePago, links: r.links };
+      this.ev = { ...this.ev, modulos: r.modulos, cobro: r.cobro, limitePago: r.limitePago, cierres: r.cierres, links: r.links };
       this.confirmandoUpgrade = false;
       this.setTab('links');
     } catch (e) {
@@ -257,7 +258,7 @@ export class EventoDetalleComponent implements OnInit {
         lugar: this.fLugar.trim(),
         ...(this.ev.fechaBloqueada ? {} : { fecha: this.fFecha ? new Date(`${this.fFecha}T${this.fHora || '18:00'}`).toISOString() : null }),
       });
-      this.ev = { ...this.ev, nombre: r.nombre, lugar: r.lugar, fecha: r.fecha, fechaBloqueada: r.fechaBloqueada, limitePago: r.limitePago };
+      this.ev = { ...this.ev, nombre: r.nombre, lugar: r.lugar, fecha: r.fecha, fechaBloqueada: r.fechaBloqueada, limitePago: r.limitePago, cierres: r.cierres };
       this.title.setTitle(this.auth.titulo(this.ev.nombre));
       this.editando = false;
     } catch (e) {

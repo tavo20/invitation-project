@@ -1,3 +1,5 @@
+import { Cierres } from '../shared/cierres/cierres.component';
+
 export interface PanelCliente {
   _id: string;
   nombre: string;
@@ -56,6 +58,8 @@ export interface PanelEventoCard {
   fechaBloqueada?: boolean;
   /** Último día para pagar. Solo viene si está por pagar y tiene fecha. */
   limitePago?: string | null;
+  /** Hasta cuándo está abierta cada cosa. null si nada se cierra (sin fecha, o anterior a la regla). */
+  cierres?: Cierres | null;
   lugar: string;
   modulos: { invitacion: boolean; galeria: boolean; musica: boolean };
   plantilla: string | null;

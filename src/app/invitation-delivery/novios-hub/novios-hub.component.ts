@@ -6,6 +6,7 @@ import { Title } from '@angular/platform-browser';
 import { lastValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { activarEvento, borrarLlave } from '../../shared/evento-access/evento-access';
+import { Cierres, CierresComponent } from '../../shared/cierres/cierres.component';
 import { downloadDataUrl, galleryQrDataUrl } from '../../galeria/services/galeria-qr';
 
 interface EventoNovios {
@@ -13,6 +14,7 @@ interface EventoNovios {
   nombre: string;
   tipo: string;
   fecha: string | null;
+  cierres?: Cierres | null;
   lugar: string;
   modulos: { invitacion: boolean; galeria: boolean; musica: boolean };
   organizador: { nombre: string; img: string | null; marcaBlanca?: boolean } | null;
@@ -28,7 +30,7 @@ const fechaFmt = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numer
 @Component({
   selector: 'app-novios-hub',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, CierresComponent],
   templateUrl: './novios-hub.component.html',
   styleUrl: './novios-hub.component.scss',
 })

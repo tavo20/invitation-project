@@ -107,6 +107,15 @@
       <p class="miss" *ngIf="tiene('dj') && !link('dj')">Para el link del DJ, pídeselo a tu organizador.</p>
     </section>
 
+    <!-- ===== Cierres ===== -->
+    <section class="card" *ngIf="ev.cierres as c">
+      <div class="card-h">
+        <span class="ico" aria-hidden="true">◷</span>
+        <div><h2>Hasta cuándo está abierto</h2><p>Se cuenta desde la fecha de tu evento.</p></div>
+      </div>
+      <app-cierres [cierres]="c"></app-cierres>
+    </section>
+
     <footer class="nh-foot">
       <p>Guarda este link: es tu acceso a todo tu evento. No lo compartas con los invitados.</p>
       <span class="brand" *ngIf="!ev.organizador?.marcaBlanca">Invit<i>App</i></span>

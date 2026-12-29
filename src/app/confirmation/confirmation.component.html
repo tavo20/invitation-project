@@ -8,7 +8,7 @@
       <ng-container *ngIf="invitation; else missingInvite">
         <h1 class="confirm-names">
           {{ invitation.names1 }}
-          <span class="confirm-amp">&amp;</span>
+          <span class="confirm-amp" *ngIf="invitation.names2">&amp;</span>
           {{ invitation.names2 }}
         </h1>
         <p class="confirm-date" *ngIf="invitation.dateText">{{ invitation.dateText }}</p>
@@ -34,6 +34,10 @@
     </header>
 
     <div class="confirm-state" *ngIf="loading">Cargando invitación…</div>
+
+    <div class="confirm-state" *ngIf="!loading && invitation && cerradas">
+      Las confirmaciones ya cerraron. Gracias por estar pendiente.
+    </div>
 
     <div class="confirm-state confirm-state--error" *ngIf="!loading && guestError">
       {{ guestError }}
@@ -122,7 +126,7 @@
       <button type="button" class="btn btn-primary" (click)="goBack()">Volver a la invitación</button>
     </div>
 
-    <div *ngIf="!loading && (!invitation || guestError)" class="actions actions--alone">
+    <div *ngIf="!loading && (!invitation || guestError || cerradas)" class="actions actions--alone">
       <button type="button" class="btn btn-ghost" (click)="goBack()">Volver</button>
     </div>
   </div>

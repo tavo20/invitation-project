@@ -7,6 +7,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { GalleryAdmin, GalleryPost, PostStatus } from '../models/galeria.models';
 import { GaleriaService } from '../services/galeria.service';
 import { downloadDataUrl, galleryGuestUrl, galleryQrDataUrl } from '../services/galeria-qr';
+import { diaCierre } from '../../shared/cierres/cierres.component';
 import { ConfirmationService } from '../../shared/services/confirmation.service';
 
 type Filter = 'all' | PostStatus;
@@ -35,8 +36,8 @@ export class GaleriaAdminComponent implements OnInit, OnDestroy {
   private token = '';
 
   loading = true;
-  /** 'missing': no hay token · 'invalid': el token no sirve · 'notFound': no hay galería */
-  blocked: 'missing' | 'invalid' | 'notFound' | null = null;
+  /** 'missing': no hay token · 'invalid': el token no sirve · 'notFound': no hay galería · 'vencido': pasó su tiempo */
+  blocked: 'missing' | 'invalid' | 'notFound' | 'vencido' | null = null;
   loadError = '';
 
   admin: GalleryAdmin | null = null;
@@ -109,6 +110,13 @@ export class GaleriaAdminComponent implements OnInit, OnDestroy {
     return this.admin?.gallery.status === 'open';
   }
 
+  /** Cerró solo, por la fecha del evento: ya no se puede volver a abrir desde aquí. */
+  get cerroSolo(): boolean {
+    return !!this.admin?.gallery.cierre?.fotos?.cerrado;
+  }
+
+  readonly dia = diaCierre;
+
   // ---------- Acceso ----------
 
   private resolveToken(fromUrl: string | null): string {
@@ -138,6 +146,8 @@ export class GaleriaAdminComponent implements OnInit, OnDestroy {
       }
     } else if (error instanceof HttpErrorResponse && error.status === 404) {
       this.blocked = 'notFound';
+    } else if (error instanceof HttpErrorResponse && error.status === 410) {
+      this.blocked = 'vencido';
     } else {
       this.loadError = this.galeria.errorMessage(error, 'No pudimos cargar el panel');
     }

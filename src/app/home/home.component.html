@@ -9,6 +9,8 @@
 
 <ng-container *ngIf="entrada" [ngComponentOutlet]="entrada" [ngComponentOutletInputs]="{ plantilla: templateComponent, datos: dataInvitation?.data }"></ng-container>
 
+<ng-container *ngIf="despedida" [ngComponentOutlet]="despedida" [ngComponentOutletInputs]="{ id: dataInvitation.id_invitation, cerrada: dataInvitation.cerrada }"></ng-container>
+
 <div *ngIf="noDataFound">
     <p>No se encontró la invitación</p>
 </div>

@@ -66,7 +66,7 @@ export class AdminService {
     return this.pedir<AdminEventoDetalle>('GET', `/eventos/${encodeURIComponent(id)}`);
   }
 
-  async guardarDatos(id: string, body: ActualizarEvento & { igualarFecha?: boolean }): Promise<AdminEventoDetalle> {
+  async guardarDatos(id: string, body: ActualizarEvento & { igualarFecha?: boolean; diasExtra?: number }): Promise<AdminEventoDetalle> {
     const e = await this.pedir<AdminEventoDetalle>('PUT', `/eventos/${encodeURIComponent(id)}`, body);
     this.refrescar(id, e);
     return e;

@@ -189,10 +189,11 @@ export class GuestViewComponent implements OnInit, OnDestroy {
   }
 
   get canSuggest(): boolean {
-    return !!this.selectedSection && sectionAcceptsRequests(this.selectedSection);
+    return !this.party?.cerrada && !!this.selectedSection && sectionAcceptsRequests(this.selectedSection);
   }
 
   get requestBlockedMessage(): string {
+    if (this.party?.cerrada) return 'La fiesta ya terminó. Estas fueron las canciones que pidieron.';
     const section = this.selectedSection;
     if (!section) return 'Todavía no hay una sección para pedir canciones.';
     if (section.status === 'closed') return 'Esta sección ya cerró. Estas son las que se van a poner.';

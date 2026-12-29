@@ -77,6 +77,7 @@ export interface Party {
   dj_id?: string;           // DJ con cuenta que la creó (las de una invitación no tienen)
   id_invitacion?: string;   // Fiesta de una invitación: se enlaza sola con su álbum
   status: PartyStatus;
+  cerrada?: boolean;        // Ya pasó el evento: solo se ve la lista
   config: PartyConfig;
   createdAt: string;
   updatedAt: string;

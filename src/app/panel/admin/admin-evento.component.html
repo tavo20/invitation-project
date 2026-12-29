@@ -80,7 +80,7 @@
     <form class="caja" (ngSubmit)="guardarDatos()" novalidate>
       <h2>Datos del evento</h2>
       <p class="nada">Cambiar la fecha también cambia la cuenta regresiva de la invitación. Los textos, incluida la fecha escrita, se cambian en el editor.</p>
-      <p class="nada" *ngIf="ev.fechaBloqueada">El cliente ya no puede cambiar la fecha: faltan 20 días o menos.</p>
+      <p class="nada" *ngIf="ev.fechaBloqueada">El cliente ya no puede cambiar la fecha: solo la cambia desde más de 20 días antes.</p>
       <p class="nada" *ngIf="ev.fechaAnterior">El cliente cambió la fecha el {{ fecha(ev.fechaCambiadaEn) }}. Antes era {{ fecha(ev.fechaAnterior) }}.</p>
       <div class="choque" *ngIf="ev.fechaInvitacion as f" role="status">
         <p>La invitación tiene otra fecha: <b>{{ fechaHora(f) }}</b></p>
@@ -130,6 +130,21 @@
         <button type="submit" class="btn" [disabled]="!!ocupado">{{ ocupado === 'plan' ? 'Activando…' : 'Pasar a Completa' }}</button>
       </ng-container>
       <ng-container *ngTemplateOutlet="av; context: { $implicit: 'plan' }"></ng-container>
+    </form>
+
+    <form class="caja" (ngSubmit)="guardarExtra()" novalidate>
+      <h2>Cierres</h2>
+      <ng-container *ngIf="ev.cierres as c; else sinCierres">
+        <p class="nada">Se cuentan desde la fecha del evento. Si la cambias, se mueven solos.</p>
+        <app-cierres [cierres]="c"></app-cierres>
+        <ng-container *ngIf="c.invitacion || c.album">
+          <label for="ae-extra">Dar más tiempo a {{ c.invitacion ? 'la invitación' : '' }}{{ c.invitacion && c.album ? ' y ' : '' }}{{ c.album ? 'las fotos' : '' }}</label>
+          <select id="ae-extra" name="extra" [(ngModel)]="fExtra"><option *ngFor="let x of extras" [ngValue]="x.dias">{{ x.texto }}</option></select>
+          <button type="submit" class="btn" [disabled]="!!ocupado || fExtra === ev.diasExtra">{{ ocupado === 'cierres' ? 'Guardando…' : 'Guardar tiempo extra' }}</button>
+        </ng-container>
+      </ng-container>
+      <ng-template #sinCierres><p class="nada">{{ ev.fecha ? 'Este evento es anterior a los cierres automáticos: nada se cierra.' : 'Pon la fecha del evento. Sin ella, nada se cierra.' }}</p></ng-template>
+      <ng-container *ngTemplateOutlet="av; context: { $implicit: 'cierres' }"></ng-container>
     </form>
   </section>
 </ng-container>

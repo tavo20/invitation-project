@@ -23,6 +23,8 @@ export type AdminEvento = Omit<PanelEventoCard, 'cobro'> & {
   cobro: PanelEventoCard['cobro'] & { nota?: string };
   slug: string | null;
   importado: boolean;
+  /** Días de más para la invitación, subir fotos y el álbum. */
+  diasExtra: number;
   /** Último cambio de fecha hecho por el cliente. */
   fechaAnterior: string | null;
   fechaCambiadaEn: string | null;

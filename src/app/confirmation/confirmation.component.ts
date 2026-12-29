@@ -32,6 +32,8 @@ export class ConfirmationComponent implements OnInit {
   public guestInvite: ConfirmationDocument | null = null;
   public loading = true;
   public guestError = '';
+  /** Ya pasó el evento. */
+  public cerradas = false;
 
   private readonly defaultDisclaimer =
     'Cuéntanos algo a los anfitriones: si necesitas menú vegetariano, alguna indicación especial, o simplemente deja un lindo mensaje para ellos.';
@@ -62,9 +64,10 @@ export class ConfirmationComponent implements OnInit {
     this.invitation = context?.data ?? null;
     this.invitationSlug = context?.slug ?? null;
     this.invitationId = context?.id ?? this.idSlug;
+    this.cerradas = !!context?.confirmacionesCerradas;
     this.typeConfirmation = this.invitation?.typeConfirmation ?? context?.typeConfirmation ?? '';
 
-    if (this.confirmationId) {
+    if (this.confirmationId && !this.cerradas) {
       await this.loadGuestInvite();
     }
 
@@ -94,7 +97,7 @@ export class ConfirmationComponent implements OnInit {
   }
 
   get showForm(): boolean {
-    return !this.loading && !this.submitted && !!this.invitation && !this.guestError;
+    return !this.loading && !this.submitted && !!this.invitation && !this.guestError && !this.cerradas;
   }
 
   changeGuests(delta: number): void {

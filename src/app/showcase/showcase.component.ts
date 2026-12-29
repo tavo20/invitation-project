@@ -58,8 +58,8 @@ export class ShowcaseComponent {
   plantillas: PlantillaCard[] = [
     {
       nombre: 'Laurel',
-      estilo: 'Cuatro tonos',
-      descripcion: 'Un sobre con sello dorado que se toca para abrir, sus iniciales en una corona de laurel, fotos grandes y su canción en la portada. Con ceremonia, recepción, itinerario y cuatro tonos: esmeralda, azul noche, vinotinto y negro.',
+      estilo: 'Cinco tonos',
+      descripcion: 'Un sobre con sello dorado que se toca para abrir, sus iniciales en una corona de laurel, fotos grandes y su canción en la portada. Con ceremonia, recepción, itinerario y cinco tonos: esmeralda, azul noche, vinotinto, terracota y negro.',
       imagen: 'assets/laurel/galeria.webp',
       link: '/laurel',
       tags: ['Sobre', 'Música', 'Fotos', 'Itinerario'],

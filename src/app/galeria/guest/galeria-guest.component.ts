@@ -39,6 +39,8 @@ export class GaleriaGuestComponent implements OnInit, OnDestroy {
 
   loading = true;
   notFound = false;
+  /** Pasó el tiempo en que se podía ver. */
+  vencido = false;
   loadError = '';
 
   posts: GalleryPost[] = [];
@@ -127,6 +129,7 @@ export class GaleriaGuestComponent implements OnInit, OnDestroy {
       this.startPolling();
     } catch (error) {
       if (error instanceof HttpErrorResponse && error.status === 404) this.notFound = true;
+      else if (error instanceof HttpErrorResponse && error.status === 410) this.vencido = true;
       else this.loadError = this.galeria.errorMessage(error, 'No pudimos cargar la galería');
     } finally {
       this.loading = false;
@@ -174,7 +177,7 @@ export class GaleriaGuestComponent implements OnInit, OnDestroy {
   private loadParty(): void {
     if (this.galeria.isMock) return;
     this.parties.getByInvitation(this.invitationId).subscribe({
-      next: (party) => (this.partyCode = party.code),
+      next: (party) => (this.partyCode = party.cerrada ? '' : party.code),
       error: () => (this.partyCode = ''),
     });
   }

@@ -11,6 +11,11 @@
     <p>Pídele a los anfitriones el enlace correcto.</p>
   </div>
 
+  <div class="gal__state" *ngIf="!loading && vencido">
+    <p class="gal__state-title">Este álbum ya se cerró</p>
+    <p>Si quieres alguna foto, pídesela a los anfitriones.</p>
+  </div>
+
   <div class="gal__state" *ngIf="!loading && loadError">
     <p class="gal__state-title">No pudimos abrir el álbum</p>
     <p>{{ loadError }}</p>

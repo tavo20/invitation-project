@@ -67,6 +67,8 @@ export class HomeComponent {
   public templateComponent: any = null;
   /** Entrada animada de las plantillas de boda que no traen la suya. */
   public entrada: any = null;
+  /** Pantalla de gracias, cuando la invitación ya cerró. */
+  public despedida: any = null;
 
   public dataInvitation: any = null;
 
@@ -87,6 +89,11 @@ export class HomeComponent {
 
     const slug = slugInvitation.toLowerCase();
     let data = await this.mainService.getDataBySlug({ slug });
+    if (data?.cerrada) {
+      this.despedida = (await import('../shared/despedida/despedida.component')).DespedidaComponent;
+      this.dataInvitation = data;
+      return;
+    }
     const confirmationId = this.route.snapshot.paramMap.get('confirmationId');
 
     // get confirmacion by id

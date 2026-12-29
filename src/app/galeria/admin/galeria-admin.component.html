@@ -19,6 +19,10 @@
         <p class="adm__state-title">Esta invitación no tiene álbum</p>
         <p>Escríbenos para activarlo.</p>
       </ng-container>
+      <ng-container *ngSwitchCase="'vencido'">
+        <p class="adm__state-title">Este álbum ya cumplió su tiempo</p>
+        <p>Tus fotos siguen guardadas. Escríbenos si quieres volver a abrirlo.</p>
+      </ng-container>
     </ng-container>
   </div>
 
@@ -49,10 +53,10 @@
     <section class="card">
       <h2 class="card__title">Ajustes del álbum</h2>
 
-      <button type="button" class="switch-row" (click)="toggleOpen()" [disabled]="savingConfig" role="switch" [attr.aria-checked]="isOpen">
+      <button type="button" class="switch-row" (click)="toggleOpen()" [disabled]="savingConfig || cerroSolo" role="switch" [attr.aria-checked]="isOpen">
         <span class="switch-row__text">
           <strong>Recibir fotos</strong>
-          <small>{{ isOpen ? 'Los invitados pueden subir fotos y videos' : 'Cerrado: solo se pueden ver' }}</small>
+          <small>{{ isOpen ? 'Los invitados pueden subir fotos y videos' + (admin.gallery.cierre?.fotos ? ' hasta el ' + dia(admin.gallery.cierre?.fotos?.hasta) : '') : cerroSolo ? 'Cerró el ' + dia(admin.gallery.cierre?.fotos?.hasta) + ': solo se pueden ver' : 'Cerrado: solo se pueden ver' }}</small>
         </span>
         <span class="switch" [class.is-on]="isOpen" aria-hidden="true"></span>
       </button>
@@ -84,6 +88,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
       Descargar todo el álbum (ZIP)
     </button>
+    <p class="card__hint hasta" *ngIf="admin.gallery.cierre?.album as a">Puedes ver y descargar el álbum hasta el {{ dia(a.hasta) }}.</p>
 
     <!-- Moderación -->
     <section class="mod">
