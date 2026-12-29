@@ -173,3 +173,12 @@ p.estrecho { margin-bottom: 18px; }
   .links li { flex-direction: column; align-items: flex-start; }
   .seguro { justify-content: flex-start; }
 }
+
+.choque {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--warn);
+  border-radius: 10px;
+  p { margin: 0; font-size: 14px; }
+  .acc { margin-top: 10px; }
+}

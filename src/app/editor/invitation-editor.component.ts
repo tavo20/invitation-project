@@ -406,6 +406,8 @@ export class InvitationEditorComponent implements OnInit, OnDestroy {
     const model: Model = { ...invitation.data };
     for (const section of this.template!.schema.sections) {
       for (const field of section.fields) {
+        // La fecha de ejemplo no se guarda sola: quedaría como la fecha real del evento
+        if (field.type === 'datetime') continue;
         const keys = field.type === 'audio' ? [field.key, field.nameKey] : [field.key];
         for (const key of keys) {
           if (model[key] === undefined && this.template!.defaults[key] !== undefined) {

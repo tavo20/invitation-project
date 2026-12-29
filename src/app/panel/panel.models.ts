@@ -39,6 +39,10 @@ export interface PanelEventoCard {
   nombre: string;
   tipo: TipoEvento;
   fecha: string | null;
+  /** Faltan 20 días o menos: el cliente ya no la puede cambiar. */
+  fechaBloqueada?: boolean;
+  /** Último día para pagar. Solo viene si está por pagar y tiene fecha. */
+  limitePago?: string | null;
   lugar: string;
   modulos: { invitacion: boolean; galeria: boolean; musica: boolean };
   plantilla: string | null;

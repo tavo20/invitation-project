@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { diasLimite } from '../limite-pago';
 import { AdminService } from './admin.service';
 import { AdminEvento } from './admin.models';
 import { cuentaDias, diasPara, fechaCorta, mesClave, plata, porCercania, sumaPrecio } from './admin.util';
@@ -88,8 +89,14 @@ export class AdminResumenComponent {
     for (const e of [...this.todos()].sort(porCercania)) {
       const d = diasPara(e.fecha);
       if (e.cobro.estado === 'pendiente' && d !== null && d < 0) out.push({ e, texto: 'Ya pasó y no está pago', grave: true });
-      else if (e.cobro.estado === 'pendiente' && d !== null && d <= 30) out.push({ e, texto: `${cuentaDias(e.fecha)} y no está pago`, grave: true });
+      else {
+        const l = diasLimite(e.limitePago);
+        if (l !== null && l < 0) out.push({ e, texto: `Pago vencido hace ${-l} ${l === -1 ? 'día' : 'días'}`, grave: true });
+        else if (l !== null && l <= 15) out.push({ e, texto: l === 0 ? 'El pago vence hoy' : `El pago vence en ${l} ${l === 1 ? 'día' : 'días'}`, grave: l === 0 });
+      }
       if (e.estado !== 'activo') continue;
+      const hace = diasPara(e.fechaCambiadaEn);
+      if (hace !== null && hace >= -14) out.push({ e, texto: `Cambió la fecha: era ${fechaCorta(e.fechaAnterior)}`, grave: false });
       if (d === null) out.push({ e, texto: 'Le falta la fecha', grave: false });
       else if (d >= 0 && d <= 21 && e.modulos.invitacion && !e.confirmaciones?.confirmados) {
         out.push({ e, texto: `${cuentaDias(e.fecha)} y nadie ha confirmado`, grave: false });

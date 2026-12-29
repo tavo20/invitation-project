@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EstadoCobro, PanelLinks } from '../panel.models';
+import { textoLimite } from '../limite-pago';
 import { AdminService } from './admin.service';
 import { AdminEventoDetalle, LinkRenovable } from './admin.models';
 import { AdminMensajeComponent } from './admin-mensaje.component';
 import { mensajeNovios } from './admin.mensajes';
-import { COBRO_LABEL, PLAN_LABEL, cuentaDias, fechaCorta, plantillaNombre, plata } from './admin.util';
+import { COBRO_LABEL, PLAN_LABEL, cuentaDias, fechaCorta, fechaHora, plantillaNombre, plata } from './admin.util';
 
 interface FilaLink {
   key: keyof PanelLinks;
@@ -44,6 +45,8 @@ export class AdminEventoComponent implements OnInit {
   readonly nueva = !!history.state?.nueva;
   readonly plata = plata;
   readonly fecha = fechaCorta;
+  readonly fechaHora = fechaHora;
+  readonly limite = textoLimite;
   readonly dias = cuentaDias;
   readonly plantilla = plantillaNombre;
   readonly plan = PLAN_LABEL;
@@ -103,7 +106,7 @@ export class AdminEventoComponent implements OnInit {
     const { estado, precio, promocion, nota } = this.fCobro;
     if (precio === null || precio < 0) return this.malo('cobro', 'Escribe un precio válido');
     this.hacer('cobro', 'Cobro guardado', async () => {
-      this.ev!.cobro = await this.admin.guardarCobro(this.id, { estado, precio, promocion, nota });
+      Object.assign(this.ev!, await this.admin.guardarCobro(this.id, { estado, precio, promocion, nota }));
     });
   }
 
@@ -114,6 +117,17 @@ export class AdminEventoComponent implements OnInit {
       const f = fecha ? new Date(`${fecha}T${hora || '12:00'}`).toISOString() : null;
       this.ponerDatos(await this.admin.guardarDatos(this.id, { nombre, lugar, fecha: f }));
     });
+  }
+
+  /** La invitación manda: su fecha pasa al panel. */
+  usarFecha(fecha: string): void {
+    this.hacer('datos', 'Fecha actualizada', async () => this.ponerDatos(await this.admin.guardarDatos(this.id, { fecha })));
+  }
+
+  /** El panel manda: su fecha pasa a la invitación. */
+  igualarFecha(): void {
+    this.hacer('datos', 'La invitación ya tiene la fecha del panel', async () =>
+      this.ponerDatos(await this.admin.guardarDatos(this.id, { igualarFecha: true })));
   }
 
   archivar(si: boolean): void {

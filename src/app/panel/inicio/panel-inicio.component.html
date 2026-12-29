@@ -116,6 +116,7 @@
             <span class="pay" [attr.data-state]="e.cobro.estado">
               <span class="promo" *ngIf="e.cobro.promocion">{{ e.cobro.promocion }}</span>
               {{ cobro(e) }} · {{ precio(e) }}
+              <span class="limite" *ngIf="e.limitePago">{{ limite(e.limitePago) }}</span>
             </span>
           </footer>
         </a>

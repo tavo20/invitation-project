@@ -103,7 +103,8 @@
               <ng-container *ngSwitchCase="'datetime'">
                 <label class="field__label" [attr.for]="field.key">{{ field.label }}</label>
                 <input class="input" type="datetime-local" [id]="field.key" [value]="dateTimeInput(field.key)"
-                  (change)="onDateTime(field.key, $event)" />
+                  [disabled]="!!invitation?.fechaBloqueada" (change)="onDateTime(field.key, $event)" />
+                <span class="field__hint" *ngIf="invitation?.fechaBloqueada">Faltan 20 días o menos para el evento. Escríbenos para cambiar la fecha.</span>
               </ng-container>
 
               <!-- Sí / no -->

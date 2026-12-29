@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { PanelAuthService } from '../panel-auth.service';
+import { textoLimite } from '../limite-pago';
 import { PanelEventosService } from '../panel-eventos.service';
 import { PanelLinksComponent } from '../links/panel-links.component';
 import { ConfirmationsListComponent } from '../../confirmation/confirmations-list/confirmations-list.component';
@@ -141,6 +142,8 @@ export class EventoDetalleComponent implements OnInit {
     return this.ev ? cop.format(this.ev.cobro.precio) : '';
   }
 
+  readonly limite = textoLimite;
+
   get cobro(): string {
     const s = this.ev?.cobro.estado;
     return s === 'pagado' ? 'Pagado' : s === 'cortesia' ? 'Cortesía' : 'Por pagar';
@@ -238,9 +241,9 @@ export class EventoDetalleComponent implements OnInit {
       const r = await this.eventos.actualizar(this.ev._id, {
         nombre: this.fNombre.trim(),
         lugar: this.fLugar.trim(),
-        fecha: this.fFecha ? new Date(`${this.fFecha}T${this.fHora || '18:00'}`).toISOString() : null,
+        ...(this.ev.fechaBloqueada ? {} : { fecha: this.fFecha ? new Date(`${this.fFecha}T${this.fHora || '18:00'}`).toISOString() : null }),
       });
-      this.ev = { ...this.ev, nombre: r.nombre, lugar: r.lugar, fecha: r.fecha };
+      this.ev = { ...this.ev, nombre: r.nombre, lugar: r.lugar, fecha: r.fecha, fechaBloqueada: r.fechaBloqueada, limitePago: r.limitePago };
       this.title.setTitle(this.auth.titulo(this.ev.nombre));
       this.editando = false;
     } catch (e) {

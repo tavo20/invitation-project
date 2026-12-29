@@ -3,6 +3,7 @@ import { CommonModule, DOCUMENT } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { PanelAuthService } from '../panel-auth.service';
+import { textoLimite } from '../limite-pago';
 import { PanelEventosService } from '../panel-eventos.service';
 import { PanelEventoCard, PanelEventosResponse, TipoEvento } from '../panel.models';
 import { ensurePanelFonts } from '../panel-fonts';
@@ -142,6 +143,8 @@ export class PanelInicioComponent implements OnInit {
   cobro(e: PanelEventoCard): string {
     return e.cobro.estado === 'pagado' ? 'Pagado' : e.cobro.estado === 'cortesia' ? 'Cortesía' : 'Por pagar';
   }
+
+  readonly limite = textoLimite;
 
   trackId = (_: number, e: PanelEventoCard) => e._id;
 

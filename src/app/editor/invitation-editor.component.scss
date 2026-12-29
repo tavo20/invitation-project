@@ -626,3 +626,5 @@ input[type='file'] {
     border-radius: 18px;
   }
 }
+
+.input:disabled { opacity: .55; cursor: not-allowed; }

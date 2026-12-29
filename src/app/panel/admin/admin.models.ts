@@ -23,10 +23,17 @@ export type AdminEvento = Omit<PanelEventoCard, 'cobro'> & {
   cobro: PanelEventoCard['cobro'] & { nota?: string };
   slug: string | null;
   importado: boolean;
+  /** Último cambio de fecha hecho por el cliente. */
+  fechaAnterior: string | null;
+  fechaCambiadaEn: string | null;
   cliente: AdminCliente | null;
 };
 
-export type AdminEventoDetalle = AdminEvento & { links: PanelLinks };
+export type AdminEventoDetalle = AdminEvento & {
+  links: PanelLinks;
+  /** Fecha que ven los invitados; solo viene si no coincide con la del evento. */
+  fechaInvitacion?: string | null;
+};
 
 export interface CambioCobro {
   estado?: EstadoCobro;

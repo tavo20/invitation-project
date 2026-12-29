@@ -119,6 +119,8 @@ export interface EditorInvitation {
   template: string;
   data: Record<string, unknown>;
   hasDraft: boolean;
+  /** Ya falta poco para el evento: la fecha solo la cambia el administrador. */
+  fechaBloqueada?: boolean;
   published_at: string | null;
   updatedAt?: string;
 }

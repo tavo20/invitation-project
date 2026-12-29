@@ -16,7 +16,7 @@ const MOCK_EVENTOS: PanelEventoCard[] = [
     _id: 'm1', id_invitacion: 'valentina-andres-k7m4p2xq', nombre: 'Valentina & Andrés', tipo: 'boda',
     fecha: enDias(24), lugar: 'Hacienda La Quinta, Melgar',
     modulos: { invitacion: true, galeria: true, musica: true }, plantilla: 'neblina', estado: 'activo',
-    cobro: { plan: 'completa', precio: 399000, estado: 'pendiente' },
+    cobro: { plan: 'completa', precio: 399000, estado: 'pendiente' }, limitePago: enDias(9),
     confirmaciones: { confirmados: 142, pendientes: 12, cancelados: 6, respuestas: 81 }, createdAt: enDias(-40),
   },
   {
@@ -30,7 +30,7 @@ const MOCK_EVENTOS: PanelEventoCard[] = [
     _id: 'm4', id_invitacion: 'laura-felipe-q8w3e7rt', nombre: 'Laura & Felipe', tipo: 'boda',
     fecha: enDias(41), lugar: 'Finca Los Arrayanes, La Calera',
     modulos: { invitacion: false, galeria: true, musica: true }, plantilla: null, estado: 'activo',
-    cobro: { plan: 'fiesta', precio: 270000, estado: 'pendiente' },
+    cobro: { plan: 'fiesta', precio: 270000, estado: 'pendiente' }, limitePago: enDias(26),
     confirmaciones: { confirmados: 0, pendientes: 0, cancelados: 0, respuestas: 0 }, createdAt: enDias(-3),
   },
   {

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { EstadoCobro } from '../panel.models';
+import { textoLimite } from '../limite-pago';
 import { AdminService } from './admin.service';
 import { AdminEvento } from './admin.models';
 import { COBRO_LABEL, PLAN_LABEL, fechaCorta, mesClave, mesNombre, plata, porCercania, sumaPrecio } from './admin.util';
@@ -19,9 +20,14 @@ import { COBRO_LABEL, PLAN_LABEL, fechaCorta, mesClave, mesNombre, plata, porCer
         <option value="">Todos los clientes</option>
         <option *ngFor="let c of clientes()" [value]="c._id">{{ c.nombre }}</option>
       </select>
-      <select aria-label="Mes del evento" [ngModel]="mes()" (ngModelChange)="mes.set($event)">
+      <select aria-label="Mes" [ngModel]="mes()" (ngModelChange)="elegirMes($event)">
         <option value="">Todos los meses</option>
-        <option *ngFor="let m of meses()" [value]="m || 'sin'">{{ mesNombre(m) }}</option>
+        <optgroup label="Mes del evento">
+          <option *ngFor="let m of meses()" [value]="'e:' + m">{{ mesNombre(m) }}</option>
+        </optgroup>
+        <optgroup label="Mes en que pagaron" *ngIf="mesesPago().length">
+          <option *ngFor="let m of mesesPago()" [value]="'p:' + m">Pagado en {{ mesNombre(m) | lowercase }}</option>
+        </optgroup>
       </select>
     </div>
 
@@ -58,7 +64,7 @@ import { COBRO_LABEL, PLAN_LABEL, fechaCorta, mesClave, mesNombre, plata, porCer
       <li class="fila cobro" *ngFor="let e of de(estado()); trackBy: id">
         <a class="t" [routerLink]="['/panel/admin/eventos', e._id]">{{ e.nombre }}<small>{{ e.cliente?.nombre }} · {{ fecha(e.fecha) }}</small></a>
         <span class="c">{{ plata(e.cobro.precio) }}<small>{{ plan[e.cobro.plan] }}<ng-container *ngIf="e.cobro.promocion"> · {{ e.cobro.promocion }}</ng-container></small></span>
-        <span class="c nota"><ng-container *ngIf="e.cobro.pagadoEn">Pagado el {{ fecha(e.cobro.pagadoEn) }}</ng-container><small>{{ e.cobro.nota }}</small></span>
+        <span class="c nota"><ng-container *ngIf="e.cobro.pagadoEn">Pagado el {{ fecha(e.cobro.pagadoEn) }}</ng-container><ng-container *ngIf="e.limitePago">{{ limite(e.limitePago) }}</ng-container><small>{{ e.cobro.nota }}</small></span>
         <div class="seg" role="group" [attr.aria-label]="'Cobro de ' + e.nombre">
           <button type="button" *ngFor="let s of estados" [attr.data-e]="s" [class.on]="e.cobro.estado === s" [attr.aria-pressed]="e.cobro.estado === s"
                   [disabled]="!!guardando()" (click)="cambiar(e, s)">{{ nombre[s] }}</button>
@@ -71,6 +77,7 @@ export class AdminCobrosComponent {
   private readonly admin = inject(AdminService);
   readonly plata = plata;
   readonly fecha = fechaCorta;
+  readonly limite = textoLimite;
   readonly mesNombre = mesNombre;
   readonly plan = PLAN_LABEL;
   readonly nombre = COBRO_LABEL;
@@ -78,6 +85,7 @@ export class AdminCobrosComponent {
   readonly clientes = this.admin.clientes;
 
   readonly cliente = signal('');
+  /** 'e:2027-01' = mes del evento · 'p:2026-12' = mes en que pagaron. */
   readonly mes = signal('');
   readonly estado = signal<EstadoCobro>('pendiente');
   readonly guardando = signal('');
@@ -85,9 +93,13 @@ export class AdminCobrosComponent {
   readonly hecho = signal<{ e: AdminEvento; de: EstadoCobro; a: EstadoCobro } | null>(null);
 
   readonly meses = computed(() => [...new Set((this.admin.eventos() || []).map(e => mesClave(e.fecha)))].sort().reverse());
-  private readonly enMes = computed(() =>
-    (this.admin.eventos() || []).filter(e => !this.mes() || (mesClave(e.fecha) || 'sin') === this.mes()).sort(porCercania),
-  );
+  readonly mesesPago = computed(() =>
+    [...new Set((this.admin.eventos() || []).map(e => mesClave(e.cobro.pagadoEn)).filter(Boolean))].sort().reverse());
+  private readonly enMes = computed(() => {
+    const [tipo, m] = this.mes().split(':');
+    const todos = this.admin.eventos() || [];
+    return todos.filter(e => !tipo || mesClave(tipo === 'p' ? e.cobro.pagadoEn : e.fecha) === m).sort(porCercania);
+  });
   private readonly base = computed(() => this.enMes().filter(e => !this.cliente() || e.cliente?._id === this.cliente()));
 
   /** Quién debe no depende del cliente elegido: sirve para saltar de uno a otro. */
@@ -102,6 +114,11 @@ export class AdminCobrosComponent {
     }
     return [...m.values()].sort((a, b) => b.debe - a.debe);
   });
+
+  elegirMes(m: string): void {
+    this.mes.set(m);
+    if (m.startsWith('p:')) this.estado.set('pagado');
+  }
 
   de(s: EstadoCobro): AdminEvento[] {
     return this.base().filter(e => e.cobro.estado === s);

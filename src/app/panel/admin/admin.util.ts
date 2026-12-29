@@ -3,6 +3,8 @@ import { AdminEvento } from './admin.models';
 const DIA = 86400000;
 const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
 const fechaFmt = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
+const fechaHoraFmt = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+export const fechaHora = (f: string): string => fechaHoraFmt.format(new Date(f));
 const mesFmt = new Intl.DateTimeFormat('es-CO', { month: 'long', year: 'numeric' });
 
 export const PLAN_LABEL = { invitacion: 'Invitación', fiesta: 'Fiesta', completa: 'Completa' } as const;

@@ -29,7 +29,7 @@
     <div class="stat"><span>No asisten</span><b>{{ c.cancelados }}</b><small>invitaciones</small></div>
     <div class="stat" [class.warn]="ev.cobro.estado === 'pendiente'" [class.ok]="ev.cobro.estado === 'pagado'">
       <span>{{ nombreCobro[ev.cobro.estado] }}</span><b>{{ plata(ev.cobro.precio) }}</b>
-      <small>{{ ev.cobro.pagadoEn ? 'el ' + fecha(ev.cobro.pagadoEn) : ev.cobro.promocion }}</small>
+      <small>{{ ev.cobro.pagadoEn ? 'el ' + fecha(ev.cobro.pagadoEn) : limite(ev.limitePago) || ev.cobro.promocion }}</small>
     </div>
   </section>
 
@@ -78,7 +78,16 @@
 
     <form class="caja" (ngSubmit)="guardarDatos()" novalidate>
       <h2>Datos del evento</h2>
-      <p class="nada">Se ven en los paneles. Los textos de la invitación se cambian en el editor.</p>
+      <p class="nada">Cambiar la fecha también cambia la cuenta regresiva de la invitación. Los textos, incluida la fecha escrita, se cambian en el editor.</p>
+      <p class="nada" *ngIf="ev.fechaBloqueada">El cliente ya no puede cambiar la fecha: faltan 20 días o menos.</p>
+      <p class="nada" *ngIf="ev.fechaAnterior">El cliente cambió la fecha el {{ fecha(ev.fechaCambiadaEn) }}. Antes era {{ fecha(ev.fechaAnterior) }}.</p>
+      <div class="choque" *ngIf="ev.fechaInvitacion as f" role="status">
+        <p>La invitación tiene otra fecha: <b>{{ fechaHora(f) }}</b></p>
+        <div class="acc">
+          <button type="button" class="ghost" (click)="usarFecha(f)" [disabled]="!!ocupado">Usar esa aquí</button>
+          <button type="button" class="ghost" *ngIf="ev.fecha" (click)="igualarFecha()" [disabled]="!!ocupado">Poner la del panel en la invitación</button>
+        </div>
+      </div>
       <label for="ae-nombre">Nombre</label>
       <input id="ae-nombre" name="nombre" maxlength="80" [(ngModel)]="fDatos.nombre">
       <div class="par">

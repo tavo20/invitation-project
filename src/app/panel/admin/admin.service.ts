@@ -66,16 +66,16 @@ export class AdminService {
     return this.pedir<AdminEventoDetalle>('GET', `/eventos/${encodeURIComponent(id)}`);
   }
 
-  async guardarDatos(id: string, body: ActualizarEvento): Promise<AdminEventoDetalle> {
+  async guardarDatos(id: string, body: ActualizarEvento & { igualarFecha?: boolean }): Promise<AdminEventoDetalle> {
     const e = await this.pedir<AdminEventoDetalle>('PUT', `/eventos/${encodeURIComponent(id)}`, body);
     this.refrescar(id, e);
     return e;
   }
 
-  async guardarCobro(id: string, body: CambioCobro): Promise<AdminEvento['cobro']> {
-    const { cobro } = await this.pedir<AdminEvento>('PUT', `/eventos/${encodeURIComponent(id)}/cobro`, body);
-    this.refrescar(id, { cobro });
-    return cobro;
+  async guardarCobro(id: string, body: CambioCobro): Promise<Pick<AdminEvento, 'cobro' | 'limitePago'>> {
+    const { cobro, limitePago } = await this.pedir<AdminEvento>('PUT', `/eventos/${encodeURIComponent(id)}/cobro`, body);
+    this.refrescar(id, { cobro, limitePago });
+    return { cobro, limitePago };
   }
 
   async cambiarDireccion(e: AdminEvento, slug: string): Promise<void> {
@@ -85,7 +85,7 @@ export class AdminService {
 
   async activarFotosMusica(e: AdminEvento, body: CambioCobro): Promise<void> {
     const r = await this.pedir<AdminEvento>('POST', `/eventos/${encodeURIComponent(e.id_invitacion)}/experiencia`, body);
-    this.refrescar(e._id, { modulos: r.modulos, cobro: r.cobro });
+    this.refrescar(e._id, { modulos: r.modulos, cobro: r.cobro, limitePago: r.limitePago });
   }
 
   async renovarLink(e: AdminEvento, tipo: LinkRenovable): Promise<Partial<PanelLinks>> {

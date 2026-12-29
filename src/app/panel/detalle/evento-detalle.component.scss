@@ -291,3 +291,5 @@ input {
   opacity: .75;
   text-decoration: underline;
 }
+
+.edit input:disabled { opacity: .55; cursor: not-allowed; }

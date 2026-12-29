@@ -52,6 +52,7 @@
         </ng-container>
         <div class="stat money" [attr.data-state]="ev.cobro.estado">
           <b>{{ precio }}</b><span>{{ planNombre }} · {{ cobro }}</span>
+          <span class="limite" *ngIf="ev.limitePago">{{ limite(ev.limitePago) }}</span>
           <span class="promo" *ngIf="ev.cobro.promocion">{{ ev.cobro.promocion }}</span>
           <a class="cambiar-paquete" *ngIf="ev.cobro.plan !== 'invitacion'" [href]="linkCambiarPaquete" target="_blank" rel="noopener">¿Quieres cambiar de paquete? Escríbenos</a>
         </div>
@@ -61,15 +62,16 @@
     <!-- ===== Editar datos ===== -->
     <form class="edit" *ngIf="editando" (ngSubmit)="guardar()" novalidate>
       <h2>Datos del evento</h2>
-      <p class="note">Esto cambia cómo lo ves en tu panel. Los textos de la invitación se cambian en el editor.</p>
+      <p class="note">La fecha y la hora también cambian la cuenta regresiva de la invitación. Los textos, incluida la fecha escrita, se cambian en el editor.</p>
       <div class="f">
         <label for="ed-nombre">Nombre del evento</label>
         <input id="ed-nombre" name="nombre" [(ngModel)]="fNombre" maxlength="80">
       </div>
       <div class="two">
-        <div class="f"><label for="ed-fecha">Fecha</label><input id="ed-fecha" name="fecha" type="date" [(ngModel)]="fFecha"></div>
-        <div class="f"><label for="ed-hora">Hora</label><input id="ed-hora" name="hora" type="time" [(ngModel)]="fHora"></div>
+        <div class="f"><label for="ed-fecha">Fecha</label><input id="ed-fecha" name="fecha" type="date" [(ngModel)]="fFecha" [disabled]="!!ev.fechaBloqueada"></div>
+        <div class="f"><label for="ed-hora">Hora</label><input id="ed-hora" name="hora" type="time" [(ngModel)]="fHora" [disabled]="!!ev.fechaBloqueada"></div>
       </div>
+      <p class="note" *ngIf="ev.fechaBloqueada">Faltan 20 días o menos para el evento. Escríbenos para cambiar la fecha.</p>
       <div class="f">
         <label for="ed-lugar">Lugar</label>
         <input id="ed-lugar" name="lugar" [(ngModel)]="fLugar" maxlength="120">
