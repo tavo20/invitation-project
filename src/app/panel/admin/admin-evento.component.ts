@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EstadoCobro, PanelLinks } from '../panel.models';
+import { guardarLlave } from '../../shared/evento-access/evento-access';
 import { textoLimite } from '../limite-pago';
 import { AdminService } from './admin.service';
 import { AdminEventoDetalle, LinkRenovable } from './admin.models';
@@ -15,11 +16,15 @@ interface FilaLink {
   titulo: string;
   /** Solo los privados se pueden renovar. */
   renovar?: LinkRenovable;
+  /** Página privada para uso del admin: solo se abre, no se copia. */
+  interno?: boolean;
 }
 
 const LINKS: FilaLink[] = [
   { key: 'invitacion', titulo: 'Invitación' },
-  { key: 'novios', titulo: 'Link de los novios', renovar: 'novios' },
+  { key: 'novios', titulo: 'Link de los novios (delivery)', renovar: 'novios' },
+  { key: 'listaConfirmaciones', titulo: 'Lista de confirmaciones', interno: true },
+  { key: 'mesas', titulo: 'Mesas', interno: true },
   { key: 'editarInvitacion', titulo: 'Editor', renovar: 'editor' },
   { key: 'confirmacion', titulo: 'Confirmar asistencia' },
   { key: 'galeria', titulo: 'Álbum de fotos' },
@@ -90,6 +95,18 @@ export class AdminEventoComponent implements OnInit {
 
   corto(u: string): string {
     return u.replace(/^https?:\/\/(www\.)?/, '').replace(/\?(token|k)=.*/, '?$1=•••');
+  }
+
+  /** Las páginas internas abren con la llave de los novios, que queda en este navegador y nunca va en el link. */
+  darAcceso(l: FilaLink): void {
+    const llave = l.interno && this.ev!.links.novios ? new URL(this.ev!.links.novios).searchParams.get('k') : null;
+    if (llave) guardarLlave(this.ev!.id_invitacion, llave);
+  }
+
+  destino(l: FilaLink): string {
+    const u = this.ev!.links[l.key] as string;
+    // Mismo dominio donde se guardó la llave
+    return l.interno ? new URL(u).pathname : u;
   }
 
   async copiar(l: FilaLink): Promise<void> {

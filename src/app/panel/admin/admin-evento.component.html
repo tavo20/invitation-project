@@ -40,13 +40,13 @@
     <ul class="links">
       <li *ngFor="let l of links">
         <span class="t">{{ l.titulo }}
-          <small *ngIf="ev.links[l.key] as u; else falta">{{ corto(u) }}</small>
+          <small *ngIf="ev.links[l.key] as u; else falta">{{ !l.interno ? corto(u) : ev.links.novios ? 'Solo para ti: abre en este navegador' : 'Renueva el link de los novios para poder abrirla' }}</small>
           <ng-template #falta><small class="mal">No disponible: renuévalo para crear uno nuevo</small></ng-template>
         </span>
         <span class="acc" *ngIf="porRenovar !== l.renovar || !l.renovar">
           <ng-container *ngIf="ev.links[l.key] as u">
-            <button type="button" class="ghost" (click)="copiar(l)" [attr.aria-label]="'Copiar ' + l.titulo">{{ copiado === l.key ? 'Copiado' : 'Copiar' }}</button>
-            <a class="ghost" [href]="u" target="_blank" rel="noopener" [attr.aria-label]="'Abrir ' + l.titulo">Abrir ↗</a>
+            <button type="button" class="ghost" *ngIf="!l.interno" (click)="copiar(l)" [attr.aria-label]="'Copiar ' + l.titulo">{{ copiado === l.key ? 'Copiado' : 'Copiar' }}</button>
+            <a class="ghost" *ngIf="!l.interno || ev.links.novios" [href]="destino(l)" (click)="darAcceso(l)" (auxclick)="darAcceso(l)" target="_blank" rel="noopener" [attr.aria-label]="'Abrir ' + l.titulo">Abrir ↗</a>
           </ng-container>
           <button type="button" class="ghost" *ngIf="l.renovar" (click)="porRenovar = l.renovar" [attr.aria-label]="'Renovar ' + l.titulo">Renovar</button>
         </span>
