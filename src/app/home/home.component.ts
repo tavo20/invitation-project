@@ -26,6 +26,7 @@ import { lastValueFrom } from 'rxjs';
 /** Se descargan solo al abrir una invitación que las usa. Las plantillas nuevas van aquí. */
 const PLANTILLAS_APARTE: Record<string, () => Promise<any>> = {
   terciopelo: () => import('../plantillas/terciopelo/terciopelo.component').then(m => m.TerciopeloComponent),
+  acuarela: () => import('../plantillas/acuarela/acuarela.component').then(m => m.AcuarelaComponent),
   laurel: () => import('../plantillas/laurel/laurel.component').then(m => m.LaurelComponent),
 };
 

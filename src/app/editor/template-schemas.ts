@@ -7,6 +7,8 @@ import { SobreAmanecerComponent, SOBRE_AMANECER_DEFAULT_DATA } from '../plantill
 import { SOBRE_AMANECER_SCHEMA } from '../plantillas/sobre-amanecer/sobre-amanecer.schema';
 import { TerciopeloComponent, TERCIOPELO_DEFAULT_DATA } from '../plantillas/terciopelo/terciopelo.component';
 import { TERCIOPELO_SCHEMA } from '../plantillas/terciopelo/terciopelo.schema';
+import { AcuarelaComponent, ACUARELA_DEFAULT_DATA } from '../plantillas/acuarela/acuarela.component';
+import { ACUARELA_SCHEMA } from '../plantillas/acuarela/acuarela.schema';
 import { LaurelComponent, LAUREL_DEFAULT_DATA } from '../plantillas/laurel/laurel.component';
 import { LAUREL_SCHEMA } from '../plantillas/laurel/laurel.schema';
 
@@ -39,6 +41,13 @@ export const EDITABLE_TEMPLATES: Record<string, EditableTemplate> = {
     schema: LAUREL_SCHEMA,
     defaults: { ...LAUREL_DEFAULT_DATA },
     // el sobre taparía la invitación en la vista previa
+    previewOverrides: { showIntro: false, isProduction: true },
+  },
+  acuarela: {
+    component: AcuarelaComponent,
+    schema: ACUARELA_SCHEMA,
+    defaults: { ...ACUARELA_DEFAULT_DATA },
+    // sin el sobre, que taparía la vista previa; el tono se elige en el formulario
     previewOverrides: { showIntro: false, isProduction: true },
   },
   // Flow: en `home` se registra como "xyz"

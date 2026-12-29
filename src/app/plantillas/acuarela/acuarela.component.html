@@ -1,0 +1,161 @@
+<div class="ac tono-{{ tono }}" [class.largo]="nombre.length > 9" [class.muy-largo]="nombre.length > 14" [class.tapada]="intro === 'cerrada'">
+  <svg class="recortes" aria-hidden="true"><defs>
+    <clipPath id="ac-solapa" clipPathUnits="objectBoundingBox"><path d="M0 0H1L.565 .92Q.5 1.05 .435 .92Z"/></clipPath>
+    <clipPath id="ac-bolsillo" clipPathUnits="objectBoundingBox"><path d="M0 1L.44 .1Q.5 -.02 .56 .1L1 1Z"/></clipPath>
+  </defs></svg>
+  <div class="ac-intro" *ngIf="intro !== 'fuera'" [class.abriendo]="intro === 'abriendo'">
+    <img class="i-esquina" [src]="pieza('esquina')" alt="" aria-hidden="true">
+    <img class="i-esquina otra" [src]="pieza('esquina')" alt="" aria-hidden="true">
+    <i class="petalo cae" *ngFor="let p of caen" aria-hidden="true" [style.left.%]="p[0]" [style.animation-delay.s]="-p[1]" [style.animation-duration.s]="p[2]" [style.width.px]="p[3]"></i>
+    <div class="s-escena">
+      <div class="s-flota">
+        <div class="s-atras papel"></div>
+        <div class="s-solapa">
+          <div class="cara dentro"><img [src]="pieza('ramo')" alt="" aria-hidden="true"></div>
+          <div class="cara fuera papel"></div>
+        </div>
+        <div class="s-carta" aria-hidden="true">
+          <img [src]="pieza('corona')" alt="">
+          <b>{{ nombre }}</b>
+          <span>{{ data.heroText }}</span>
+        </div>
+        <div class="s-lados"><i class="papel"></i><i class="papel"></i></div>
+        <div class="s-frente"><i class="papel"></i></div>
+        <i class="petalo salta" *ngFor="let p of saltan" aria-hidden="true" [style.--x]="p[0] + 'vmin'" [style.--y]="p[1] + 'vmin'" [style.--g]="p[2] + 'deg'" [style.width.px]="p[3]"></i>
+        <button type="button" class="s-sello" (click)="abrir()" aria-label="Abrir la invitación">
+          <span aria-hidden="true"><i>{{ inicial }}</i></span><span aria-hidden="true"><i>{{ inicial }}</i></span>
+        </button>
+      </div>
+      <div class="s-texto"><p>{{ data.introTitle }}</p><span>{{ data.introText }}</span></div>
+    </div>
+  </div>
+  <main class="ac-tira">
+
+    <section class="hoja">
+      <header class="ac-portada">
+        <img class="p-esquina" [src]="pieza('esquina')" alt="" aria-hidden="true">
+        <div class="p-nombre">
+          <h1>{{ nombre }}</h1>
+          <p>{{ data.heroText }}</p>
+        </div>
+        <div class="p-foto" [class.sin-foto]="!data.heroImage">
+          <img class="rasgada" *ngIf="data.heroImage" [src]="data.heroImage" alt="">
+          <img class="p-ramo" [src]="pieza('ramo')" alt="" aria-hidden="true">
+        </div>
+        <div class="p-fecha" *ngIf="fecha as f">
+          <span class="lado">{{ f.semana }}</span>
+          <div>
+            <svg viewBox="0 0 120 34" role="img" [attr.aria-label]="f.mes"><path id="ac-arco" d="M4 32Q60 4 116 32" fill="none"/><text text-anchor="middle"><textPath href="#ac-arco" startOffset="50%">{{ f.mes }}</textPath></text></svg>
+            <b>{{ f.dia }}</b>
+          </div>
+          <span class="lado">{{ f.ano }}</span>
+          <p>{{ f.hora }}</p>
+        </div>
+      </header>
+      <div class="ac-panel" #panel *ngIf="conPanel">
+        <button type="button" *ngIf="data.showMusic && data.audioSrc" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+        </button>
+        <div class="cuenta" role="timer" *ngIf="data.showCountdown">
+          <div><b>{{ dos(cuenta.dias) }}</b><span>días</span></div>
+          <div><b>{{ dos(cuenta.horas) }}</b><span>horas</span></div>
+          <div><b>{{ dos(cuenta.min) }}</b><span>min</span></div>
+          <div><b>{{ dos(cuenta.seg) }}</b><span>seg</span></div>
+        </div>
+        <p class="cancion" *ngIf="!data.showCountdown">{{ data.audioName }}</p>
+      </div>
+    </section>
+
+    <section class="hoja">
+      <div class="ac-lugar ac-ceremonia" *ngIf="data.showCeremony">
+        <div #aparece class="sube">
+          <svg class="linea" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.iglesia"/></svg>
+          <h2>{{ data.ceremonyPlace }}</h2>
+          <p *ngIf="data.ceremonyTime">{{ data.ceremonyTime }}</p>
+          <p>{{ data.ceremonyAddress }}</p>
+          <a class="boton" *ngIf="data.ceremonyMapLink" [href]="data.ceremonyMapLink" target="_blank" rel="noopener noreferrer">Llegar a la ceremonia</a>
+        </div>
+      </div>
+      <div class="ac-lugar ac-salon" *ngIf="data.showPlace">
+        <div #aparece class="sube">
+          <img class="corona" [src]="pieza('corona')" alt="" aria-hidden="true">
+          <h2>{{ data.placeName }}</h2>
+          <p>{{ data.placeAddress }}</p>
+          <a class="boton" *ngIf="data.placeMapLink" [href]="data.placeMapLink" target="_blank" rel="noopener noreferrer">Llegar al salón</a>
+        </div>
+      </div>
+      <img class="ac-detalle" *ngIf="data.detailImage" [src]="data.detailImage" alt="" loading="lazy">
+      <div class="ac-azul" *ngIf="data.showDressCode || data.showGift">
+        <img class="a-flores" [src]="pieza('esquina')" alt="" aria-hidden="true">
+        <img class="a-flores abajo" [src]="pieza('esquina')" alt="" aria-hidden="true">
+        <div class="bloque ac-vestuario" *ngIf="data.showDressCode">
+          <div #aparece class="sube">
+            <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.vestuario"/></svg>
+            <h2>{{ data.dressTitle }}</h2>
+            <p>{{ data.dressText }}</p>
+            <div class="reservado" *ngIf="data.showReserved">
+              <i *ngFor="let c of reservados" [style.background]="c"></i>
+              <span>{{ data.reservedText }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="bloque ac-regalo" *ngIf="data.showGift">
+          <div #aparece class="sube">
+            <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.sobre"/></svg>
+            <h2>{{ data.giftTitle }}</h2>
+            <p *ngIf="data.giftText">{{ data.giftText }}</p>
+            <p class="datos" *ngIf="data.giftData">{{ data.giftData }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hoja ac-fotos" *ngIf="data.showGallery && fotos.length">
+      <h2 #aparece class="sube" *ngIf="data.galleryTitle">{{ data.galleryTitle }}</h2>
+      <div class="carrete" #carrete tabindex="0" role="group" aria-label="Fotos" (scroll)="alDeslizar()" (pointerdown)="soltarFotos()" (wheel)="soltarFotos()" (keydown)="soltarFotos()">
+        <img *ngFor="let f of fotos; let i = index; trackBy: porIndice" [src]="f" [alt]="'Foto ' + (i + 1)" [class.on]="i === foto" loading="lazy">
+      </div>
+      <div class="puntos" *ngIf="fotos.length > 1">
+        <button type="button" *ngFor="let f of fotos; let i = index; trackBy: porIndice" [class.on]="i === foto" [attr.aria-current]="i === foto" [attr.aria-label]="'Ver foto ' + (i + 1)" (click)="soltarFotos(); irAFoto(i)"></button>
+      </div>
+    </section>
+
+    <section class="hoja tercera">
+      <div class="ac-itinerario" *ngIf="data.showItinerary && data.itinerary?.length">
+        <h2 *ngIf="data.itineraryTitle">{{ data.itineraryTitle }}</h2>
+        <ol>
+          <li *ngFor="let m of data.itinerary; trackBy: porIndice" #aparece class="sube">
+            <svg class="linea" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="icono(m)"/></svg>
+            <svg class="corazon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg>
+            <div><b>{{ m.time }}</b><span>{{ m.label }}</span></div>
+          </li>
+        </ol>
+        <img class="i-flores" [src]="pieza('esquina')" alt="" aria-hidden="true">
+      </div>
+      <app-tu-mesa *ngIf="data.showMesa && confirmation?.mesa" [mesa]="confirmation.mesa.name" [para]="confirmation.para"></app-tu-mesa>
+      <div class="ac-marco" *ngIf="data.photoImage">
+        <img class="rasgada" [src]="data.photoImage" alt="" loading="lazy">
+        <img class="m-ramo" [src]="pieza('ramo')" alt="" aria-hidden="true">
+      </div>
+      <div class="ac-confirma">
+        <div #aparece class="sube">
+          <h2>{{ data.confirmTitle }}</h2>
+          <p>{{ data.confirmText }}</p>
+          <a class="boton ancho" [href]="data.confirmLink">{{ data.confirmButton }}</a>
+        </div>
+        <img class="c-flores" [src]="pieza('ramo')" alt="" aria-hidden="true">
+      </div>
+    </section>
+  </main>
+
+  <ng-container *ngIf="data.showMusic && data.audioSrc">
+    <audio #audio [src]="data.audioSrc" loop preload="none" (play)="sonando = true" (pause)="sonando = false"></audio>
+    <button type="button" class="ac-musica" *ngIf="!panelVisible" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+    </button>
+  </ng-container>
+
+  <div class="ac-tonos" *ngIf="!data.isProduction" role="group" aria-label="Probar otro tono">
+    <button type="button" *ngFor="let t of nombresTono" [class.on]="t === tono" [style.background]="tonos[t].base" [attr.aria-label]="tonos[t].nombre" [attr.aria-pressed]="t === tono" [title]="tonos[t].nombre" (click)="probado = t"></button>
+  </div>
+</div>

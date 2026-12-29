@@ -106,6 +106,10 @@ export class NuevoEventoComponent implements OnInit {
   onTipo(t: TipoEvento): void {
     this.tipo = t;
     if (!this.esPareja) this.nombreB = '';
+    // Acuarela es la de quinceañeras: queda marcada en unos XV y se quita al cambiar de tipo
+    const tpls = this.catalogo?.plantillas || [];
+    if (t === 'xv' && tpls.some(p => p.key === 'acuarela')) this.plantilla = 'acuarela';
+    else if (this.plantilla === 'acuarela') this.plantilla = tpls[0]?.key || '';
     this.onNombres();
   }
 

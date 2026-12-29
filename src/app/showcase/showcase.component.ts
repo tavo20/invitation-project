@@ -119,15 +119,6 @@ export class ShowcaseComponent {
       tags: ['Neblina', 'Azul', 'Rosa', 'RSVP', 'Lluvia de Sobres'],
       category: 'Boda'
     },
-    {
-      nombre: 'XV Años Carmesí',
-      estilo: 'Borgoña & Oro Rosa',
-      descripcion: 'Una propuesta de XV años con portada cinematográfica, tonos rojizos elegantes, RSVP en modal y lluvia de sobres con estilo. Pensada para un look sofisticado y actual.',
-      imagen: 'assets/15_02/Portada_2.jpeg',
-      link: '/xv-carmesi',
-      tags: ['XV Años', 'Modal RSVP', 'Reveal Scroll', 'Lluvia de Sobres'],
-      category: 'Quinceañera'
-    },
     // {
     //   nombre: 'Deluxe Black',
     //   estilo: 'Negro & Dorado',
@@ -181,8 +172,26 @@ export class ShowcaseComponent {
       link: '/arco-verde',
       tags: ['Arco', 'Música', 'Itinerario', 'Countdown', 'Dress Code'],
       category: 'Boda'
-    }
-
+    },
+    // Quinceañeras: van después de todas las de boda
+    {
+      nombre: 'XV Años Carmesí',
+      estilo: 'Borgoña & Oro Rosa',
+      descripcion: 'Una propuesta de XV años con portada cinematográfica, tonos rojizos elegantes, RSVP en modal y lluvia de sobres con estilo. Pensada para un look sofisticado y actual.',
+      imagen: 'assets/15_02/Portada_2.jpeg',
+      link: '/xv-carmesi',
+      tags: ['XV Años', 'Modal RSVP', 'Reveal Scroll', 'Lluvia de Sobres'],
+      category: 'Quinceañera'
+    },
+    {
+      nombre: 'Acuarela',
+      estilo: 'Tres tonos',
+      descripcion: 'Un sobre que se abre entre pétalos, flores en acuarela y la foto con borde de papel rasgado. Con su canción, cuenta regresiva, itinerario ilustrado, lluvia de sobres y tres tonos: azul, lila y rosa.',
+      imagen: 'assets/acuarela/galeria.webp',
+      link: '/acuarela',
+      tags: ['Sobre', 'Música', 'Itinerario', 'Tres tonos'],
+      category: 'Quinceañera'
+    },
   ];
 
   cliente: string = '';
