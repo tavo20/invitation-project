@@ -19,7 +19,7 @@ type Tab = 'confirmaciones' | 'mesas' | 'links';
 const TIPO_LABEL: Record<TipoEvento, string> = {
   boda: 'Boda', xv: 'XV años', cumpleanos: 'Cumpleaños', bautizo: 'Bautizo', otro: 'Evento',
 };
-const PLANTILLA_LABEL: Record<string, string> = { neblina: 'Neblina', xyz: 'Flow', 'sobre-amanecer': 'Sobre Amanecer', terciopelo: 'Terciopelo', laurel: 'Laurel', acuarela: 'Acuarela', gala: 'Gala', porcelana: 'Porcelana', rosedal: 'Rosedal' };
+const PLANTILLA_LABEL: Record<string, string> = { neblina: 'Neblina', xyz: 'Flow', 'sobre-amanecer': 'Sobre Amanecer', terciopelo: 'Terciopelo', laurel: 'Laurel', acuarela: 'Acuarela', gala: 'Gala', porcelana: 'Porcelana', rosedal: 'Rosedal', 'xv-carmesi': 'XV Carmesí' };
 const DIA = 86400000;
 const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
 const fechaLarga = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });

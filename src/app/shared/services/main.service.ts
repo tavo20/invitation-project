@@ -20,6 +20,7 @@ export class MainService {
       id: "gus-gi-78kft2y3",
       slug: "gus-gi",
       data: {
+        showEnvelopeIntro: true,
         names1: 'Mariana',
         names2: 'Javier',
         invitationText1: 'ES UN HONOR INVITARTE A LA CELEBRACIÓN',
@@ -91,6 +92,7 @@ export class MainService {
       id: 2,
       slug: "our",
       data: {
+        showIntro: true,
         heroImage: "assets/images/main-photo.png",
         heroNames1: "Gustavo",
         heroNames2: "Gissel",
@@ -127,7 +129,7 @@ export class MainService {
     {
       id: 10,
       slug: "gerson-nataly",
-      data: {},
+      data: { showIntro: true },
       template: "gerson-nataly",
       active: true
     },
@@ -135,6 +137,7 @@ export class MainService {
       id: 7,
       slug: "gabriel-andrea",
       data: {
+        showIntro: true,
         heroImage: "https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/sign/invitation/portada.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV82NjY1YjI5My1jMDQyLTQ5MGEtODM2Zi1kODI4ZmQ5NTM2NTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJpbnZpdGF0aW9uL3BvcnRhZGEuanBnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc4NTg0NDAxNywiZXhwIjoxOTExOTg4MDE3fQ.WRwYO0zdyZMdz_0cadcPnxBbuIUgQzKxNO8D08cbzfI",
         heroPretitle: "Gabriel & Andrea",
         heroTitle: "NOS CASAMOS",
@@ -200,6 +203,7 @@ export class MainService {
       id: 13,
       slug: "azul-gris-colores",
       data: {
+        showIntro: true,
         palette: "navy",
         availableTicket: true,
         ticketLink: "https://www.google.com/?hl=es"
@@ -211,6 +215,7 @@ export class MainService {
       id: 12,
       slug: "neblina",
       data: {
+        showIntro: true,
         inicial_1: "G",
         inicial_2: "A",
         heroImage: "https://iapmyqlwifdhvuksabgt.supabase.co/storage/v1/object/public/invitation/Cliente_Marca/Artur/Examples/neblina_01.jpg",
@@ -432,6 +437,7 @@ export class MainService {
       id: "arco-verde-demo",
       slug: "arco-verde",
       data: {
+        showIntro: true,
         names1: "Valentina",
         names2: "Sebastián",
         dateShort: "18/08",

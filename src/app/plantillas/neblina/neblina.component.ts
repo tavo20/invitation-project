@@ -85,6 +85,8 @@ export interface NeblinaInvitationData {
   showFinal: boolean;
   showGift: boolean;
   isProduction: boolean;
+  /** Entrada animada (la niebla que se abre). La muestra `home`, no la plantilla. */
+  showIntro: boolean;
 }
 
 /** Ejemplo que se ve cuando la invitación no trae un campo (también lo usa el editor del cliente). */
@@ -155,6 +157,7 @@ export const NEBLINA_DEFAULT_DATA: NeblinaInvitationData = {
   showFinal: true,
   showGift: true,
   isProduction: false,
+  showIntro: false,
 };
 
 @Component({

@@ -1,0 +1,76 @@
+<div class="entrada {{ config.tipo }} paleta-{{ datos?.palette || 'base' }}" *ngIf="estado !== 'fuera'" [class.abriendo]="estado === 'abriendo'" [style.--letras]="letras">
+  <ng-container [ngSwitch]="config.tipo">
+
+    <!-- Caja negra con cinta dorada -->
+    <ng-container *ngSwitchCase="'cinta'">
+      <div class="tapa arriba">
+        <i class="rama a"></i><i class="rama b"></i>
+        <div class="titulo"><p>Nuestra boda</p><h2>{{ nombres[0] }}<small>&amp;</small>{{ nombres[1] }}</h2></div>
+      </div>
+      <div class="tapa abajo"><i class="rama c"></i><i class="rama d"></i><p class="toca">Toca para abrir</p></div>
+      <div class="liston izq"></div><div class="liston der"></div>
+      <img class="sello" src="assets/carmesi/sello.webp" alt="">
+    </ng-container>
+
+    <!-- Papel de lino amarrado con cordel -->
+    <ng-container *ngSwitchCase="'lino'">
+      <div class="hoja izq"></div><div class="hoja der"></div>
+      <div class="cordel izq"></div><div class="cordel der"></div>
+      <div class="atado">
+        <img class="olivo a" src="assets/entradas/olivo.webp" alt=""><img class="olivo b" src="assets/entradas/olivo.webp" alt="">
+        <div class="etiqueta"><i></i><p>Nos casamos</p><h2>{{ nombres[0] }}<small>&amp;</small>{{ nombres[1] }}</h2></div>
+      </div>
+      <p class="toca">Toca para abrir</p>
+    </ng-container>
+
+    <!-- La luna se vuelve la puerta -->
+    <ng-container *ngSwitchCase="'luna'">
+      <svg class="cielo" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+        <circle *ngFor="let e of estrellas" class="estrella" [attr.cx]="e[0]" [attr.cy]="e[1]" [attr.r]="e[2]" [style.animation-delay.s]="-e[3]"/>
+      </svg>
+      <svg class="cielo" viewBox="0 0 390 844">
+        <path class="constelacion" [attr.d]="trazo" pathLength="1"/>
+        <circle *ngFor="let c of corazon" class="vertice" [attr.cx]="c[0]" [attr.cy]="c[1]" r="2.6"/>
+      </svg>
+      <i class="fugaz"></i><i class="fugaz dos"></i>
+      <div class="astro"><img src="assets/entradas/luna.webp" alt=""></div>
+      <div class="titulo"><p>Bajo un mismo cielo</p><h2>{{ nombres[0] }} <small>&amp;</small> {{ nombres[1] }}</h2></div>
+      <p class="toca">Toca la luna</p>
+    </ng-container>
+
+    <!-- Cortina de eucalipto -->
+    <ng-container *ngSwitchCase="'hojas'">
+      <div class="fondo"></div>
+      <div class="lado izq"><img class="lejos" src="assets/entradas/eucalipto.webp" alt=""><img src="assets/entradas/eucalipto.webp" alt=""></div>
+      <div class="lado der"><img class="lejos" src="assets/entradas/eucalipto.webp" alt=""><img src="assets/entradas/eucalipto.webp" alt=""></div>
+      <div class="medalla"><p>Nuestra boda</p><h2>{{ iniciales[0] }}<small>&amp;</small>{{ iniciales[1] }}</h2><p class="toca">Toca para abrir</p></div>
+    </ng-container>
+
+    <!-- La niebla se disipa -->
+    <ng-container *ngSwitchCase="'niebla'">
+      <div class="fondo"><img *ngIf="datos?.heroImage" [src]="datos.heroImage" alt=""></div>
+      <img *ngFor="let n of [1, 2, 3, 4, 5, 6]" class="nube n{{ n }}" src="assets/entradas/niebla.webp" alt="">
+      <img class="orquidea a" src="assets/entradas/orquidea.webp" alt=""><img class="orquidea b" src="assets/entradas/orquidea.webp" alt="">
+      <div class="titulo"><h2>{{ nombres[0] }}<small>&amp;</small>{{ nombres[1] }}</h2><p class="toca">Toca para abrir</p></div>
+    </ng-container>
+
+    <!-- Persianas de hacienda -->
+    <ng-container *ngSwitchCase="'persianas'">
+      <div class="muro">
+        <img class="sombra" src="assets/entradas/olivo.webp" alt=""><img class="sombra dos" src="assets/entradas/olivo.webp" alt="">
+        <img class="follaje" src="assets/entradas/eucalipto.webp" alt="">
+        <div class="ventana">
+          <div class="vano">
+            <img [src]="datos?.heroImage" alt="">
+            <div class="persiana izq"><i *ngFor="let t of tablillas"></i></div>
+            <div class="persiana der"><i *ngFor="let t of tablillas"></i></div>
+          </div>
+          <div class="alfeizar"></div>
+        </div>
+        <div class="titulo"><h2>{{ nombres[0] }} <small>&amp;</small> {{ nombres[1] }}</h2><p class="toca">Toca para abrir</p></div>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <button type="button" class="t-sello" (click)="abrir()" aria-label="Abrir la invitación"></button>
+</div>

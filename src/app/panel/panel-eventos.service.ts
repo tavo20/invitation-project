@@ -53,6 +53,7 @@ const MOCK_CATALOGO: PanelCatalogo = {
     { key: 'gala', nombre: 'Gala', descripcion: 'Para quinceañeras: una entrada que se abre, vestido ilustrado, detalles dorados y cuatro tonos.' },
     { key: 'porcelana', nombre: 'Porcelana', descripcion: 'Para quinceañeras: papel que se rasga al abrir, encaje, pájaros y mariposas, en cinco tonos.' },
     { key: 'rosedal', nombre: 'Rosedal', descripcion: 'Para quinceañeras: puertas de jardín que se abren, arco de rosas, detalles dorados y cinco tonos.' },
+    { key: 'xv-carmesi', nombre: 'XV Carmesí', descripcion: 'Para quinceañeras: un sobre de terciopelo que se abre, rosas, marco dorado y cinco tonos.' },
   ],
   precios: { invitacion: 185000, fiesta: 270000, completa: 399000 },
   tipos: ['boda', 'xv', 'cumpleanos', 'bautizo', 'otro'],

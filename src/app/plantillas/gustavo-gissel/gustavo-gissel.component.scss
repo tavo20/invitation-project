@@ -703,3 +703,9 @@ $bg: #F5F2EC;
         font-size: 2.2em;
     }
 }
+
+// Las ramas y las secciones que entran deslizándose no deben ensanchar la página en el celular
+:host {
+    display: block;
+    overflow-x: clip;
+}

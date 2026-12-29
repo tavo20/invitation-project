@@ -7,7 +7,6 @@ import { OurPlantillaComponent } from '../plantillas/our-plantilla/our-plantilla
 import { BlankPlantillaComponent } from '../plantillas/blank-plantilla/blank-plantilla.component';
 import { OurPlantillaNatalyComponent } from '../plantillas/our-plantilla copy/our-plantilla.component';
 import { GustavoGisselComponent } from '../plantillas/gustavo-gissel/gustavo-gissel.component';
-import { XvCarmesiComponent } from '../plantillas/xv-carmesi/xv-carmesi.component';
 import { XvDeluxeBlackComponent } from '../plantillas/xv-deluxe-black/xv-deluxe-black.component';
 import { ShowcaseComponent } from '../showcase/showcase.component';
 import { LauraJuanComponent } from '../plantillas/laura-juan/laura-juan.component';
@@ -21,11 +20,13 @@ import { FlorPalidaComponent } from '../plantillas/flor-palida/flor-palida.compo
 import { ConfirmationService } from '../shared/services/confirmation.service';
 import { confirmacionRecordada } from '../shared/tu-mesa/mi-confirmacion';
 import { lastValueFrom } from 'rxjs';
+import { ENTRADAS } from '../shared/entrada/entrada.config';
 
 
 /** Se descargan solo al abrir una invitación que las usa. Las plantillas nuevas van aquí. */
 const PLANTILLAS_APARTE: Record<string, () => Promise<any>> = {
   terciopelo: () => import('../plantillas/terciopelo/terciopelo.component').then(m => m.TerciopeloComponent),
+  'xv-carmesi': () => import('../plantillas/xv-carmesi/xv-carmesi.component').then(m => m.XvCarmesiComponent),
   rosedal: () => import('../plantillas/rosedal/rosedal.component').then(m => m.RosedalComponent),
   porcelana: () => import('../plantillas/porcelana/porcelana.component').then(m => m.PorcelanaComponent),
   gala: () => import('../plantillas/gala/gala.component').then(m => m.GalaComponent),
@@ -52,7 +53,6 @@ export class HomeComponent {
     "g-n": OurPlantillaNatalyComponent,
     "gerson-nataly": OurPlantillaNatalyComponent,
     "g-g": GustavoGisselComponent,
-    "xv-carmesi": XvCarmesiComponent,
     "xv-deluxe-black": XvDeluxeBlackComponent,
     "laura-juan": LauraJuanComponent,
     "laura-juan-2": XvDeluxeBlackComponent,
@@ -65,6 +65,8 @@ export class HomeComponent {
     "flor-palida": FlorPalidaComponent,
   }
   public templateComponent: any = null;
+  /** Entrada animada de las plantillas de boda que no traen la suya. */
+  public entrada: any = null;
 
   public dataInvitation: any = null;
 
@@ -104,6 +106,10 @@ export class HomeComponent {
     if (data) {
       const aparte = PLANTILLAS_APARTE[data.template];
       if (aparte) this.templatesAvailable[data.template] = await aparte();
+      // Antes de mostrar la plantilla, para que no se alcance a ver sin la entrada
+      if (data.data?.showIntro === true && ENTRADAS[data.template]) {
+        this.entrada = (await import('../shared/entrada/entrada.component')).EntradaComponent;
+      }
       this.templateComponent = data.template;
       this.dataInvitation = data;
       if(confirmation) { 

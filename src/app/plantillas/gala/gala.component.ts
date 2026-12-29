@@ -134,7 +134,7 @@ export const GALA_DEFAULT_DATA: GalaData = {
   isProduction: false,
 };
 
-/** Cada tono trae su vestido en assets/gala/dama-<tono>.webp; los colores van en los estilos (.tono-*). */
+/** Cada tono trae su vestido y sus flores en assets/gala (esmeralda sin sufijo); los colores van en los estilos (.tono-*). */
 export const GALA_TONOS: Record<GalaTono, { nombre: string; base: string }> = {
   esmeralda: { nombre: 'Esmeralda', base: '#1f6b4f' },
   vinotinto: { nombre: 'Vinotinto', base: '#7c2a35' },
@@ -196,8 +196,8 @@ export class GalaComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.tonos[t] ? t : 'esmeralda';
   }
 
-  get dama(): string {
-    return `assets/gala/dama${this.tono === 'esmeralda' ? '' : '-' + this.tono}.webp`;
+  img(nombre: string): string {
+    return `assets/gala/${nombre}${this.tono === 'esmeralda' ? '' : '-' + this.tono}.webp`;
   }
 
   get nombre(): string {

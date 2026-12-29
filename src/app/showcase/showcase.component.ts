@@ -37,6 +37,24 @@ export class ShowcaseComponent {
   public widthImg: string | number | null = null;
 
 
+  /** Lo que trae el plan Invitación. */
+  readonly beneficios = [
+    { titulo: 'Diseño a tu medida', texto: 'Tus nombres, fotos, colores y textos en el estilo que elijas.', icono: 'M12 20s-7.5-4.6-7.5-10A4.25 4.25 0 0 1 12 7.3 4.25 4.25 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z' },
+    { titulo: 'Entrada animada y tu canción', texto: 'Se abre con un toque y empieza a sonar la música que escojas.', icono: 'M3.5 6.5h17v12h-17zM3.5 7l8.5 6.5L20.5 7' },
+    { titulo: 'Confirmación de asistencia', texto: 'Cada invitado responde desde su celular y ves la lista al instante.', icono: 'M4 12.5l5 5L20 6.5' },
+    { titulo: 'Organización de mesas', texto: 'Creas las mesas con su cupo, sientas a cada grupo y nombras capitán.', icono: 'M12 7.5c4.7 0 8.5 1.3 8.5 3s-3.8 3-8.5 3-8.5-1.3-8.5-3 3.8-3 8.5-3ZM12 13.5V20M8.5 20h7' },
+    { titulo: 'Listas en Excel y PDF', texto: 'Descargas invitados y mesas, listos para el salón o el organizador.', icono: 'M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 15.5h6' },
+    { titulo: 'Fecha, lugar y mapa', texto: 'Cuenta regresiva, itinerario y botón para llegar sin perderse.', icono: 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11ZM12 12.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6Z' },
+    { titulo: 'Un solo link', texto: 'Lo envías por WhatsApp y abre en cualquier celular, sin descargar nada.', icono: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1' },
+    { titulo: 'Siempre actualizada', texto: 'Si cambia la hora o el lugar, todos ven la versión nueva en el mismo link.', icono: 'M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15' },
+  ];
+
+  /** Lo que se suma al pasar al plan Completa. */
+  readonly extras = [
+    { titulo: 'Álbum de fotos con QR', texto: 'Tus invitados suben sus fotos de la fiesta a un álbum privado.', icono: 'M3.5 8h4l1.5-2.5h6L16.5 8h4v11h-17zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z' },
+    { titulo: 'Música con el DJ', texto: 'Piden canciones desde el celular y el DJ las recibe en vivo.', icono: 'M9 17.5V5.5l10.5-2v12M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM19.5 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z' },
+  ];
+
   plantillas: PlantillaCard[] = [
     {
       nombre: 'Laurel',
@@ -175,12 +193,12 @@ export class ShowcaseComponent {
     },
     // Quinceañeras: van después de todas las de boda
     {
-      nombre: 'XV Años Carmesí',
-      estilo: 'Borgoña & Oro Rosa',
-      descripcion: 'Una propuesta de XV años con portada cinematográfica, tonos rojizos elegantes, RSVP en modal y lluvia de sobres con estilo. Pensada para un look sofisticado y actual.',
-      imagen: 'assets/15_02/Portada_2.jpeg',
+      nombre: 'XV Carmesí',
+      estilo: 'Cinco tonos',
+      descripcion: 'La pantalla es un sobre de terciopelo con sello dorado: al abrirlo sale la foto y se vuelve la portada. Rosas, marco antiguo, carrusel, itinerario y cinco tonos: rosa, carmesí, negro y rojo, morado y azul.',
+      imagen: 'assets/carmesi/galeria.webp',
       link: '/xv-carmesi',
-      tags: ['XV Años', 'Modal RSVP', 'Reveal Scroll', 'Lluvia de Sobres'],
+      tags: ['Sobre animado', 'Música', 'Carrusel', 'Cinco tonos'],
       category: 'Quinceañera'
     },
     {

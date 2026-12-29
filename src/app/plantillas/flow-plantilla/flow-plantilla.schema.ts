@@ -8,8 +8,8 @@ export const FLOW_SCHEMA: TemplateSchema = {
     {
       title: 'Pantalla de entrada',
       fields: [
-        // showEnvelopeIntro (sobre animado) y showIntroScreen ("Toca para entrar") no se ofrecen:
-        // los manejamos nosotros desde el admin
+        // showIntroScreen ("Toca para entrar") no se ofrece: lo manejamos nosotros desde el admin
+        { key: 'showEnvelopeIntro', type: 'toggle', label: 'Sobre animado', hint: 'El invitado toca el sello y el sobre se abre.' },
         { key: 'autoPlayMusic', type: 'toggle', label: 'La música empieza al entrar', hint: 'La pantalla de entrada no sale en la vista previa: la verás al abrir tu invitación.' },
       ],
     },

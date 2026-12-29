@@ -48,8 +48,30 @@
             <p class="pricing-text">
                 Ese valor incluye la personalización de tu invitación digital, ajustada al estilo que elijas.
             </p>
+            <h3 class="pricing-subtitle">Todo lo que incluye</h3>
+            <ul class="benefits">
+                <li class="benefit" *ngFor="let b of beneficios">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="b.icono"/></svg>
+                    <div>
+                        <h4>{{ b.titulo }}</h4>
+                        <p>{{ b.texto }}</p>
+                    </div>
+                </li>
+            </ul>
+            <div class="extras">
+                <h3 class="pricing-subtitle">Para agregar a tu fiesta</h3>
+                <ul class="benefits">
+                    <li class="benefit" *ngFor="let b of extras">
+                        <svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="b.icono"/></svg>
+                        <div>
+                            <h4>{{ b.titulo }}</h4>
+                            <p>{{ b.texto }}</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
             <p class="pricing-note">
-                Si quieres agregar funciones extra o una versión más compleja, la revisamos.
+                ¿Quieres agregar estas funciones o una versión más compleja? La revisamos contigo.
             </p>
         </div>
     </section>

@@ -174,6 +174,11 @@ input {
     color: #F7F2E8;
     .pre, .dt { color: #E2C88F; }
   }
+  &[data-tpl="xv-carmesi"] {
+    background: url(/assets/carmesi/esquina-rosa.webp) -4px -4px / 42% no-repeat, url(/assets/carmesi/terciopelo-rosa.webp) 0 0 / cover, #4A2230;
+    color: #F0D08C;
+    .pre, .dt { color: #F8ECDC; }
+  }
   &[data-tpl="rosedal"] {
     background: url(/assets/rosedal/ramo.webp) -6px -6px / 44% no-repeat, url(/assets/rosedal/papel.webp) 0 0 / cover, #F8F5EC;
     color: #8A6526;

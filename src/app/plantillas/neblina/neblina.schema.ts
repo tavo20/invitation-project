@@ -4,6 +4,12 @@ import { TemplateSchema } from '../../editor/editor.models';
 export const NEBLINA_SCHEMA: TemplateSchema = {
   sections: [
     {
+      title: 'Pantalla de entrada',
+      fields: [
+        { key: 'showIntro', type: 'toggle', label: 'Entrada animada', hint: 'La niebla se abre cuando el invitado toca la pantalla, y ahí empieza la música. No sale en la vista previa: la verás al abrir tu invitación.' },
+      ],
+    },
+    {
       title: 'Portada',
       preview: '.neblina-hero',
       fields: [

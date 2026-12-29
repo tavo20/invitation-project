@@ -4,7 +4,7 @@
 
   <div class="gl-entrada" *ngIf="intro !== 'fuera'" [class.abriendo]="intro === 'abriendo'">
     <div class="puerta" *ngFor="let lado of ['', 'der']" [ngClass]="lado" aria-hidden="true">
-      <img src="assets/gala/esquina.webp" alt=""><img class="abajo" src="assets/gala/esquina.webp" alt="">
+      <img [src]="img('esquina')" alt=""><img class="abajo" [src]="img('esquina')" alt="">
     </div>
     <i class="brillo" *ngFor="let b of brillos" aria-hidden="true" [style.left.%]="b[0]" [style.top.%]="b[1]" [style.width.px]="b[2]" [style.animation-delay.s]="b[3]"></i>
     <div class="e-centro">
@@ -18,13 +18,13 @@
 
   <main class="gl-hoja">
     <header class="gl-portada">
-      <img class="p-esquina" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
-      <img class="p-esquina der" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+      <img class="p-esquina" [src]="img('esquina')" alt="" aria-hidden="true">
+      <img class="p-esquina der" [src]="img('esquina')" alt="" aria-hidden="true">
       <p class="p-hero oro">{{ data.heroText }}</p>
       <div class="p-dama">
-        <img class="silvestre" src="assets/gala/silvestres.webp" alt="" aria-hidden="true">
-        <img class="silvestre der" src="assets/gala/silvestres.webp" alt="" aria-hidden="true">
-        <img class="dama" [src]="dama" alt="">
+        <img class="silvestre" [src]="img('silvestres')" alt="" aria-hidden="true">
+        <img class="silvestre der" [src]="img('silvestres')" alt="" aria-hidden="true">
+        <img class="dama" [src]="img('dama')" alt="">
       </div>
       <h1 class="oro">{{ nombre }}</h1>
       <p class="p-fecha" *ngIf="fecha.length"><ng-container *ngFor="let f of fecha; let u = last"><b class="oro">{{ f }}</b><i *ngIf="!u" aria-hidden="true"></i></ng-container></p>
@@ -56,8 +56,8 @@
       <ng-container *ngTemplateOutlet="adorno"></ng-container>
       <div #aparece class="sube medalla">
         <img class="foto" [src]="data.portraitImage" alt="" loading="lazy">
-        <img class="flor" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
-        <img class="flor abajo" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+        <img class="flor" [src]="img('esquina')" alt="" aria-hidden="true">
+        <img class="flor abajo" [src]="img('esquina')" alt="" aria-hidden="true">
       </div>
     </section>
 
@@ -73,8 +73,8 @@
     </section>
 
     <section class="gl-itinerario" *ngIf="data.showItinerary && data.itinerary?.length">
-      <img class="flor" src="assets/gala/esquina.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="flor abajo" src="assets/gala/esquina.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="flor" [src]="img('esquina')" alt="" aria-hidden="true" loading="lazy">
+      <img class="flor abajo" [src]="img('esquina')" alt="" aria-hidden="true" loading="lazy">
       <h2>{{ data.itineraryTitle }}</h2>
       <ol>
         <li *ngFor="let m of data.itinerary; trackBy: porIndice" #aparece class="momento">
@@ -123,8 +123,8 @@
 
     <section class="gl-confirma">
       <div #aparece class="sube tarjeta">
-        <img class="flor" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
-        <img class="flor abajo" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+        <img class="flor" [src]="img('esquina')" alt="" aria-hidden="true">
+        <img class="flor abajo" [src]="img('esquina')" alt="" aria-hidden="true">
         <h2>{{ data.confirmTitle }}</h2>
         <p>{{ data.confirmText }}</p>
         <a class="boton" [href]="data.confirmLink">{{ data.confirmButton }}</a>
@@ -141,8 +141,8 @@
           <g><path d="M120 46C103 35 96 26 96 16.500a12 12 0 0 1 24-3.500 12 12 0 0 1 24 3.500c0 9.500-7 18.500-24 29.500z"/><path class="lleno" d="M120 37.500c-10.500-7-14.500-13-14.500-19.500a7.200 7.200 0 0 1 14.500-1.500 7.200 7.200 0 0 1 14.500 1.500c0 6.500-4 12.500-14.500 19.500z"/></g>
         </svg>
       </div>
-      <img class="silvestre" src="assets/gala/silvestres.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="silvestre der" src="assets/gala/silvestres.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="silvestre" [src]="img('silvestres')" alt="" aria-hidden="true" loading="lazy">
+      <img class="silvestre der" [src]="img('silvestres')" alt="" aria-hidden="true" loading="lazy">
     </footer>
   </main>
 
