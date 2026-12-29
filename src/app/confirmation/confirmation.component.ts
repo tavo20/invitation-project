@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { lastValueFrom } from 'rxjs';
+import { recordarConfirmacion } from '../shared/tu-mesa/mi-confirmacion';
 import {
   ConfirmationDocument,
   ConfirmationService
@@ -148,6 +149,7 @@ export class ConfirmationComponent implements OnInit {
         if (!response) {
           throw new Error('Failed to save confirmation');
         }
+        if (this.idSlug) recordarConfirmacion(this.idSlug, response);
       }
 
       this.savedData = { names };

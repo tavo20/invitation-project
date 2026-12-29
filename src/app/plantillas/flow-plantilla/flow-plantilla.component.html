@@ -398,6 +398,8 @@
     </ol>
   </section>
 
+  <app-tu-mesa *ngIf="data.showMesa && confirmation?.mesa" [mesa]="confirmation.mesa.name" [para]="confirmation.para"></app-tu-mesa>
+
   <section class="flow-rsvp" *ngIf="data.showRsvp">
     <div class="section-flecks" aria-hidden="true">
       <span class="gold-fleck section-fleck-1"></span>

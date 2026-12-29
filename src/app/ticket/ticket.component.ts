@@ -24,6 +24,7 @@ export class TicketComponent implements OnInit {
   guestNames = '';
   guestsCount = 0;
   status = '';
+  mesa = '';
   ticketUrl = '';
   qrSrc = '';
   isScanView = false;
@@ -74,6 +75,7 @@ export class TicketComponent implements OnInit {
 
       this.guestNames = guest.names ?? '';
       this.guestsCount = Number(guest.numero_confirmados) || 0;
+      this.mesa = guest.mesa?.name ?? '';
       this.status = String(guest.status ?? '').trim().toLowerCase();
     } catch (error) {
       console.error('Error loading ticket', error);

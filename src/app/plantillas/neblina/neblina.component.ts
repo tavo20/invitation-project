@@ -1,3 +1,4 @@
+import { TuMesaComponent } from '../../shared/tu-mesa/tu-mesa.component';
 import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -78,6 +79,8 @@ export interface NeblinaInvitationData {
   showCeremony: boolean;
   showStory: boolean;
   showTimeline: boolean;
+  /** La mesa de cada invitado, cuando ya confirmó y tiene una. */
+  showMesa: boolean;
   showDressCode: boolean;
   showFinal: boolean;
   showGift: boolean;
@@ -147,6 +150,7 @@ export const NEBLINA_DEFAULT_DATA: NeblinaInvitationData = {
   showCeremony: true,
   showStory: true,
   showTimeline: true,
+  showMesa: true,
   showDressCode: true,
   showFinal: true,
   showGift: true,
@@ -156,12 +160,13 @@ export const NEBLINA_DEFAULT_DATA: NeblinaInvitationData = {
 @Component({
   selector: 'app-neblina',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TuMesaComponent],
   templateUrl: './neblina.component.html',
   styleUrl: './neblina.component.scss'
 })
 export class NeblinaComponent implements OnInit, OnChanges, OnDestroy {
   @Input() invitationData: Partial<NeblinaInvitationData> | null = null;
+  @Input() confirmation: any = null;
   @ViewChild('audioPlayer') audioPlayerRef!: ElementRef<HTMLAudioElement>;
   // Cada sección se anima al entrar en pantalla; con setter se observan también
   // las que aparecen después (al prender su toggle en el editor).

@@ -133,6 +133,16 @@ export const SOBRE_AMANECER_SCHEMA: TemplateSchema = {
       ],
     },
     {
+      title: 'Mesa del invitado',
+      preview: '.tu-mesa',
+      fields: [
+        {
+          key: 'showMesa', type: 'toggle', label: 'Mostrar a cada invitado su mesa',
+          hint: 'La ve quien ya confirmó y tiene mesa asignada. La de la vista previa es un ejemplo.',
+        },
+      ],
+    },
+    {
       title: 'Confirmar asistencia',
       preview: '.rsvp-section',
       fields: [

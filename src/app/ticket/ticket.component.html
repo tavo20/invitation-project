@@ -23,6 +23,7 @@
         <p class="ticket-count">
           {{ guestsCount }} persona{{ guestsCount === 1 ? '' : 's' }}
         </p>
+        <p class="ticket-count" *ngIf="mesa">Mesa: {{ mesa }}</p>
         <p
           class="ticket-status"
           [class.ticket-status--confirmado]="isConfirmed"

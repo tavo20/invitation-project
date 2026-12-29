@@ -361,6 +361,9 @@
         </ol>
     </section>
 
+    <!-- 6a. TU MESA -->
+    <app-tu-mesa *ngIf="data.showMesa && confirmation?.mesa" [mesa]="confirmation.mesa.name" [para]="confirmation.para"></app-tu-mesa>
+
     <!-- 6b. CONFIRMAR ASISTENCIA -->
     <section class="rsvp-section">
         <div class="rsvp-icon" aria-hidden="true">

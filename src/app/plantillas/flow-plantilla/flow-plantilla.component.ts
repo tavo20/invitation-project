@@ -1,3 +1,4 @@
+import { TuMesaComponent } from '../../shared/tu-mesa/tu-mesa.component';
 import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CountDownComponent } from '../../shared/components/count-down/count-down.component';
@@ -95,6 +96,8 @@ export interface FlowPlantillaData {
   showDressCode?: boolean;
   showQuote?: boolean;
   showItinerary?: boolean;
+  /** La mesa de cada invitado, cuando ya confirmó y tiene una. */
+  showMesa?: boolean;
   showRsvp?: boolean;
   showSobres?: boolean;
   galleryImages?: string[];
@@ -189,6 +192,7 @@ export const FLOW_DEFAULT_DATA: Required<FlowPlantillaData> = {
   showDressCode: true,
   showQuote: true,
   showItinerary: true,
+  showMesa: true,
   showRsvp: true,
   showSobres: true,
   galleryImages: [
@@ -211,7 +215,7 @@ export const FLOW_DEFAULT_DATA: Required<FlowPlantillaData> = {
 @Component({
   selector: 'app-flow-plantilla',
   standalone: true,
-  imports: [CommonModule, CountDownComponent],
+  imports: [CommonModule, CountDownComponent, TuMesaComponent],
   templateUrl: './flow-plantilla.component.html',
   styleUrl: './flow-plantilla.component.scss'
 })

@@ -1,3 +1,4 @@
+import { TuMesaComponent } from '../../shared/tu-mesa/tu-mesa.component';
 import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FlorSobreComponent } from './flor-sobre/flor-sobre.component';
@@ -90,6 +91,8 @@ interface SobreAmanecerData {
   showCeremony?: boolean;
   showReception?: boolean;
   showItinerary?: boolean;
+  /** La mesa de cada invitado, cuando ya confirmó y tiene una. */
+  showMesa?: boolean;
   showDressCode?: boolean;
   showGift?: boolean;
   showClosingPhoto?: boolean;
@@ -177,6 +180,7 @@ export const SOBRE_AMANECER_DEFAULT_DATA: SobreAmanecerData = {
   showCeremony: true,
   showReception: true,
   showItinerary: true,
+  showMesa: true,
   showDressCode: true,
   showGift: true,
   showClosingPhoto: true,
@@ -206,7 +210,7 @@ function dateParts(weddingDate?: string): Partial<SobreAmanecerData> {
 @Component({
   selector: 'app-sobre-amanecer',
   standalone: true,
-  imports: [CommonModule, FlorSobreComponent],
+  imports: [CommonModule, FlorSobreComponent, TuMesaComponent],
   templateUrl: './sobre-amanecer.component.html',
   styleUrl: './sobre-amanecer.component.scss'
 })

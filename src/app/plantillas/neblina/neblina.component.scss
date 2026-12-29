@@ -1176,3 +1176,10 @@
         gap: 8px;
     }
 }
+
+app-tu-mesa {
+    --tm-color: var(--neblina-title);
+    --tm-linea: var(--neblina-card-border);
+    --tm-fondo: var(--neblina-card-bg);
+    --tm-espacio: 0.28em;
+}

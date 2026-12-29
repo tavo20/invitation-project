@@ -1291,3 +1291,12 @@
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
   }
 }
+app-tu-mesa {
+  width: 100%;
+  --tm-color: var(--flow-primary);
+  --tm-linea: var(--flow-accent);
+  --tm-fondo: rgba(255, 255, 255, 0.6);
+  --tm-titulo: 400 clamp(2.3rem, 6vw, 3rem)/1.05 'Great Vibes', cursive;
+  --tm-espacio: 0;
+  --tm-caja: none;
+}

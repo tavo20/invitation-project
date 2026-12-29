@@ -33,6 +33,8 @@ export interface ConfirmationDocument {
   numero_confirmados: number;
   descripcion?: string;
   mesa_id?: string | null;
+  /** Solo en la consulta del invitado, si confirmó y ya tiene mesa. */
+  mesa?: { name: string } | null;
   deleted?: boolean;
   createdAt?: string;
   updatedAt?: string;
@@ -92,10 +94,10 @@ export class ConfirmationService {
     };
   }
 
-  /** Guarda la confirmación en el backend. Modo user crea su confirmación. */
+  /** Guarda la confirmación en el backend y devuelve su id. Modo user crea su confirmación. */
   async submitConfirmation(
     payload: Omit<ConfirmationPayload, 'timestamp'>
-  ): Promise<boolean> {
+  ): Promise<string> {
     const confirmation: ConfirmationPayload = {
       ...payload,
       timestamp: new Date().toISOString(),
@@ -110,7 +112,7 @@ export class ConfirmationService {
     );
 
     if (response.success) {
-      return response.success;
+      return response.data._id;
     }
 
     throw new Error(response.message || 'Failed to save confirmation');

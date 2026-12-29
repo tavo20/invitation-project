@@ -1622,3 +1622,7 @@
         transform: scaleY(0.7);
     }
 }
+
+app-tu-mesa {
+    --tm-color: var(--sobre-color, #633642);
+}

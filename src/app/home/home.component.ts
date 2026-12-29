@@ -19,6 +19,7 @@ import { BabyComponent } from '../plantillas/baby/baby.component';
 import { ArcoVerdeComponent } from '../plantillas/arco-verde/arco-verde.component';
 import { FlorPalidaComponent } from '../plantillas/flor-palida/flor-palida.component';
 import { ConfirmationService } from '../shared/services/confirmation.service';
+import { confirmacionRecordada } from '../shared/tu-mesa/mi-confirmacion';
 import { lastValueFrom } from 'rxjs';
 
 
@@ -78,10 +79,14 @@ export class HomeComponent {
 
     // get confirmacion by id
     let confirmation: any = null;
-    if(confirmationId) {
-      confirmation = await lastValueFrom(this.confirmationService.getConfirmationInvitationById(confirmationId));
-      console.log('confirmation', confirmation);
+    if (data && confirmationId) {
+      confirmation = await this.buscarConfirmacion(confirmationId, data.id_invitation);
       data.data.confirmLink = `${data.data.confirmLink}/${confirmationId}`;
+    } else if (data?.id_invitation) {
+      // Link general: si confirmó desde este celular, solo se usa para mostrarle su mesa
+      const id = confirmacionRecordada(data.id_invitation);
+      const mia = id ? await this.buscarConfirmacion(id, data.id_invitation) : null;
+      if (mia?.mesa) confirmation = { mesa: mia.mesa, para: mia.para };
     }
 
 
@@ -90,7 +95,7 @@ export class HomeComponent {
       this.templateComponent = data.template;
       this.dataInvitation = data;
       if(confirmation) { 
-        this.dataInvitation.confirmation = confirmation.data;
+        this.dataInvitation.confirmation = confirmation;
       }
     } else {
       this.noDataFound = true;
@@ -98,6 +103,18 @@ export class HomeComponent {
   }
 
 
+
+  /** Si el link personal no sirve o es de otro evento, la invitación se muestra igual, sin datos del invitado. */
+  private async buscarConfirmacion(id: string, idInvitacion: string): Promise<any> {
+    try {
+      const res = await lastValueFrom(this.confirmationService.getConfirmationInvitationById(id));
+      const c = res?.data;
+      if (!c || (idInvitacion && String(c.id_invitacion) !== String(idInvitacion))) return null;
+      return { ...c, para: c.names };
+    } catch {
+      return null;
+    }
+  }
 
   getQueryParams(): Record<string, string> {
     const params: Record<string, string> = {};

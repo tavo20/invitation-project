@@ -18,13 +18,15 @@ export const PREVIEW_SCROLL = 'invitation-editor-preview-scroll';
   template: `
     <ng-container *ngIf="component"
       [ngComponentOutlet]="component"
-      [ngComponentOutletInputs]="{ invitationData: data }"
+      [ngComponentOutletInputs]="{ invitationData: data, confirmation: ejemplo }"
     ></ng-container>
   `,
 })
 export class PreviewFrameComponent implements OnInit {
   component: Type<unknown> | null = null;
   data: Record<string, unknown> = {};
+  /** Para que los novios vean cómo queda el bloque "Tu mesa". */
+  readonly ejemplo = { mesa: { name: 'Mesa 7' }, para: 'Nombre del invitado' };
 
   ngOnInit(): void {
     window.parent?.postMessage({ type: PREVIEW_READY }, window.location.origin);

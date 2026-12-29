@@ -188,6 +188,8 @@
     </div>
 </section>
 
+<app-tu-mesa *ngIf="data.showMesa && confirmation?.mesa" [mesa]="confirmation.mesa.name" [para]="confirmation.para"></app-tu-mesa>
+
 
 
 <section class="neblina-dresscode" #dressSection *ngIf="data.showDressCode">
