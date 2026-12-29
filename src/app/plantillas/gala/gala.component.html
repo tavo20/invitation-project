@@ -1,0 +1,159 @@
+<div class="gl tono-{{ tono }}" [class.largo]="nombre.length > 9" [class.muy-largo]="nombre.length > 14" [class.tapada]="intro === 'cerrada'">
+  <ng-template #adorno><svg class="adorno" viewBox="0 0 200 28" aria-hidden="true"><path d="M6 14C36-8 64 36 100 14S164 36 194 14M6 14C36 36 64-8 100 14S164-8 194 14"/></svg></ng-template>
+  <ng-template #destello><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12C8 11 11 8 12 0z"/></svg></ng-template>
+
+  <div class="gl-entrada" *ngIf="intro !== 'fuera'" [class.abriendo]="intro === 'abriendo'">
+    <div class="puerta" *ngFor="let lado of ['', 'der']" [ngClass]="lado" aria-hidden="true">
+      <img src="assets/gala/esquina.webp" alt=""><img class="abajo" src="assets/gala/esquina.webp" alt="">
+    </div>
+    <i class="brillo" *ngFor="let b of brillos" aria-hidden="true" [style.left.%]="b[0]" [style.top.%]="b[1]" [style.width.px]="b[2]" [style.animation-delay.s]="b[3]"></i>
+    <div class="e-centro">
+      <p>{{ data.introTitle }}</p>
+      <button type="button" class="t-sello" (click)="abrir()" aria-label="Abrir la invitación">
+        <span class="e-aro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" pathLength="1"/><circle cx="100" cy="100" r="91" pathLength="1"/></svg>{{ inicial }}</span>
+        <span class="e-boton">{{ data.introText }}</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="gl-hoja">
+    <header class="gl-portada">
+      <img class="p-esquina" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+      <img class="p-esquina der" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+      <p class="p-hero oro">{{ data.heroText }}</p>
+      <div class="p-dama">
+        <img class="silvestre" src="assets/gala/silvestres.webp" alt="" aria-hidden="true">
+        <img class="silvestre der" src="assets/gala/silvestres.webp" alt="" aria-hidden="true">
+        <img class="dama" [src]="dama" alt="">
+      </div>
+      <h1 class="oro">{{ nombre }}</h1>
+      <p class="p-fecha" *ngIf="fecha.length"><ng-container *ngFor="let f of fecha; let u = last"><b class="oro">{{ f }}</b><i *ngIf="!u" aria-hidden="true"></i></ng-container></p>
+      <div class="gl-cancion" #cancion *ngIf="data.showMusic && data.audioSrc">
+        <button type="button" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+        </button>
+        <div>
+          <p class="c-pre" *ngIf="data.musicTitle">{{ data.musicTitle }}</p>
+          <p class="c-nombre">{{ data.audioName }}</p>
+          <input type="range" min="0" step="1" [max]="duracion || 1" [value]="posicion" [disabled]="!duracion" [style.--p]="(duracion ? posicion / duracion * 100 : 0) + '%'" (input)="mover($event)" aria-label="Avance de la canción">
+          <p class="c-tiempo"><span>{{ minutos(posicion) }}</span><span *ngIf="duracion">{{ minutos(duracion) }}</span></p>
+        </div>
+      </div>
+    </header>
+
+    <section class="gl-padres" *ngIf="data.showParents && (lista(data.parents).length || lista(data.sponsors).length)">
+      <div #aparece class="sube" *ngIf="lista(data.parents).length">
+        <h2 class="caps">{{ data.parentsTitle }}</h2>
+        <ng-container *ngFor="let p of lista(data.parents); let u = last; trackBy: porIndice"><p>{{ p }}</p><p class="y" *ngIf="!u">&amp;</p></ng-container>
+      </div>
+      <div #aparece class="sube" *ngIf="lista(data.sponsors).length">
+        <h2 class="caps">{{ data.sponsorsTitle }}</h2>
+        <ng-container *ngFor="let p of lista(data.sponsors); let u = last; trackBy: porIndice"><p>{{ p }}</p><p class="y" *ngIf="!u">&amp;</p></ng-container>
+      </div>
+    </section>
+
+    <section class="gl-retrato" *ngIf="data.portraitImage">
+      <ng-container *ngTemplateOutlet="adorno"></ng-container>
+      <div #aparece class="sube medalla">
+        <img class="foto" [src]="data.portraitImage" alt="" loading="lazy">
+        <img class="flor" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+        <img class="flor abajo" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <section class="gl-lugar" *ngFor="let l of lugares; trackBy: porIndice" [ngClass]="l.clase">
+      <div #aparece class="sube">
+        <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="l.dibujo"/></svg>
+        <h2>{{ l.titulo }}</h2>
+        <p class="l-hora" *ngIf="l.hora">{{ l.hora }}</p>
+        <p class="l-nombre">{{ l.lugar }}</p>
+        <p class="l-dir">{{ l.direccion }}</p>
+        <a class="boton linea" *ngIf="l.mapa" [href]="l.mapa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.mapa"/></svg>Ver ubicación</a>
+      </div>
+    </section>
+
+    <section class="gl-itinerario" *ngIf="data.showItinerary && data.itinerary?.length">
+      <img class="flor" src="assets/gala/esquina.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="flor abajo" src="assets/gala/esquina.webp" alt="" aria-hidden="true" loading="lazy">
+      <h2>{{ data.itineraryTitle }}</h2>
+      <ol>
+        <li *ngFor="let m of data.itinerary; trackBy: porIndice" #aparece class="momento">
+          <svg class="curva" viewBox="0 0 100 40" aria-hidden="true"><path pathLength="1" d="M50 0C76 10 76 30 50 40"/></svg>
+          <i class="destello"><ng-container *ngTemplateOutlet="destello"></ng-container></i>
+          <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="trazo(m)"/></svg>
+          <div><time>{{ m.time }}</time><b [class.chico]="(m.label || '').length > 12">{{ m.label }}</b></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="gl-vestuario" *ngIf="data.showDressCode">
+      <div #aparece class="sube">
+        <h2>{{ data.dressTitle }}</h2>
+        <div class="trajes" aria-hidden="true"><img src="assets/gala/vestido.webp" alt="" loading="lazy"><img src="assets/gala/esmoquin.webp" alt="" loading="lazy"></div>
+        <p class="formal">{{ data.dressText }}</p>
+        <ng-container *ngIf="data.showReserved">
+          <p class="reserva">{{ data.reservedText }}</p>
+          <div class="colores"><i *ngFor="let c of reservados" [style.background]="c"></i></div>
+        </ng-container>
+      </div>
+    </section>
+
+    <div class="gl-foto" *ngIf="data.photoImage"><img [src]="data.photoImage" alt="" loading="lazy"></div>
+
+    <section class="gl-cuenta" *ngIf="data.showCountdown">
+      <h2 class="caps">{{ data.countdownTitle }}</h2>
+      <div class="cuenta" role="timer">
+        <div><b class="oro">{{ dos(cuenta.dias) }}</b><span>días</span></div>
+        <div><b class="oro">{{ dos(cuenta.horas) }}</b><span>horas</span></div>
+        <div><b class="oro">{{ dos(cuenta.min) }}</b><span>min</span></div>
+        <div><b class="oro">{{ dos(cuenta.seg) }}</b><span>seg</span></div>
+      </div>
+    </section>
+
+    <section class="gl-regalo" *ngIf="data.showGift">
+      <div #aparece class="sube">
+        <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.sobre"/></svg>
+        <h2>{{ data.giftTitle }}</h2>
+        <p *ngIf="data.giftText">{{ data.giftText }}</p>
+        <p class="datos" *ngIf="data.giftData">{{ data.giftData }}</p>
+      </div>
+    </section>
+
+    <app-tu-mesa *ngIf="data.showMesa && confirmation?.mesa" [mesa]="confirmation.mesa.name" [para]="confirmation.para"></app-tu-mesa>
+
+    <section class="gl-confirma">
+      <div #aparece class="sube tarjeta">
+        <img class="flor" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+        <img class="flor abajo" src="assets/gala/esquina.webp" alt="" aria-hidden="true">
+        <h2>{{ data.confirmTitle }}</h2>
+        <p>{{ data.confirmText }}</p>
+        <a class="boton" [href]="data.confirmLink">{{ data.confirmButton }}</a>
+      </div>
+    </section>
+
+    <footer class="gl-cierre">
+      <div #aparece class="sube">
+        <p *ngIf="data.closingText">{{ data.closingText }}</p>
+        <p class="firma oro">{{ nombre }}</p>
+        <svg class="corazon" viewBox="0 0 240 48" aria-hidden="true">
+          <defs><linearGradient id="gl-lingote" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a28"/><stop offset=".45" stop-color="#e0bf70"/><stop offset="1" stop-color="#80601f"/></linearGradient></defs>
+          <path d="M88 24C72 8 58 38 40 24S14 16 4 24M152 24c16-16 32 14 48 0s26-8 36 0"/>
+          <g><path d="M120 46C103 35 96 26 96 16.500a12 12 0 0 1 24-3.500 12 12 0 0 1 24 3.500c0 9.500-7 18.500-24 29.500z"/><path class="lleno" d="M120 37.500c-10.500-7-14.500-13-14.500-19.500a7.200 7.200 0 0 1 14.500-1.500 7.200 7.200 0 0 1 14.500 1.500c0 6.500-4 12.500-14.500 19.500z"/></g>
+        </svg>
+      </div>
+      <img class="silvestre" src="assets/gala/silvestres.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="silvestre der" src="assets/gala/silvestres.webp" alt="" aria-hidden="true" loading="lazy">
+    </footer>
+  </main>
+
+  <ng-container *ngIf="data.showMusic && data.audioSrc">
+    <audio #audio [src]="data.audioSrc" loop preload="metadata" (play)="sonando = true" (pause)="sonando = false" (timeupdate)="alSonar()" (loadedmetadata)="alSonar()"></audio>
+    <button type="button" class="gl-musica" *ngIf="!cancionVisible" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+    </button>
+  </ng-container>
+
+  <div class="gl-tonos" *ngIf="!data.isProduction" role="group" aria-label="Probar otro tono">
+    <button type="button" *ngFor="let t of nombresTono" [class.on]="t === tono" [style.background]="tonos[t].base" [attr.aria-label]="tonos[t].nombre" [attr.aria-pressed]="t === tono" [title]="tonos[t].nombre" (click)="probado = t"></button>
+  </div>
+</div>

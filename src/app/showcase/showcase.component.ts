@@ -192,11 +192,39 @@ export class ShowcaseComponent {
       tags: ['Sobre', 'Música', 'Itinerario', 'Tres tonos'],
       category: 'Quinceañera'
     },
+    {
+      nombre: 'Gala',
+      estilo: 'Cuatro tonos',
+      descripcion: 'Dos puertas florales que se abren entre brillos dorados y una quinceañera ilustrada con el vestido del color que elijas. Con recepción, itinerario de gala, código de vestuario y cuatro tonos: esmeralda, vinotinto, azul y lila.',
+      imagen: 'assets/gala/galeria.webp',
+      link: '/gala',
+      tags: ['Entrada animada', 'Música', 'Itinerario', 'Cuatro tonos'],
+      category: 'Quinceañera'
+    },
+    {
+      nombre: 'Porcelana',
+      estilo: 'Cinco tonos',
+      descripcion: 'Un papel que se rasga entre mariposas, tarjetas de marco ornamental, encaje y pájaros en acuarela. Con reproductor, recepción, itinerario, carrusel de fotos y cinco tonos: azul, lila, rosa, verde salvia y champaña.',
+      imagen: 'assets/porcelana/galeria.webp',
+      link: '/porcelana',
+      tags: ['Entrada animada', 'Música', 'Carrusel', 'Cinco tonos'],
+      category: 'Quinceañera'
+    },
+    {
+      nombre: 'Rosedal',
+      estilo: 'Cinco tonos',
+      descripcion: 'Unas puertas de jardín se abren y dejan pasar por un arco de rosas en acuarela. Con reproductor, misa y recepción, itinerario, paleta de colores y cinco tonos: durazno, rosa, lila, azul y vinotinto.',
+      imagen: 'assets/rosedal/galeria.webp',
+      link: '/rosedal',
+      tags: ['Entrada animada', 'Música', 'Itinerario', 'Cinco tonos'],
+      category: 'Quinceañera'
+    },
   ];
 
   cliente: string = '';
 
   constructor(private route: ActivatedRoute, private clientService: ClientService) {
+    this.selectedCategory = this.categoriaDelLink();
     this.start();
 
   }
@@ -273,6 +301,14 @@ export class ShowcaseComponent {
     }
 
     return this.plantillas.filter((plantilla) => plantilla.category === this.selectedCategory);
+  }
+
+  /** Filtro con el que abre la galería: ?tipo=15 o ?tipo=boda. Sin él, o con otro valor, salen todas. */
+  private categoriaDelLink(): string {
+    const tipo = (this.route.snapshot.queryParamMap.get('tipo') || '').trim().toLowerCase();
+    if (['15', 'xv', 'quince', 'quinceañera', 'quinceanera'].includes(tipo)) return 'Quinceañera';
+    if (['boda', 'bodas'].includes(tipo)) return 'Boda';
+    return 'Todas';
   }
 
   setCategory(category: string): void {

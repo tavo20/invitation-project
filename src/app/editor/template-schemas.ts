@@ -7,6 +7,12 @@ import { SobreAmanecerComponent, SOBRE_AMANECER_DEFAULT_DATA } from '../plantill
 import { SOBRE_AMANECER_SCHEMA } from '../plantillas/sobre-amanecer/sobre-amanecer.schema';
 import { TerciopeloComponent, TERCIOPELO_DEFAULT_DATA } from '../plantillas/terciopelo/terciopelo.component';
 import { TERCIOPELO_SCHEMA } from '../plantillas/terciopelo/terciopelo.schema';
+import { RosedalComponent, ROSEDAL_DEFAULT_DATA } from '../plantillas/rosedal/rosedal.component';
+import { ROSEDAL_SCHEMA } from '../plantillas/rosedal/rosedal.schema';
+import { PorcelanaComponent, PORCELANA_DEFAULT_DATA } from '../plantillas/porcelana/porcelana.component';
+import { PORCELANA_SCHEMA } from '../plantillas/porcelana/porcelana.schema';
+import { GalaComponent, GALA_DEFAULT_DATA } from '../plantillas/gala/gala.component';
+import { GALA_SCHEMA } from '../plantillas/gala/gala.schema';
 import { AcuarelaComponent, ACUARELA_DEFAULT_DATA } from '../plantillas/acuarela/acuarela.component';
 import { ACUARELA_SCHEMA } from '../plantillas/acuarela/acuarela.schema';
 import { LaurelComponent, LAUREL_DEFAULT_DATA } from '../plantillas/laurel/laurel.component';
@@ -41,6 +47,27 @@ export const EDITABLE_TEMPLATES: Record<string, EditableTemplate> = {
     schema: LAUREL_SCHEMA,
     defaults: { ...LAUREL_DEFAULT_DATA },
     // el sobre taparía la invitación en la vista previa
+    previewOverrides: { showIntro: false, isProduction: true },
+  },
+  rosedal: {
+    component: RosedalComponent,
+    schema: ROSEDAL_SCHEMA,
+    defaults: { ...ROSEDAL_DEFAULT_DATA },
+    // sin la entrada, que taparía la vista previa; el tono se elige en el formulario
+    previewOverrides: { showIntro: false, isProduction: true },
+  },
+  porcelana: {
+    component: PorcelanaComponent,
+    schema: PORCELANA_SCHEMA,
+    defaults: { ...PORCELANA_DEFAULT_DATA },
+    // sin la entrada, que taparía la vista previa; el tono se elige en el formulario
+    previewOverrides: { showIntro: false, isProduction: true },
+  },
+  gala: {
+    component: GalaComponent,
+    schema: GALA_SCHEMA,
+    defaults: { ...GALA_DEFAULT_DATA },
+    // sin la entrada, que taparía la vista previa; el tono se elige en el formulario
     previewOverrides: { showIntro: false, isProduction: true },
   },
   acuarela: {

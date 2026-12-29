@@ -1,0 +1,172 @@
+<div class="ro tono-{{ tono }}" [style.--letras]="letras" [style.--palabra]="palabra" [class.tapada]="intro === 'cerrada'">
+  <ng-template #adorno><div class="adorno" aria-hidden="true"><img src="assets/rosedal/laurel.webp" alt=""></div></ng-template>
+  <ng-template #hojaPuerta><svg viewBox="0 0 50 222" preserveAspectRatio="none" aria-hidden="true"><path class="p-madera" d="M0 222V50A50 50 0 0 1 50 0V222z"/><path class="p-oro" d="M5 217V50A45 45 0 0 1 46.500 5.200V217z"/><path class="p-panel" d="M10 126V52A40 40 0 0 1 41.500 12.500V126zM10 134H41.500V211H10z"/><path class="p-reja" d="M26 126V20M10 74C18 74 26 66 26 56C26 66 34 74 41.500 74M10 78C18 78 26 86 26 96C26 86 34 78 41.500 78M26 140L36 172L26 205L16 172z"/></svg></ng-template>
+
+  <div class="ro-entrada" *ngIf="intro !== 'fuera'" [class.abriendo]="intro === 'abriendo'">
+    <div class="e-escena">
+      <p>{{ data.introTitle }}</p>
+      <button type="button" class="t-sello" (click)="abrir()" aria-label="Abrir la invitación">
+        <span class="e-arco" aria-hidden="true">
+          <span class="e-vano"><img src="assets/rosedal/jardin.webp" alt=""><span class="puerta"><ng-container *ngTemplateOutlet="hojaPuerta"></ng-container></span><span class="puerta der"><ng-container *ngTemplateOutlet="hojaPuerta"></ng-container></span></span>
+          <img class="e-flores" [src]="img('arco')" alt="">
+          <b>{{ inicial }}</b>
+        </span>
+        <span class="boton">{{ data.introText }}</span>
+      </button>
+    </div>
+    <img class="petalo" *ngFor="let p of petalos" [src]="img('petalo' + p[0])" alt="" aria-hidden="true" [style.left.%]="p[1]" [style.width.px]="p[3]" [style.animation-delay.s]="-p[2]">
+  </div>
+
+  <main class="ro-hoja">
+    <header class="ro-portada">
+      <img class="p-hojas" src="assets/rosedal/hojas.webp" alt="" aria-hidden="true"><img class="p-hojas der" src="assets/rosedal/hojas.webp" alt="" aria-hidden="true">
+      <img class="p-arco" [src]="img('arco')" alt="" aria-hidden="true">
+      <div class="p-texto">
+        <p class="p-mis" *ngIf="data.heroText">{{ data.heroText }}</p>
+        <p class="p-xv oro">XV</p>
+        <p class="p-anos" *ngIf="data.heroText2">{{ data.heroText2 }}</p>
+      </div>
+      <h1 class="oro">{{ nombre }}</h1>
+      <ng-container *ngTemplateOutlet="adorno"></ng-container>
+      <p class="p-frase" *ngIf="data.introPhrase">{{ data.introPhrase }}</p>
+    </header>
+
+    <div class="ro-retrato" *ngIf="data.portraitImage">
+      <div class="r-marco"><img [src]="data.portraitImage" alt=""></div>
+      <img class="r-enreda" [src]="img('enredadera')" alt="" aria-hidden="true"><img class="r-enreda der" [src]="img('enredadera')" alt="" aria-hidden="true">
+      <img class="r-ramito" [src]="img('ramito')" alt="" aria-hidden="true">
+    </div>
+
+    <section class="ro-fecha">
+      <p class="caps" *ngIf="data.inviteText">{{ data.inviteText }}</p>
+      <div class="f-bloque" *ngIf="fecha as f">
+        <p class="f-sem">{{ f.semana }}</p>
+        <div><span>{{ f.ano.slice(0, 2) }}</span><b class="oro">{{ f.dia }}</b><span>{{ f.ano.slice(2) }}</span></div>
+        <p class="f-sem">{{ f.mes }}</p>
+      </div>
+      <div class="f-laurel" aria-hidden="true"><img src="assets/rosedal/laurel.webp" alt=""><img src="assets/rosedal/laurel.webp" alt=""></div>
+      <ng-container *ngIf="data.showCountdown">
+        <p class="f-falta">{{ data.countdownTitle }}</p>
+        <div class="cuenta" role="timer">
+          <div><b>{{ dos(cuenta.dias) }}</b><span>días</span></div><div><b>{{ dos(cuenta.horas) }}</b><span>horas</span></div><div><b>{{ dos(cuenta.min) }}</b><span>min</span></div><div><b>{{ dos(cuenta.seg) }}</b><span>seg</span></div>
+        </div>
+      </ng-container>
+      <div class="ro-cancion" #cancion *ngIf="data.showMusic && data.audioSrc">
+        <button type="button" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'"><svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button>
+        <div>
+          <p class="c-pre" *ngIf="data.musicTitle">{{ data.musicTitle }}</p>
+          <p class="c-nombre">{{ data.audioName }}</p>
+          <input type="range" min="0" step="1" [max]="duracion || 1" [value]="posicion" [disabled]="!duracion" [style.--p]="(duracion ? posicion / duracion * 100 : 0) + '%'" (input)="mover($event)" aria-label="Avance de la canción">
+          <p class="c-tiempo"><span>{{ minutos(posicion) }}</span><span *ngIf="duracion">{{ minutos(duracion) }}</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ro-padres" *ngIf="data.showParents && (lista(data.parents).length || lista(data.sponsors).length)">
+      <div #aparece class="sube">
+        <ng-container *ngIf="lista(data.parents).length"><h2>{{ data.parentsTitle }}</h2><p *ngFor="let p of lista(data.parents); trackBy: porIndice">{{ p }}</p></ng-container>
+        <ng-container *ngIf="lista(data.sponsors).length"><h2>{{ data.sponsorsTitle }}</h2><p *ngFor="let p of lista(data.sponsors); trackBy: porIndice">{{ p }}</p></ng-container>
+      </div>
+    </section>
+
+    <div class="ro-lugares" *ngIf="lugares.length">
+      <img class="l-ramo" [src]="img('ramo')" alt="" aria-hidden="true" loading="lazy"><img class="l-hojas" src="assets/rosedal/hojas.webp" alt="" aria-hidden="true" loading="lazy">
+      <section *ngFor="let l of lugares; let u = last; trackBy: porIndice" [ngClass]="l.clase">
+        <div #aparece class="sube">
+          <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="l.dibujo"/></svg>
+          <h2>{{ l.titulo }}</h2>
+          <p class="l-hora" *ngIf="l.hora">{{ l.hora }}</p>
+          <p class="l-nombre">{{ l.lugar }}</p>
+          <p>{{ l.direccion }}</p>
+          <a class="boton" *ngIf="l.mapa" [href]="l.mapa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.mapa"/></svg>Ver ubicación</a>
+        </div>
+        <ng-container *ngIf="!u"><ng-container *ngTemplateOutlet="adorno"></ng-container></ng-container>
+      </section>
+    </div>
+
+    <div class="ro-foto rasgada" *ngIf="data.photoImage">
+      <img class="grande" [src]="data.photoImage" alt="" loading="lazy">
+      <img class="l-ramo" [src]="img('ramo')" alt="" aria-hidden="true" loading="lazy"><img class="l-ramo abajo" [src]="img('ramo')" alt="" aria-hidden="true" loading="lazy">
+    </div>
+
+    <section class="ro-itinerario" *ngIf="data.showItinerary && data.itinerary?.length">
+      <h2>{{ data.itineraryTitle }}</h2>
+      <ng-container *ngTemplateOutlet="adorno"></ng-container>
+      <ol>
+        <i class="i-tallo" aria-hidden="true" [style.background-image]="'url(' + img('enredadera') + ')'"></i>
+        <li *ngFor="let m of data.itinerary; trackBy: porIndice" #aparece class="sube">
+          <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="trazo(m)"/></svg>
+          <time>{{ m.time }}</time>
+          <b [class.chico]="(m.label || '').length > 12">{{ m.label }}</b>
+        </li>
+      </ol>
+    </section>
+
+    <section class="ro-vestuario" *ngIf="data.showDressCode">
+      <div #aparece class="sube v-arco">
+        <img class="v-ramo" [src]="img('ramo')" alt="" aria-hidden="true" loading="lazy"><img class="v-ramo der" [src]="img('ramo')" alt="" aria-hidden="true" loading="lazy">
+        <h2>{{ data.dressTitle }}</h2>
+        <div class="v-trajes" aria-hidden="true"><img src="assets/gala/vestido.webp" alt="" loading="lazy"><img src="assets/gala/esmoquin.webp" alt="" loading="lazy"></div>
+        <p class="v-formal">{{ data.dressText }}</p>
+        <ng-container *ngIf="data.showReserved"><ng-container *ngTemplateOutlet="adorno"></ng-container><p class="v-paleta">{{ data.reservedText }}</p><div class="colores"><i *ngFor="let c of reservados" [style.background-color]="c"></i></div></ng-container>
+      </div>
+    </section>
+
+    <section class="ro-fotos" *ngIf="data.showGallery && fotos.length">
+      <h2 *ngIf="data.galleryTitle">{{ data.galleryTitle }}</h2>
+      <div class="carrete" #carrete tabindex="0" role="group" aria-label="Fotos" (scroll)="alDeslizar()" (pointerdown)="soltarFotos()" (wheel)="soltarFotos()" (keydown)="soltarFotos()">
+        <img *ngFor="let f of fotos; let i = index; trackBy: porIndice" [src]="f" [alt]="'Foto ' + (i + 1)" [class.on]="i === foto" loading="lazy">
+      </div>
+      <div class="puntos" *ngIf="fotos.length > 1">
+        <button type="button" *ngFor="let f of fotos; let i = index; trackBy: porIndice" [class.on]="i === foto" [attr.aria-current]="i === foto" [attr.aria-label]="'Ver foto ' + (i + 1)" (click)="soltarFotos(); irAFoto(i)"></button>
+      </div>
+    </section>
+
+    <div class="ro-fiesta rasgada" *ngIf="data.partyImage"><img class="grande" [src]="data.partyImage" alt="" loading="lazy"></div>
+
+    <section class="ro-regalo" *ngIf="data.showGift">
+      <div #aparece class="sube">
+        <svg class="trazo" viewBox="0 0 48 48" aria-hidden="true"><path [attr.d]="iconos.sobre"/></svg>
+        <h2>{{ data.giftTitle }}</h2>
+        <p *ngIf="data.giftText">{{ data.giftText }}</p>
+        <p class="datos" *ngIf="data.giftData">{{ data.giftData }}</p>
+        <ng-container *ngTemplateOutlet="adorno"></ng-container>
+      </div>
+    </section>
+
+    <app-tu-mesa *ngIf="data.showMesa && confirmation?.mesa" [mesa]="confirmation.mesa.name" [para]="confirmation.para"></app-tu-mesa>
+
+    <section class="ro-confirma">
+      <img class="i-hojas" src="assets/rosedal/hojas.webp" alt="" aria-hidden="true" loading="lazy">
+      <div #aparece class="sube">
+        <img class="c-ramito" [src]="img('ramito')" alt="" aria-hidden="true" loading="lazy">
+        <h2>{{ data.confirmTitle }}</h2>
+        <p>{{ data.confirmText }}</p>
+        <a class="boton" [href]="data.confirmLink">{{ data.confirmButton }}</a>
+      </div>
+    </section>
+
+    <footer class="ro-cierre">
+      <div #aparece class="sube">
+        <p class="z-espero" *ngIf="data.closingText">{{ data.closingText }}</p>
+        <p class="firma oro">{{ nombre }}</p>
+        <svg class="corazon" viewBox="0 0 240 40" aria-hidden="true"><path d="M8 20h88M144 20h88"/><path class="lleno" d="M120 36c-12-8-17-15-17-22a8.500 8.500 0 0 1 17-2.500A8.500 8.500 0 0 1 137 14c0 7-5 14-17 22z"/></svg>
+      </div>
+      <div class="z-jardin" *ngIf="data.gardenImage">
+        <div><img [src]="data.gardenImage" alt="" loading="lazy"></div>
+        <img class="l-ramo" [src]="img('ramo')" alt="" aria-hidden="true" loading="lazy"><img class="l-ramo der" [src]="img('ramo')" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </footer>
+  </main>
+
+  <ng-container *ngIf="data.showMusic && data.audioSrc">
+    <audio #audio [src]="data.audioSrc" loop preload="metadata" (play)="sonando = true" (pause)="sonando = false" (timeupdate)="alSonar()" (loadedmetadata)="alSonar()"></audio>
+    <button type="button" class="ro-musica" *ngIf="!cancionVisible" (click)="musica()" [attr.aria-label]="sonando ? 'Pausar la música' : 'Reproducir la música'">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path *ngIf="!sonando" d="M8 5v14l11-7z"/><path *ngIf="sonando" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>
+    </button>
+  </ng-container>
+
+  <div class="ro-tonos" *ngIf="!data.isProduction" role="group" aria-label="Probar otro tono">
+    <button type="button" *ngFor="let t of nombresTono" [class.on]="t === tono" [style.background]="tonos[t].flor" [attr.aria-label]="tonos[t].nombre" [attr.aria-pressed]="t === tono" [title]="tonos[t].nombre" (click)="probado = t"></button>
+  </div>
+</div>
