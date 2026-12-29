@@ -353,43 +353,6 @@ export class MainService {
       active: true
     },
     {
-      // Muestra para proponerle InvitApp al salón Akasha: solo se abre con el link, no sale en la galería
-      id: "akasha-demo",
-      slug: "akasha",
-      data: {
-        palette: 'terracota',
-        names1: 'Isabel',
-        names2: 'Andrés',
-        weddingDate: '2027-08-21T16:00:00',
-        heroImage: 'assets/akasha/portada.webp',
-        welcomeText: 'Algunos lugares se reservan. Otros simplemente se sienten. Queremos vivir este día con ustedes en el lugar que elegimos para empezar nuestra vida juntos.',
-        welcomeImage: 'assets/akasha/novios.webp',
-        ceremonyPlace: 'Akasha House of Events',
-        ceremonyAddress: 'Km 10 vía Santa Fe de Antioquia, Olaya. Vereda Aguas Claras',
-        ceremonyMapLink: 'https://www.google.com/maps/search/?api=1&query=Akasha+House+Of+Events+Santa+Fe+de+Antioquia',
-        ceremonyImage: 'assets/akasha/ceremonia.webp',
-        receptionPlace: 'Salón principal de Akasha',
-        receptionAddress: 'En el mismo lugar, después de la ceremonia',
-        receptionMapLink: '',
-        receptionImage: 'assets/akasha/recepcion.webp',
-        itinerary: [
-          { time: '4:00 p. m.', label: 'Ceremonia', icon: 'anillos' },
-          { time: '5:00 p. m.', label: 'Cóctel en el jardín', icon: 'camara' },
-          { time: '6:30 p. m.', label: 'Cena', icon: 'cena' },
-          { time: '8:00 p. m.', label: 'Baile y fiesta', icon: 'fiesta' },
-        ],
-        dressText: 'Formal, en telas frescas. Les sugerimos estos colores.',
-        galleryTitle: 'El lugar',
-        galleryImages: ['assets/akasha/foto-1.webp', 'assets/akasha/foto-2.webp', 'assets/akasha/foto-3.webp', 'assets/akasha/foto-4.webp', 'assets/akasha/foto-5.webp', 'assets/akasha/foto-6.webp'],
-        closingImage: 'assets/akasha/cierre.webp',
-        venueLogo: 'assets/akasha/logo.webp',
-        venueName: 'Akasha',
-        isProduction: true,
-      },
-      template: "laurel",
-      active: true
-    },
-    {
       id: 17,
       slug: "acuarela",
       data: {}, // la plantilla trae su propio ejemplo
