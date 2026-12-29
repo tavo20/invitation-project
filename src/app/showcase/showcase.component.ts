@@ -39,6 +39,15 @@ export class ShowcaseComponent {
 
   plantillas: PlantillaCard[] = [
     {
+      nombre: 'Terciopelo',
+      estilo: 'Cinco tonos',
+      descripcion: 'Papel con flores en relieve y un sello que se toca para abrir. Con ceremonia, recepción, carrusel de fotos y cinco tonos: vinotinto, esmeralda, azul noche, terracota y ciruela.',
+      imagen: 'assets/terciopelo/portada.webp',
+      link: '/terciopelo',
+      tags: ['Sello', 'Música', 'Carrusel', 'Cinco tonos'],
+      category: 'Boda'
+    },
+    {
       nombre: 'Elegante Clásico',
       estilo: 'Negro & Dorado',
       descripcion: 'Caligrafía romántica, fotos a pantalla completa con efecto parallax y detalles dorados. Perfecta para bodas clásicas y sofisticadas.',

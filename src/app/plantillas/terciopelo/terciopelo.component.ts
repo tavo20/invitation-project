@@ -4,6 +4,8 @@ import { TuMesaComponent } from '../../shared/tu-mesa/tu-mesa.component';
 
 export type TerciopeloIcono = 'copas' | 'anillos' | 'iglesia' | 'camara' | 'cena' | 'baile' | 'torta' | 'fiesta' | 'reloj';
 
+export type TerciopeloTono = 'vinotinto' | 'esmeralda' | 'noche' | 'terracota' | 'ciruela';
+
 export interface TerciopeloMomento {
   time: string;
   label: string;
@@ -11,6 +13,7 @@ export interface TerciopeloMomento {
 }
 
 export interface TerciopeloData {
+  palette: TerciopeloTono;
   names1: string;
   names2: string;
   heroText: string;
@@ -34,20 +37,24 @@ export interface TerciopeloData {
   itineraryTitle: string;
   itinerary: TerciopeloMomento[];
   showMesa: boolean;
-  showPlace: boolean;
-  placeTitle: string;
-  placeImage: string;
+  showCeremony: boolean;
   ceremonyTitle: string;
   ceremonyTime: string;
   ceremonyPlace: string;
   ceremonyAddress: string;
   ceremonyMapLink: string;
+  ceremonyImage: string;
   showReception: boolean;
   receptionTitle: string;
   receptionTime: string;
   receptionPlace: string;
   receptionAddress: string;
   receptionMapLink: string;
+  /** Vacío: la recepción sale sin imagen. */
+  receptionImage: string;
+  showGallery: boolean;
+  galleryTitle: string;
+  galleryImages: string[];
   showDressCode: boolean;
   dressTitle: string;
   dressText: string;
@@ -67,6 +74,7 @@ export interface TerciopeloData {
 
 /** Ejemplo que se ve cuando la invitación no trae un campo (también lo usa el editor del cliente). */
 export const TERCIOPELO_DEFAULT_DATA: TerciopeloData = {
+  palette: 'vinotinto',
   names1: 'Antonia',
   names2: 'Martín',
   heroText: 'Los invitan a su boda',
@@ -94,24 +102,28 @@ export const TERCIOPELO_DEFAULT_DATA: TerciopeloData = {
     { time: '8:00 p. m.', label: 'Fiesta', icon: 'fiesta' },
   ],
   showMesa: true,
-  showPlace: true,
-  placeTitle: 'El lugar',
-  placeImage: 'assets/terciopelo/hacienda.webp',
+  showCeremony: true,
   ceremonyTitle: 'Ceremonia',
   ceremonyTime: '4:00 p. m.',
-  ceremonyPlace: 'Hacienda El Rosal',
-  ceremonyAddress: 'Vereda San José, La Calera',
+  ceremonyPlace: 'Parroquia San José',
+  ceremonyAddress: 'Calle 5 # 3-20, La Calera',
   ceremonyMapLink: 'https://maps.google.com/?q=La+Calera+Cundinamarca',
-  showReception: false,
+  ceremonyImage: '',
+  showReception: true,
   receptionTitle: 'Recepción',
   receptionTime: '6:00 p. m.',
-  receptionPlace: 'Salón Los Cipreses',
+  receptionPlace: 'Hacienda El Rosal',
   receptionAddress: 'Vereda San José, La Calera',
-  receptionMapLink: '',
+  receptionMapLink: 'https://maps.google.com/?q=La+Calera+Cundinamarca',
+  receptionImage: 'assets/terciopelo/hacienda.webp',
+  showGallery: true,
+  galleryTitle: 'Nosotros',
+  galleryImages: [1, 2, 3, 4].map(n => `assets/terciopelo/foto-${n}.webp`),
   showDressCode: true,
   dressTitle: 'Código de vestuario',
   dressText: 'Formal. Nos encantará verlos con los colores de nuestra boda.',
-  dressColors: ['#6b2732', '#a9606a', '#cdb196', '#efe3d3'],
+  // Vacío: salen los del tono elegido
+  dressColors: [],
   dressImages: [],
   showGift: true,
   giftTitle: 'Lluvia de sobres',
@@ -123,6 +135,15 @@ export const TERCIOPELO_DEFAULT_DATA: TerciopeloData = {
   showClosing: true,
   closingText: '¡Los esperamos con todo el corazón!',
   isProduction: false,
+};
+
+/** Cada tono trae sus flores y su sello en assets/terciopelo/*-<tono>.webp; los dibujos a tinta toman el color. */
+export const TERCIOPELO_TONOS: Record<TerciopeloTono, { nombre: string; vino: string; hondo: string; tinta: string; vestuario: string[] }> = {
+  vinotinto: { nombre: 'Vinotinto', vino: '#682a34', hondo: '#54202a', tinta: '#5b2a31', vestuario: ['#682a34', '#a9606a', '#cdb196', '#efe3d3'] },
+  esmeralda: { nombre: 'Esmeralda', vino: '#2a4739', hondo: '#20382d', tinta: '#294035', vestuario: ['#2a4739', '#5f806f', '#cdb196', '#efe3d3'] },
+  noche: { nombre: 'Azul noche', vino: '#2b3b54', hondo: '#202e43', tinta: '#29354a', vestuario: ['#2b3b54', '#5f7291', '#cdb196', '#efe3d3'] },
+  terracota: { nombre: 'Terracota', vino: '#824c3e', hondo: '#6e4035', tinta: '#754a3e', vestuario: ['#824c3e', '#c38574', '#cdb196', '#efe3d3'] },
+  ciruela: { nombre: 'Ciruela', vino: '#4f364e', hondo: '#3f2a3f', tinta: '#473246', vestuario: ['#4f364e', '#8a6c89', '#cdb196', '#efe3d3'] },
 };
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -138,10 +159,17 @@ export class TerciopeloComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() invitationData: Partial<TerciopeloData> | null = null;
   @Input() confirmation: any = null;
   @ViewChild('audio') audio?: ElementRef<HTMLAudioElement>;
+  @ViewChild('carrete') carrete?: ElementRef<HTMLElement>;
   @ViewChildren('aparece') partes!: QueryList<ElementRef<HTMLElement>>;
 
   intro: 'cerrada' | 'abriendo' | 'fuera' = 'cerrada';
   sonando = false;
+  foto = 0;
+  /** Tono probado con los botones de la muestra; no se guarda. */
+  probado: TerciopeloTono | null = null;
+  readonly tonos = TERCIOPELO_TONOS;
+  readonly nombresTono = Object.keys(TERCIOPELO_TONOS) as TerciopeloTono[];
+  readonly dibujoLugar = TERCIOPELO_DEFAULT_DATA.receptionImage;
   cuenta = { dias: 0, horas: 0, min: 0, seg: 0 };
 
   /** Trazos de 48×48 para los momentos del programa. */
@@ -158,6 +186,7 @@ export class TerciopeloComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   private reloj?: ReturnType<typeof setInterval>;
+  private pase?: ReturnType<typeof setInterval>;
   private espera?: ReturnType<typeof setTimeout>;
   private bloqueo = false;
   private readonly observer = new IntersectionObserver(
@@ -171,6 +200,24 @@ export class TerciopeloComponent implements OnInit, AfterViewInit, OnDestroy {
 
   get data(): TerciopeloData {
     return { ...TERCIOPELO_DEFAULT_DATA, ...(this.invitationData ?? {}) };
+  }
+
+  get tono(): TerciopeloTono {
+    const t = this.probado || this.data.palette;
+    return this.tonos[t] ? t : 'vinotinto';
+  }
+
+  get colores(): Record<string, string> {
+    const t = this.tonos[this.tono];
+    return { '--vino': t.vino, '--vino-hondo': t.hondo, '--tinta': t.tinta };
+  }
+
+  get coloresVestuario(): string[] {
+    return this.data.dressColors?.length ? this.data.dressColors : this.tonos[this.tono].vestuario;
+  }
+
+  pieza(nombre: 'esquina-peonias' | 'esquina-ramas' | 'sello'): string {
+    return `assets/terciopelo/${nombre}${this.tono === 'vinotinto' ? '' : '-' + this.tono}.webp`;
   }
 
   get fecha(): string {
@@ -187,6 +234,10 @@ export class TerciopeloComponent implements OnInit, AfterViewInit, OnDestroy {
     return (this.data.dressImages || []).filter(Boolean).slice(0, 3);
   }
 
+  get fotos(): string[] {
+    return (this.data.galleryImages || []).filter(Boolean);
+  }
+
   get padres(): string[][] {
     return [this.data.parents1, this.data.parents2].map(l => (l || []).filter(Boolean)).filter(l => l.length);
   }
@@ -196,6 +247,7 @@ export class TerciopeloComponent implements OnInit, AfterViewInit, OnDestroy {
     else this.bloquear(true);
     this.contar();
     this.reloj = setInterval(() => this.contar(), 1000);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.pase = setInterval(() => this.pasarSola(), 4500);
   }
 
   ngAfterViewInit(): void {
@@ -207,6 +259,7 @@ export class TerciopeloComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     clearInterval(this.reloj);
+    clearInterval(this.pase);
     clearTimeout(this.espera);
     this.observer.disconnect();
     this.bloquear(false);
@@ -226,6 +279,30 @@ export class TerciopeloComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!a) return;
     if (a.paused) a.play().catch(() => undefined);
     else a.pause();
+  }
+
+  /** El invitado tomó el control: las fotos dejan de pasar solas. */
+  soltarFotos(): void {
+    clearInterval(this.pase);
+  }
+
+  irAFoto(i: number): void {
+    const c = this.carrete?.nativeElement;
+    const f = c?.children[i] as HTMLElement | undefined;
+    if (c && f) c.scrollTo({ left: f.offsetLeft - (c.clientWidth - f.offsetWidth) / 2, behavior: 'smooth' });
+  }
+
+  alDeslizar(): void {
+    const c = this.carrete?.nativeElement;
+    if (!c) return;
+    const centro = c.scrollLeft + c.clientWidth / 2;
+    const lejos = Array.from(c.children, h => Math.abs((h as HTMLElement).offsetLeft + (h as HTMLElement).offsetWidth / 2 - centro));
+    this.foto = lejos.indexOf(Math.min(...lejos));
+  }
+
+  private pasarSola(): void {
+    const r = this.carrete?.nativeElement.getBoundingClientRect();
+    if (r && r.top < innerHeight && r.bottom > 0 && this.intro === 'fuera') this.irAFoto((this.foto + 1) % this.fotos.length);
   }
 
   dos(n: number): string {

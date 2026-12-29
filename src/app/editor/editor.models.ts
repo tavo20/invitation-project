@@ -39,6 +39,8 @@ export interface ImageField extends BaseField {
   type: 'image';
   /** Proporción sugerida para la vista previa del campo, ej. '3/4'. */
   aspect?: string;
+  /** La plantilla se ve bien sin ella: el editor deja quitarla y volver a la original. */
+  optional?: boolean;
 }
 
 /** Canción de la invitación: MP3 o M4A, se sube tal cual. */

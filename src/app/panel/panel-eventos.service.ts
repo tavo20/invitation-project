@@ -44,10 +44,10 @@ const MOCK_EVENTOS: PanelEventoCard[] = [
 
 const MOCK_CATALOGO: PanelCatalogo = {
   plantillas: [
+    { key: 'terciopelo', nombre: 'Terciopelo', descripcion: 'Papel con flores en relieve, un sello que se toca para abrir y cinco tonos.' },
     { key: 'neblina', nombre: 'Neblina', descripcion: 'Romántica y suave, con paletas de color y canción propia.' },
     { key: 'xyz', nombre: 'Flow', descripcion: 'Moderna, con sobre animado de entrada y cuenta regresiva.' },
     { key: 'sobre-amanecer', nombre: 'Sobre Amanecer', descripcion: 'Con un sobre que se abre, itinerario ilustrado y cuatro colores.' },
-    { key: 'terciopelo', nombre: 'Terciopelo', descripcion: 'Papel vinotinto con flores en relieve y un sello que se toca para abrir.' },
   ],
   precios: { invitacion: 185000, fiesta: 270000, completa: 399000 },
   tipos: ['boda', 'xv', 'cumpleanos', 'bautizo', 'otro'],

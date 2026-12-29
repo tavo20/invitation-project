@@ -30,7 +30,7 @@ export const EDITABLE_TEMPLATES: Record<string, EditableTemplate> = {
     schema: TERCIOPELO_SCHEMA,
     defaults: { ...TERCIOPELO_DEFAULT_DATA },
     // el sello taparía la invitación en la vista previa
-    previewOverrides: { showIntro: false },
+    previewOverrides: { showIntro: false, isProduction: true },
   },
   // Flow: en `home` se registra como "xyz"
   xyz: {

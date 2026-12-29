@@ -130,14 +130,19 @@
               <!-- Una foto -->
               <ng-container *ngSwitchCase="'image'">
                 <span class="field__label">{{ field.label }}</span>
-                <div class="photo" [style.aspect-ratio]="$any(field).aspect || '4/3'">
+                <div class="photo" *ngIf="!$any(field).optional || text(field.key) || isUploading(field.key)" [style.aspect-ratio]="$any(field).aspect || '4/3'">
                   <img *ngIf="text(field.key)" [src]="text(field.key)" alt="" />
                   <span class="photo__busy" *ngIf="isUploading(field.key)"><span class="spinner"></span></span>
                 </div>
                 <label class="btn btn--ghost btn--file">
-                  {{ isUploading(field.key) ? 'Subiendo…' : 'Cambiar foto' }}
+                  {{ isUploading(field.key) ? 'Subiendo…' : text(field.key) ? 'Cambiar foto' : 'Subir foto' }}
                   <input type="file" accept="image/*" [disabled]="isUploading(field.key)" (change)="onImagePicked(field.key, $event)" />
                 </label>
+                <div class="photo__actions" *ngIf="$any(field).optional && !isUploading(field.key)">
+                  <button type="button" class="btn btn--ghost btn--small" *ngIf="text(field.key)" (click)="setValue(field.key, '')">Quitar imagen</button>
+                  <button type="button" class="btn btn--ghost btn--small" *ngIf="template?.defaults?.[field.key] && !isDefault(field.key)"
+                    (click)="setValue(field.key, template!.defaults[field.key])">Usar la imagen original</button>
+                </div>
               </ng-container>
 
               <!-- Canción -->

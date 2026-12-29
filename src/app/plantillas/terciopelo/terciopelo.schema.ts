@@ -2,10 +2,27 @@ import { TemplateSchema } from '../../editor/editor.models';
 
 const MOSTRAR = 'Mostrar esta sección';
 const MAPA = 'https://maps.app.goo.gl/…';
+const SIN_MAPA = 'Si lo dejas vacío, el botón no sale.';
 
 /** Campos de Terciopelo que el cliente puede cambiar desde su link de edición. */
 export const TERCIOPELO_SCHEMA: TemplateSchema = {
   sections: [
+    {
+      title: 'Tono',
+      preview: '.tc-portada',
+      fields: [
+        {
+          key: 'palette', type: 'select', label: 'Color de la invitación',
+          options: [
+            { value: 'vinotinto', label: 'Vinotinto' },
+            { value: 'esmeralda', label: 'Esmeralda' },
+            { value: 'noche', label: 'Azul noche' },
+            { value: 'terracota', label: 'Terracota' },
+            { value: 'ciruela', label: 'Ciruela' },
+          ],
+        },
+      ],
+    },
     {
       title: 'Portada',
       preview: '.tc-portada',
@@ -94,29 +111,38 @@ export const TERCIOPELO_SCHEMA: TemplateSchema = {
       ],
     },
     {
-      title: 'Lugar',
-      preview: '.tc-lugar',
+      title: 'Ceremonia',
+      preview: '.tc-ceremonia',
       fields: [
-        { key: 'showPlace', type: 'toggle', label: MOSTRAR, controlsSection: true },
-        { key: 'placeTitle', type: 'text', label: 'Título', max: 30 },
-        { key: 'placeImage', type: 'image', label: 'Dibujo o foto del lugar', hint: 'Puedes dejar el dibujo o subir una foto horizontal del lugar.', aspect: '4/3' },
-        { key: 'ceremonyTitle', type: 'text', label: 'Título de la ceremonia', hint: 'Solo sale si también muestras la recepción.', max: 30 },
+        { key: 'showCeremony', type: 'toggle', label: 'Mostrar la ceremonia', controlsSection: true },
+        { key: 'ceremonyTitle', type: 'text', label: 'Título', max: 30 },
+        { key: 'ceremonyTime', type: 'text', label: 'Hora', max: 20 },
         { key: 'ceremonyPlace', type: 'text', label: 'Nombre del lugar', max: 60 },
         { key: 'ceremonyAddress', type: 'text', label: 'Dirección', max: 100 },
-        { key: 'ceremonyTime', type: 'text', label: 'Hora', max: 20 },
-        { key: 'ceremonyMapLink', type: 'url', label: 'Link de Google Maps', placeholder: MAPA, hint: 'Si lo dejas vacío, el botón no sale.' },
+        { key: 'ceremonyMapLink', type: 'url', label: 'Link de Google Maps', placeholder: MAPA, hint: SIN_MAPA },
+        { key: 'ceremonyImage', type: 'image', label: 'Foto', hint: 'Opcional. Sin foto sale un ícono. Mejor horizontal.', aspect: '4/3', optional: true },
       ],
     },
     {
-      title: 'Recepción en otro lugar',
-      preview: '.tc-lugar',
+      title: 'Recepción',
+      preview: '.tc-recepcion',
       fields: [
-        { key: 'showReception', type: 'toggle', label: 'Mostrar un segundo lugar', controlsSection: true },
+        { key: 'showReception', type: 'toggle', label: 'Mostrar la recepción', controlsSection: true },
         { key: 'receptionTitle', type: 'text', label: 'Título', max: 30 },
+        { key: 'receptionTime', type: 'text', label: 'Hora', max: 20 },
         { key: 'receptionPlace', type: 'text', label: 'Nombre del lugar', max: 60 },
         { key: 'receptionAddress', type: 'text', label: 'Dirección', max: 100 },
-        { key: 'receptionTime', type: 'text', label: 'Hora', max: 20 },
-        { key: 'receptionMapLink', type: 'url', label: 'Link de Google Maps', placeholder: MAPA, hint: 'Si lo dejas vacío, el botón no sale.' },
+        { key: 'receptionMapLink', type: 'url', label: 'Link de Google Maps', placeholder: MAPA, hint: SIN_MAPA },
+        { key: 'receptionImage', type: 'image', label: 'Imagen del lugar', hint: 'Deja el dibujo, sube una foto horizontal o quítala.', aspect: '4/3', optional: true },
+      ],
+    },
+    {
+      title: 'Fotos',
+      preview: '.tc-fotos',
+      fields: [
+        { key: 'showGallery', type: 'toggle', label: MOSTRAR, controlsSection: true },
+        { key: 'galleryTitle', type: 'text', label: 'Título', max: 30 },
+        { key: 'galleryImages', type: 'images', label: 'Fotos del carrusel', hint: 'Mejor verticales: se recortan a formato 3:4. JPG o PNG, mínimo 1080 px de ancho.', maxItems: 8 },
       ],
     },
     {
@@ -126,7 +152,7 @@ export const TERCIOPELO_SCHEMA: TemplateSchema = {
         { key: 'showDressCode', type: 'toggle', label: MOSTRAR, controlsSection: true },
         { key: 'dressTitle', type: 'text', label: 'Título', max: 30 },
         { key: 'dressText', type: 'textarea', label: 'Texto', max: 200 },
-        { key: 'dressColors', type: 'colors', label: 'Colores sugeridos', maxItems: 6 },
+        { key: 'dressColors', type: 'colors', label: 'Colores sugeridos', hint: 'Si no agregas ninguno, salen los del tono de la invitación.', maxItems: 6 },
         { key: 'dressImages', type: 'images', label: 'Fotos de ejemplo', hint: 'Opcional: hasta 3 fotos verticales de telas o trajes.', maxItems: 3 },
       ],
     },
