@@ -179,6 +179,11 @@ input {
     color: #F0D08C;
     .pre, .dt { color: #F8ECDC; }
   }
+  &[data-tpl="princesa"] {
+    background: url(/assets/princesa/ramo.webp) -6px -6px / 44% no-repeat, url(/assets/princesa/fondo.webp) 0 0 / cover, #FDF1F2;
+    color: #8B6322;
+    .pre, .dt { color: #8D3B55; }
+  }
   &[data-tpl="rosedal"] {
     background: url(/assets/rosedal/ramo.webp) -6px -6px / 44% no-repeat, url(/assets/rosedal/papel.webp) 0 0 / cover, #F8F5EC;
     color: #8A6526;

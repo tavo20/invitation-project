@@ -374,6 +374,13 @@ export class MainService {
       active: true
     },
     {
+      id: 21,
+      slug: "princesa",
+      data: {}, // la plantilla trae su propio ejemplo
+      template: "princesa",
+      active: true
+    },
+    {
       id: 20,
       slug: "rosedal",
       data: {}, // la plantilla trae su propio ejemplo

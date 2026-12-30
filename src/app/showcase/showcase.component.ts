@@ -204,6 +204,15 @@ export class ShowcaseComponent {
       category: 'Quinceañera'
     },
     {
+      nombre: 'Princesa',
+      estilo: 'Cuatro tonos',
+      descripcion: 'La reja de un palacio se abre y llega una carroza entre pétalos. Quinceañera ilustrada, mariposas, marco dorado, itinerario, carrusel de fotos y cuatro tonos: rosa, lila, azul y champaña.',
+      imagen: 'assets/princesa/galeria.webp',
+      link: '/princesa',
+      tags: ['Entrada animada', 'Música', 'Carrusel', 'Cuatro tonos'],
+      category: 'Quinceañera'
+    },
+    {
       nombre: 'Acuarela',
       estilo: 'Tres tonos',
       descripcion: 'Un sobre que se abre entre pétalos, flores en acuarela y la foto con borde de papel rasgado. Con su canción, cuenta regresiva, itinerario ilustrado, lluvia de sobres y tres tonos: azul, lila y rosa.',

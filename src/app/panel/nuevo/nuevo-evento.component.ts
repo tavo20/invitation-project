@@ -109,7 +109,7 @@ export class NuevoEventoComponent implements OnInit {
     // En unos XV queda marcada Acuarela; al cambiar de tipo se quita la que sea de quinceañeras
     const tpls = this.catalogo?.plantillas || [];
     if (t === 'xv' && tpls.some(p => p.key === 'acuarela')) this.plantilla = 'acuarela';
-    else if (['acuarela', 'gala', 'porcelana', 'rosedal', 'xv-carmesi'].includes(this.plantilla)) this.plantilla = tpls[0]?.key || '';
+    else if (['acuarela', 'gala', 'porcelana', 'rosedal', 'princesa', 'xv-carmesi'].includes(this.plantilla)) this.plantilla = tpls[0]?.key || '';
     this.onNombres();
   }
 

@@ -9,6 +9,8 @@ import { TerciopeloComponent, TERCIOPELO_DEFAULT_DATA } from '../plantillas/terc
 import { TERCIOPELO_SCHEMA } from '../plantillas/terciopelo/terciopelo.schema';
 import { XvCarmesiComponent, CARMESI_DEFAULT_DATA } from '../plantillas/xv-carmesi/xv-carmesi.component';
 import { CARMESI_SCHEMA } from '../plantillas/xv-carmesi/xv-carmesi.schema';
+import { PrincesaComponent, PRINCESA_DEFAULT_DATA } from '../plantillas/princesa/princesa.component';
+import { PRINCESA_SCHEMA } from '../plantillas/princesa/princesa.schema';
 import { RosedalComponent, ROSEDAL_DEFAULT_DATA } from '../plantillas/rosedal/rosedal.component';
 import { ROSEDAL_SCHEMA } from '../plantillas/rosedal/rosedal.schema';
 import { PorcelanaComponent, PORCELANA_DEFAULT_DATA } from '../plantillas/porcelana/porcelana.component';
@@ -55,6 +57,13 @@ export const EDITABLE_TEMPLATES: Record<string, EditableTemplate> = {
     component: XvCarmesiComponent,
     schema: CARMESI_SCHEMA,
     defaults: { ...CARMESI_DEFAULT_DATA },
+    // sin la entrada, que taparía la vista previa; el tono se elige en el formulario
+    previewOverrides: { showIntro: false, isProduction: true },
+  },
+  princesa: {
+    component: PrincesaComponent,
+    schema: PRINCESA_SCHEMA,
+    defaults: { ...PRINCESA_DEFAULT_DATA },
     // sin la entrada, que taparía la vista previa; el tono se elige en el formulario
     previewOverrides: { showIntro: false, isProduction: true },
   },

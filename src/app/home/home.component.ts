@@ -27,6 +27,7 @@ import { ENTRADAS } from '../shared/entrada/entrada.config';
 const PLANTILLAS_APARTE: Record<string, () => Promise<any>> = {
   terciopelo: () => import('../plantillas/terciopelo/terciopelo.component').then(m => m.TerciopeloComponent),
   'xv-carmesi': () => import('../plantillas/xv-carmesi/xv-carmesi.component').then(m => m.XvCarmesiComponent),
+  princesa: () => import('../plantillas/princesa/princesa.component').then(m => m.PrincesaComponent),
   rosedal: () => import('../plantillas/rosedal/rosedal.component').then(m => m.RosedalComponent),
   porcelana: () => import('../plantillas/porcelana/porcelana.component').then(m => m.PorcelanaComponent),
   gala: () => import('../plantillas/gala/gala.component').then(m => m.GalaComponent),
