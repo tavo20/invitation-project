@@ -1,8 +1,13 @@
 import { Routes } from '@angular/router';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
+import { enComputador, enComputadorConNombre } from './shared/marco-movil/en-computador';
+
+/** En computador, las invitaciones se ven en una columna tipo celular. Cada ruta de invitación va antes con este marco. */
+const marcoMovil = () => import('./shared/marco-movil/marco-movil.component').then(m => m.MarcoMovilComponent);
 
 export const routes: Routes = [
+    { path: '', pathMatch: 'full', canMatch: [enComputadorConNombre], loadComponent: marcoMovil },
     {
         path: '',
         component: HomeComponent
@@ -88,12 +93,14 @@ export const routes: Routes = [
                 .then(m => m.GuestViewComponent)
     },
     // ===== Fin Music =====
+    { path: 'baby', canMatch: [enComputador], loadComponent: marcoMovil },
     {
         path: 'baby',
         loadComponent: () =>
             import('./plantillas/baby/baby.component')
                 .then(m => m.BabyComponent)
     },
+    { path: 'verde-oliva', canMatch: [enComputador], loadComponent: marcoMovil },
     {
         path: 'verde-oliva',
         loadComponent: () =>
@@ -112,10 +119,12 @@ export const routes: Routes = [
             import('./landing/landing.component')
                 .then(m => m.LandingComponent)
     },
+    { path: ':slug', canMatch: [enComputador], loadComponent: marcoMovil },
     {
         path: ':slug',
         component: HomeComponent
     },
+    { path: ':slug/:confirmationId', canMatch: [enComputador], loadComponent: marcoMovil },
     {
         path: ':slug/:confirmationId',
         component: HomeComponent
