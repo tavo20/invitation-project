@@ -26,6 +26,8 @@ export class ShowcaseComponent {
 
   public showShowcase: boolean = false;
   public showPrices: boolean = false;
+  /** El link de bodas (?tipo=boda) se comparte con wedding planners: muestra lo que incluye, sin el precio al público. */
+  public sinPrecio = false;
   public showImage: boolean = false;
   public imgPartner: string = '';
   public marca: string = '';
@@ -243,6 +245,7 @@ export class ShowcaseComponent {
 
   constructor(private route: ActivatedRoute, private clientService: ClientService) {
     this.selectedCategory = this.categoriaDelLink();
+    this.sinPrecio = this.selectedCategory === 'Boda';
     this.start();
 
   }
@@ -327,6 +330,12 @@ export class ShowcaseComponent {
     if (['15', 'xv', 'quince', 'quinceañera', 'quinceanera'].includes(tipo)) return 'Quinceañera';
     if (['boda', 'bodas'].includes(tipo)) return 'Boda';
     return 'Todas';
+  }
+
+  /** Baja a la sección sin recargar: con <base href="/"> el link #precios perdería el filtro. */
+  irAPrecios(e: Event): void {
+    e.preventDefault();
+    document.getElementById('precios')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   setCategory(category: string): void {
